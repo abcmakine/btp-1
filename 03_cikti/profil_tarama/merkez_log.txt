@@ -1,0 +1,8 @@
+geometri uygun 149 (refleks 11)
+moment þartýný geçen 62
+     naca23015 geleneksel t/c 15.0% cm -0.000 cd 0.0085 clmax 1.31
+        goe683    refleks t/c 19.9% cm -0.027 cd 0.0102 clmax 1.40
+davis_corrected geleneksel t/c 15.9% cm -0.010 cd 0.0091 clmax 1.30
+     naca23018 geleneksel t/c 18.0% cm +0.000 cd 0.0094 clmax 1.25
+          e474 geleneksel t/c 14.1% cm +0.009 cd 0.0097 clmax 1.23
+         e1213 geleneksel t/c 17.4% cm -0.022 cd 0.0114 clmax 1.37
