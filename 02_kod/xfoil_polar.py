@@ -47,7 +47,7 @@ def polar_uret(profil="mh60", re=2e5, ncrit=9.0, a0=-6.0, a1=16.0, da=0.5, yenid
         a -= 4.0
     satirlar, baslik = [], None
     for k_, (b, e) in enumerate(parcalar):
-        ad = f"_parca{k_}.pol"
+        ad = f"_{profil}_{int(re)}_p{k_}.pol"                  # profil/Re başına ayrı: paralel çalışabilir
         yp = os.path.join(KLASOR, ad)
         if os.path.exists(yp):
             os.remove(yp)
@@ -57,7 +57,7 @@ def polar_uret(profil="mh60", re=2e5, ncrit=9.0, a0=-6.0, a1=16.0, da=0.5, yenid
         try:
             subprocess.run([XFOIL], input="\n".join(k) + "\n", capture_output=True, text=True, cwd=KLASOR, timeout=45)
         except subprocess.TimeoutExpired:
-            subprocess.run(["taskkill", "/F", "/IM", "xfoil.exe"], capture_output=True)
+            pass                                               # run() takılan süreci kendisi sonlandırır
         if os.path.exists(yp):
             L = open(yp).read().splitlines()
             if baslik is None:
@@ -90,7 +90,20 @@ if __name__ == "__main__":
     ap.add_argument("--profil", default="mh60")
     ap.add_argument("--re", default=",".join(str(int(r)) for r in RE_VARSAYILAN))
     ap.add_argument("--ncrit", type=float, default=9.0)
+    ap.add_argument("--liste", help="profil listesi CSV'si (sütun 'profil'), ör. 03_cikti/profil_tarama/secilen.csv")
+    ap.add_argument("--isci", type=int, default=6)
     a = ap.parse_args()
+    if a.liste:
+        import csv
+        from concurrent.futures import ThreadPoolExecutor
+        adlar = [r["profil"] for r in csv.DictReader(open(a.liste, encoding="utf-8"))]
+        isler = [(p, float(r)) for p in adlar for r in a.re.split(",")]
+        with ThreadPoolExecutor(a.isci) as ex:
+            for (p, r), y in zip(isler, ex.map(lambda q: polar_uret(q[0], q[1], a.ncrit), isler)):
+                P = polar_oku(y)
+                print(f"{p:>16} Re {r:7.0f}: {len(P):3d} nokta" + (f", cl_max {P[:,1].max():.3f}" if len(P) else ""),
+                      flush=True)
+        raise SystemExit
     for re_ in [float(r) for r in a.re.split(",")]:
         y = polar_uret(a.profil, re_, a.ncrit)
         P = polar_oku(y)

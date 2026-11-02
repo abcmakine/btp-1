@@ -6,3 +6,5 @@ __pycache__/
 03_cikti/avl/fs_*.txt
 03_cikti/avl/ft_*.txt
 03_cikti/xfoil/_parca*.pol
+03_cikti/profil_tarama/_is/
+03_cikti/xfoil/_*_p*.pol

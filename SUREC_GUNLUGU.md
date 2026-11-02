@@ -507,3 +507,23 @@ btp1/
   - Her iki durumda C_Di ≈ 0.0072–0.0074, e ≈ 0.97–1.0.
 - Sıradaki: XFOIL polarlarıyla profil sürüklemesi (şerit yöntemi), toplam C_D, L/D ve C_L^1.5/C_D; C_L,max için kritik kesit.
 - Notlar: gövde merkez bölgesi kanat kesitleriyle temsil ediliyor (BWB), ayrı BODY yok. 300 dpi ölçümde Chupito motor yuvası ve kuyruk konumları Fusion modelinde güncellendi ama kayıt durumu belirsiz (çökme).
+
+### 2026-11-02: AVL istasyonları, merkez gövde, GA kararı
+- Planform Fusion'daki gibi kalır (tek polinom denendi: hücum kenarı 8. derecede ±3.4 mm, katsayılar anlamsız).
+- AVL yarım kanat 31 istasyon: merkez gövde (y < 85) 0, 46.4 (hücum gövdeye girer), 59.4 (elevon başı); dış kanat 85 → 395 yarım kosinüs, sabit 273.1, 290, 363.9, 395. Tam kosinüs y = 85'te sahte c_l tepesi verdi (C_L,max 0.92 → 0.77); 2.5 mm referans modelle gösterildi.
+- Elevon menteşesi düz: z = 0.3697·y + 68.8 (Peregrine elevon STL'si).
+- S_ref ve MAC gerçek planformdan (1 mm kesit). Şerit sürüklemesine yalnız gövde dışındaki veter kısmı girer.
+- Merkez gövde (y < 85) simetrik NACA 0009, tüm tasarımlarda sabit; stall ölçütü dışı. Gövde etkisi İP-2'de Fluent ile sabit düzeltme (ΔC_L0, ΔC_Lα, ΔC_m0, ΔC_mα) olarak kalibre edilecek. Tüp gövde çarpanları (Nielsen, DATCOM) uymadığı için kullanılmadı.
+- Veri seti GA ile (≥100 taban). Gövde ve planform sabit ("havuzu kontrollü tutmak"). Genler kök hariç 4 istasyonda (85, 290, 363.9, 395): profil 4, burulma 4, dihedral 3 panel = 11 gen.
+- Proje `abcmakine/btp-1` (özel) reposunda; `ucak_oml.step` (102 MB) hariç.
+
+#### Açık işler (İP-1)
+1. Amaç formülleri ve PI: uçuş süresi (C_L^1.5/C_D), menzil (L/D), dönüş (C_L,max ya da güvenli işletme sınırı), irtifa (itki/güç modeli gerekir: Chupito motor, pervane, batarya).
+2. Kısıtlar: SM alt sınırı, trim elevonu sınırı, dihedral için yanal kararlılık (C_lβ < 0, spiral).
+3. Profil kütüphanesi: ~20 profil (refleks + geleneksel), XFOIL polarları. (Başlandı.)
+4. Genlerin avl_model'e bağlanması: burulma, panel dihedralı, istasyon profili + polar karıştırma.
+5. Duyarlılık taraması (gen başına), sonra GA (tür, nüfus, kuşak).
+6. Elevon sapmasının profil sürüklemesi (elevonlu XFOIL polarları) – kullanıcı: sonra.
+7. Zincirin doğrulanması: kılavuz stall hızı 9.7 m/s (model 9.0 m/s), literatür rüzgâr tüneli verisi.
+8. CG: sabit SM hedefiyle tasarım başına CG yerleşimi (değerlendirilecek).
+9. Performans taraması yeni (simetrik merkez) düzenle yeniden koşulacak.
