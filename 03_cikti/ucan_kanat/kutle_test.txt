@@ -1,0 +1,7 @@
+Chupito          m 650 g | yuva 62-363 | CG araligi 238-322 | Xnp 253 | SM   5.8% GECERLI | elevon  -2.75 | Cnb 0.0004 | hacim ok
+Lo+25 winglet80  m 680 g | yuva 62-363 | CG araligi 274-354 | Xnp 334 | SM   8.0% GECERLI | elevon  -4.26 | Cnb 0.0206 | hacim ok
+ornek 1          m 631 g | yuva 66-171 | CG araligi 186-216 | Xnp 211 | SM   8.0% GECERLI | elevon  -3.76 | Cnb 0.0031 | hacim yetersiz
+ornek 2          m 629 g | yuva 62-326 | CG araligi 195-271 | Xnp 166 | SM -11.4% GECERSIZ: CG çok geride (SM düþük) | elevon  20.23 | Cnb -0.0017 | hacim ok
+ornek 3          m 652 g | yuva 65-187 | CG araligi 193-226 | Xnp 202 | SM   4.0% GECERSIZ: CG çok geride (SM düþük) | elevon  -1.86 | Cnb 0.0019 | hacim yetersiz
+ornek 4          m 698 g | yuva 162-417 | CG araligi 349-415 | Xnp 385 | SM   8.0% GECERLI | elevon  -3.85 | Cnb 0.0037 | hacim yetersiz
+ornek 5          m 687 g | yuva 61-430 | CG araligi 243-339 | Xnp 233 | SM  -3.0% GECERSIZ: CG çok geride (SM düþük) | elevon   4.85 | Cnb -0.0001 | hacim ok

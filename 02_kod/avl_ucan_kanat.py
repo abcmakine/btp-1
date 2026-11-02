@@ -183,16 +183,47 @@ def winglet_satirlari(P, K):
             f"{W['lam']*c0/1000:.6f}  {W['toe']:.3f}", "NACA", "0009"]
 
 
-def degerlendir(P, K, ad="ucan_kanat", cl=0.318):
-    """Nötr noktayı bul, CG'yi statik marj hedefine koy, trimle."""
-    b = yaz(P, K, ad)
+V_SEYIR = 15.3                     # m/s, Chupito seyir hızı (55 km/h)
+_P_CH = None
+
+
+def chupito_param():
+    global _P_CH
+    if _P_CH is None:
+        _P_CH = json.load(open(os.path.join(uk.KLASOR, "chupito_param.json"), encoding="utf-8"))["parametreler"]
+    return _P_CH
+
+
+def winglet_alani(P, K):
+    W = K.get("winglet") or {}
+    if W.get("h", 0) <= 0:
+        return 0.0
+    yt = kontrol_y(P)[2]
+    le_t, te_t = uk.planform(P, np.array([yt]))
+    c0 = W["k"] * (te_t[0] - le_t[0])
+    return 2 * 0.5 * (1 + W["lam"]) * c0 * W["h"] / 1e6               # iki winglet, m²
+
+
+def degerlendir(P, K, ad="ucan_kanat"):
+    """Nötr noktayı bul; kütle modelinden ulaşılabilir CG aralığını hesapla, hedef statik marja en yakın CG'yi
+    seç (batarya konumu), seyir C_L'sinde trimle. CG istenen SM aralığına giremiyorsa tasarım geçersizdir."""
+    import kutle
+    e0, _ = elevon_y(P)
+    le0, te0 = uk.planform(P, np.array([e0]))
+    elevon_x = le0[0] + ELEVON_MENTESE * (te0[0] - le0[0]) - 10.0
+    Kt = kutle.kutle_ve_cg(P, K["profil"][0], elevon_x, winglet_alani(P, K), P_ch=chupito_param())
+    S = uk.ozellik(P)["S_m2"]
+    cl = 2 * Kt["kutle_g"] / 1000 * 9.81 / (1.225 * V_SEYIR**2 * S)
+    b = yaz(P, K, ad, kutle=Kt["kutle_g"] / 1000)
     r = calistir(ad, cl, trim=False)["serbest"]
     if r.get("Xnp") is None:
         return {"hata": r}
-    xcg = r["Xnp"] - SM_HEDEF * b["MAC_m"]
-    b = yaz(P, K, ad, xcg=xcg)
+    cg = kutle.cg_sec(Kt, r["Xnp"] * 1000, b["MAC_m"] * 1000)
+    xcg = cg.get("x_cg_mm", r["Xnp"] * 1000 - SM_HEDEF * b["MAC_m"] * 1000) / 1000
+    b = yaz(P, K, ad, xcg=xcg, kutle=Kt["kutle_g"] / 1000)
     s = calistir(ad, cl)
-    return {"geometri": b, "hacim": hacim_kisit(P, K), **s}
+    kt = {k: v for k, v in Kt.items() if not k.startswith("_")}
+    return {"geometri": b, "hacim": hacim_kisit(P, K), "kutle": kt, "cg": cg, "CL_seyir": cl, **s}
 
 
 if __name__ == "__main__":

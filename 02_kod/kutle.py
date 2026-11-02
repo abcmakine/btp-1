@@ -1,0 +1,112 @@
+"""İP-1: kütle modeli ve gerçekleşebilir ağırlık merkezi (bileşen yerleşimi).
+
+CG tasarıma dayatılmaz; bileşenlerin yerinden hesaplanır. Ayarlanabilen tek bileşen bataryadır: batarya, merkez
+gövdenin içinde sığdığı bölgede (yükseklik ve genişlik yeterli) ileri-geri kaydırılabilir. Bu, tasarımın
+ulaşabileceği CG aralığını verir; istenen statik marj bu aralıkta değilse tasarım gerçekleşemez.
+
+Kütle (Chupito sınıfı tipik değerler; toplam 650 g Chupito'ya uydurulur):
+  sabit bileşenler (konum kuralı x: burundan geriye):
+    kamera + verici   burunda                         motor + pervane   kök firarının arkasında (itici)
+    ESC               kök veterinin %80'inde          alıcı + kablolama kök veterinin %35'inde
+    servolar (2)      elevon başında, menteşe önünde  batarya           batarya yuvasında, kaydırılabilir
+  yapı: planform (+ winglet) alanıyla orantılı; Chupito'da kalan kütle / Chupito alanı = alan yoğunluğu.
+  yapının CG'si: planform alanının ağırlık merkezi.
+Batarya yuvası: kök kesitinde iç yükseklik ≥ batarya yüksekliği + pay ve planform genişliği ≥ batarya genişliği +
+pay olan x aralığı (Chupito'nun resmi batarya yeri 50×50×150 mm).
+"""
+import os
+
+import numpy as np
+
+import ucan_kanat_param as uk
+from profil_tara import VT, oku
+
+SABIT = {                     # g
+    "kamera_verici": 25.0, "motor_pervane": 63.0, "esc": 25.0, "alici_kablo": 28.0, "servo": 18.0,
+    "batarya": 180.0,         # 3S 2200 mAh LiPo
+}
+BATARYA = {"boy": 105.0, "en": 35.0, "yukseklik": 25.0, "pay": 5.0}     # mm
+KUTLE_CHUPITO = 650.0          # g
+MOTOR_ARKA = 15.0              # mm, motor+pervane CG'si kök firarının arkasında
+SM_ARALIK = (0.05, 0.15)       # kabul edilen statik marj aralığı (MAC oranı)
+SM_HEDEF = 0.08
+
+
+def _kalinlik_dagilimi(ad, n=200):
+    P, i = oku(os.path.join(VT, ad + ".dat"))
+    ust, alt = P[:i + 1][::-1], P[i:]
+    x = np.linspace(0, 1, n)
+    return x, np.interp(x, ust[:, 0], ust[:, 1]) - np.interp(x, alt[:, 0], alt[:, 1])
+
+
+def yari_genislik(P, x, n=1500):
+    """Planformun x istasyonundaki yarı genişliği: le(y) ≤ x ≤ te(y) olan en büyük y."""
+    y = np.linspace(0, uk.S_YARI, n)
+    le, te = uk.planform(P, y)
+    ic = (le[None, :] <= x[:, None]) & (te[None, :] >= x[:, None])
+    return np.where(ic.any(1), np.max(np.where(ic, y[None, :], 0), 1), 0.0)
+
+
+def batarya_yuvasi(P, kok_profil):
+    """Batarya merkezinin gidebileceği x aralığı (mm); sığmıyorsa None."""
+    c0 = P["c0"]
+    xs, t = _kalinlik_dagilimi(kok_profil)
+    x = xs * c0
+    h_ic = t * c0
+    w = 2 * yari_genislik(P, x)
+    b = BATARYA
+    uygun = (h_ic >= b["yukseklik"] + b["pay"]) & (w >= b["en"] + b["pay"])
+    if not uygun.any():
+        return None
+    # en uzun kesintisiz uygun bölge
+    i = np.flatnonzero(np.diff(np.r_[0, uygun.astype(int), 0]))
+    bolge = max(zip(i[::2], i[1::2] - 1), key=lambda q: q[1] - q[0])
+    x0, x1 = x[bolge[0]], x[bolge[1]]
+    if x1 - x0 < b["boy"]:
+        return None
+    return x0 + b["boy"] / 2, x1 - b["boy"] / 2
+
+
+def _alan_merkezi(P, n=2000):
+    y = np.linspace(0, uk.S_YARI, n)
+    le, te = uk.planform(P, y)
+    c = te - le
+    S2 = np.trapezoid(c, y)
+    return 2 * S2 / 1e6, np.trapezoid(c * (le + te) / 2, y) / S2       # m², mm
+
+
+def alan_yogunlugu(P_ch):
+    S, _ = _alan_merkezi(P_ch)
+    return (KUTLE_CHUPITO - sum(SABIT.values())) / S                    # g/m²
+
+
+def kutle_ve_cg(P, kok_profil, elevon_x, winglet_alan_m2=0.0, P_ch=None, rho=None):
+    """Toplam kütle (g), bataryasız moment ve batarya konum aralığı -> ulaşılabilir CG aralığı (mm)."""
+    rho = rho or alan_yogunlugu(P_ch)
+    S, x_yapi = _alan_merkezi(P)
+    m_yapi = rho * (S + winglet_alan_m2)
+    c0 = P["c0"]
+    parca = [(SABIT["kamera_verici"], 0.06 * c0), (SABIT["motor_pervane"], c0 + MOTOR_ARKA),
+             (SABIT["esc"], 0.80 * c0), (SABIT["alici_kablo"], 0.35 * c0), (SABIT["servo"], elevon_x),
+             (m_yapi, x_yapi)]
+    m0 = sum(m for m, _ in parca); M0 = sum(m * x for m, x in parca)
+    m = m0 + SABIT["batarya"]
+    yuva = batarya_yuvasi(P, kok_profil)
+    if yuva is None:
+        return {"kutle_g": m, "yuva": None, "cg_aralik": None}
+    cg = [(M0 + SABIT["batarya"] * xb) / m for xb in yuva]
+    return {"kutle_g": m, "m_yapi_g": m_yapi, "yuva": yuva, "cg_aralik": cg, "_M0": M0, "_m": m}
+
+
+def cg_sec(K, xnp_mm, mac_mm):
+    """Hedef statik marja en yakın ulaşılabilir CG; SM_ARALIK dışında kalıyorsa gerçekleşemez."""
+    if K["cg_aralik"] is None:
+        return {"gecerli": False, "neden": "batarya sığmıyor"}
+    lo, hi = K["cg_aralik"]
+    hedef = xnp_mm - SM_HEDEF * mac_mm
+    x = float(np.clip(hedef, lo, hi))
+    sm = (xnp_mm - x) / mac_mm
+    ok = SM_ARALIK[0] - 1e-9 <= sm <= SM_ARALIK[1] + 1e-9
+    xb = (x * K["_m"] - K["_M0"]) / SABIT["batarya"]
+    return {"gecerli": ok, "x_cg_mm": x, "SM": sm, "batarya_x_mm": xb,
+            "neden": "" if ok else ("CG çok geride (SM düşük)" if sm < SM_ARALIK[0] else "CG çok önde (SM yüksek)")}
