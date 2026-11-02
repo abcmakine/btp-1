@@ -527,3 +527,20 @@ btp1/
 7. Zincirin doğrulanması: kılavuz stall hızı 9.7 m/s (model 9.0 m/s), literatür rüzgâr tüneli verisi.
 8. CG: sabit SM hedefiyle tasarım başına CG yerleşimi (değerlendirilecek).
 9. Performans taraması yeni (simetrik merkez) düzenle yeniden koşulacak.
+
+### 2026-11-03: Kuyruksuz parametrik uçan kanat, kütle modeli, değerlendirme zinciri, NSGA-II
+- Kullanıcı düzeltmesi: Chupito yalnız temel geometri; tüm uçak tek uçan kanat, kuyruksuz (dikey kuyruk yok), açıklık sabit 790 mm.
+- `ucan_kanat_param.py`: 10 planform parametresi (burun eğrisi, kırılma, dış kanat, yuvarlak uç, teğet sürekli geçiş); Chupito zarfına uydurma, hücum RMS 1.9 mm.
+- `avl_ucan_kanat.py`: 4 kontrol istasyonunda profil (koordinat karışımı), burulma, dihedral; winglet (5 gen, kök veteri = uç veteri); iç hacim ≥ %85 Chupito gövdesi.
+- `merkez_profil_tara.py`: %14–20 merkez kesit profilleri (NACA 23015/23018, GOE683, DAVIS, E474, E1213); temel kök NACA 23018.
+- `kutle.py`: tipik bileşenler, alanla orantılı yapı (2.05 kg/m²), batarya yuvası → ulaşılabilir CG; Chupito CG 238 mm (kılavuz 237 mm).
+- Bulgu: Chupito ileri oklu planformda winglet C_nβ'yi düşürüyor; geriye ok gerekli (Λo +25°, h 80 mm → 0.021/rad).
+- `performans_uk.py`: tam zincir (trimli C_L taraması, karışık polar şerit sürüklemesi, C_L,max, t, R, V_s, R_min, kısıtlar, PI). Chupito: t 114 dk, R 87 km, V_s 8.9 m/s (kılavuz 9.7), R_min 8.5 m.
+- `ga.py`: NSGA-II (25 gen, 4 amaç), paralel işçiler; GA'da AVL 6×10 mm (12×5'e göre C_Di −%3, 22 kat hızlı), Pareto cephesi sonda 12×5 ile yenilenecek. Duman testi (16 tasarım) çalıştı, tasarım başına ~5–8 s.
+- Spiral ölçütü kısıttan çıkarıldı (AVL viskoz C_nr'yi içermiyor), izleniyor.
+
+#### Yarın (kalanlar)
+1. Çok Re'li profil taraması bitti mi bak (`03_cikti/profil_tarama/coklu_re_log.txt`); `profil_tara.py --asama sec` ile yeni 20 profil, değişenlerin 9 Re polarları (`xfoil_polar.py --liste`).
+2. Küçük GA denemesi (24 birey × 3 nesil); C_nβ ≥ 0.03 ulaşılabilir mi bak; uzun koşu için süre tahminiyle kullanıcıya SOR (onaysız başlatma).
+3. Rapor: 4.3–4.4 ve 4.6'yı (çok Re kararı) yeni seçimle güncelle; 5.3'te spiral satırı "izlenir"; GA sonuçları bölümü.
+4. Eşikler ekip onayı bekliyor: SM %5–15, |elevon| ≤ 8°, C_nβ ≥ 0.03, stall payı 0.9, gen aralıkları.
