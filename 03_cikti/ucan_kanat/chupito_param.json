@@ -1,0 +1,80 @@
+{
+ "parametreler": {
+  "c0": 489.67481728527076,
+  "yk": 49.54944981334583,
+  "xk": 237.20415006828745,
+  "p": 3.6875177186550694,
+  "ck": 214.68803808032288,
+  "Lo": -8.667929997568733,
+  "lam": 0.6655543576679549,
+  "yt_f": 0.7147316021688525,
+  "eps": 0.25072315476021995,
+  "d": 10.07098501728903
+ },
+ "aciklama": {
+  "c0": "kök veteri (burundan firara), mm",
+  "yk": "merkez gövde yarı genişliği (kırılma), mm",
+  "xk": "kırılmada hücum kenarının burundan uzaklığı, mm",
+  "p": "burun biçim üssü (>1 küt)",
+  "ck": "kırılma veteri, mm",
+  "Lo": "dış kanat hücum ok açısı, derece (+ geriye)",
+  "lam": "sivrilme, uç bölgesi başı veteri / kırılma veteri",
+  "yt_f": "uç yuvarlamasının başladığı yer (dış kanat oranı)",
+  "eps": "uçta kalan veter oranı",
+  "d": "kırılma geçişinin yarı genişliği, mm"
+ },
+ "aralik": {
+  "c0": [
+   300,
+   560
+  ],
+  "yk": [
+   40,
+   140
+  ],
+  "xk": [
+   80,
+   300
+  ],
+  "p": [
+   1.0,
+   4.0
+  ],
+  "ck": [
+   140,
+   320
+  ],
+  "Lo": [
+   -15,
+   35
+  ],
+  "lam": [
+   0.3,
+   1.0
+  ],
+  "yt_f": [
+   0.6,
+   0.9
+  ],
+  "eps": [
+   0.2,
+   0.6
+  ],
+  "d": [
+   3,
+   45
+  ]
+ },
+ "uydurma_hatasi": {
+  "le_max_mm": 9.434696414554864,
+  "le_rms_mm": 1.9277827755668215,
+  "le_p95_mm": 3.1727326972170027,
+  "te_max_mm": 8.877475524979056
+ },
+ "ozellik": {
+  "S_m2": 0.1520165875553347,
+  "AR": 4.105473027887992,
+  "MAC_mm": 242.19091157492446,
+  "c_min": 28.63977471791486
+ }
+}
