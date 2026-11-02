@@ -12,8 +12,8 @@ Elevon: dış kanatta, kırılmadan sonra ve uç bölgesinden önce; menteşe ve
 gövdede birkaç, dış kanatta yarım kosinüs (uçta sık).
 Ağırlık merkezi: nötr noktanın SM_HEDEF·MAC önüne konur (her tasarımda aynı statik marj).
 Winglet (kuyruksuz tasarımda yön kararlılığı): uçta ayrı yüzey, NACA 0009; K["winglet"] = {h: yükseklik mm,
-  egim: dikeyden dışa eğim derece, ok: hücum ok açısı derece, k: kök veteri / uç bölgesi başı veteri ct, lam: sivrilme,
-  toe: burun içe açı derece}. Kök veterinin firarı kanat ucunun firarıyla hizalı. h = 0 winglet yok demektir.
+  egim: dikeyden dışa eğim derece, ok: hücum ok açısı derece, lam: sivrilme, toe: burun içe
+  açı derece}. Kök veteri kanat ucunun veterine eşit (uçtaki veter ε ile belirlenir). h = 0 winglet yok demektir.
 
 Kullanım: py -3.12 avl_ucan_kanat.py  -> Chupito parametreleriyle 03_cikti/avl/ucan_kanat.avl ve kontrol çıktısı
 """
@@ -27,6 +27,8 @@ from avl_calistir import KLASOR, calistir
 from profil_tara import VT, geometri, oku
 
 KESIT_SAYISI = 31
+NCHORD = 12                        # veter boyunca girdap sayısı
+SERIT_MM = 5.0                     # açıklık boyunca girdap şeridi genişliği (mm)
 ELEVON_MENTESE = 0.75              # menteşe/veter
 ELEVON_PAY = 0.05                  # elevon, kırılmadan ve uç başından dış kanat açıklığının bu oranı kadar içeride
 SM_HEDEF = 0.08                    # statik marj (MAC oranı)
@@ -34,8 +36,8 @@ HACIM_ORAN = 0.85                  # iç hacim kısıtı: merkez hacmi ve kök k
 UK_DIR = "uk"                      # karışık profil dosyaları (AVL klasörüne göre)
 KESIT_CHUPITO = {"profil": ["naca23018", "mh60", "mh60", "mh60"],  # kök: kalın merkez kesit (merkez_profil_tara)
                  "burulma": [0.0, 0.0, 0.0, 0.0], "dihedral": [0.0, 0.0, 3.0],
-                 "winglet": {"h": 0.0, "egim": 0.0, "ok": 30.0, "k": 0.8, "lam": 0.6, "toe": 0.0}}
-WINGLET_ARALIK = {"h": (0, 120), "egim": (0, 30), "ok": (0, 45), "k": (0.4, 1.0), "lam": (0.3, 1.0), "toe": (-4, 2)}
+                 "winglet": {"h": 0.0, "egim": 0.0, "ok": 30.0, "lam": 0.6, "toe": 0.0}}
+WINGLET_ARALIK = {"h": (0, 120), "egim": (0, 30), "ok": (0, 45), "lam": (0.3, 1.0), "toe": (-4, 2)}
 CNB_MIN = 0.03                     # yön kararlılığı alt sınırı, 1/rad (geçici; kısıtlar konuşulunca kesinleşecek)
 
 
@@ -130,8 +132,8 @@ def hacim_kisit(P, K, G=None):
     return {**h, "hacim_oran": o_V, "kalinlik_oran": o_h, "saglar": bool(min(o_V, o_h) >= HACIM_ORAN)}
 
 
-def yaz(P, K, ad="ucan_kanat", xcg=None, kutle=0.65):
-    os.makedirs(os.path.join(KLASOR, UK_DIR), exist_ok=True)
+def yaz(P, K, ad="ucan_kanat", xcg=None, kutle=0.65, klasor=KLASOR):
+    os.makedirs(os.path.join(klasor, UK_DIR), exist_ok=True)
     o = uk.ozellik(P)
     S, mac, b = o["S_m2"], o["MAC_mm"] / 1000, 2 * uk.S_YARI / 1000
     ys = istasyonlar(P)
@@ -141,40 +143,39 @@ def yaz(P, K, ad="ucan_kanat", xcg=None, kutle=0.65):
         yy = np.linspace(0, uk.S_YARI, 2000); l2, t2 = uk.planform(P, yy); c2 = t2 - l2
         xcg = (np.trapezoid(c2 * (l2 + 0.25 * c2), yy) / np.trapezoid(c2, yy)) / 1000
     L = [f"{ad} - parametrik ucan kanat", "0.0", "0  0  0.0", f"{S:.6f}  {mac:.6f}  {b:.6f}",
-         f"{xcg:.6f}  0.0  0.0", "0.0", "#", "SURFACE", "Kanat", "12  1.0", "YDUPLICATE", "0.0", "ANGLE", "0.0"]
+         f"{xcg:.6f}  0.0  0.0", "0.0", "#", "SURFACE", "Kanat", f"{NCHORD}  1.0", "YDUPLICATE", "0.0", "ANGLE", "0.0"]
     for i, y in enumerate(ys):
         a1, a2, w, teta, z = kesit_degeri(P, K, y)
         x, u, al = karisim(a1, a2, w)
         dosya = f"{UK_DIR}/k{i:02d}.dat"
-        with open(os.path.join(KLASOR, dosya), "w") as f:
+        with open(os.path.join(klasor, dosya), "w") as f:
             f.write(f"k{i:02d} {a1}/{a2} {w:.2f}\n")
             for xi, yi in zip(np.r_[x[::-1], x[1:]], np.r_[u[::-1], al[1:]]):
                 f.write(f"{xi:.6f} {yi:.6f}\n")
         c = te[i] - le[i]
         gen = ys[i + 1] - y if i + 1 < len(ys) else 5.0
-        ns = max(1, int(round(gen / 5.0)))
+        ns = max(1, int(round(gen / SERIT_MM)))
         L += ["SECTION", f"{le[i]/1000:.6f}  {y/1000:.6f}  {z/1000:.6f}  {c/1000:.6f}  {teta:.4f}  {ns}  0.0",
               "AFILE", dosya]
         if e0 - 1e-6 <= y <= e1 + 1e-6:
             L += ["CONTROL", f"elevon  1.0  {ELEVON_MENTESE:.3f}  0.0 0.0 0.0  1.0"]
     L += winglet_satirlari(P, K)
-    open(os.path.join(KLASOR, ad + ".avl"), "w").write("\n".join(L) + "\n")
+    open(os.path.join(klasor, ad + ".avl"), "w").write("\n".join(L) + "\n")
     m = ["Lunit = 1.0 m", "Munit = 1.0 kg", "Tunit = 1.0 s", "g = 9.81", "rho = 1.225",
          f"{kutle:.3f}  {xcg:.4f}  0.0  0.0  0.006  0.004  0.010"]
-    open(os.path.join(KLASOR, ad + ".mass"), "w").write("\n".join(m) + "\n")
+    open(os.path.join(klasor, ad + ".mass"), "w").write("\n".join(m) + "\n")
     return {"S_m2": S, "MAC_m": mac, "AR": o["AR"], "Xcg_m": xcg, "istasyon": len(ys)}
 
 
 def winglet_satirlari(P, K):
-    """Uçta winglet yüzeyi (AVL SURFACE); kök veterinin firarı kanat ucunun firarıyla hizalı."""
+    """Uçta winglet yüzeyi (AVL SURFACE). Kök veteri kanat ucunun veterine eşit ve onunla hizalı (winglet uçtan
+    taşmaz); büyük winglet kökü için uçta daha fazla veter (ε) gerekir."""
     W = K.get("winglet") or {}
     if W.get("h", 0) <= 0:
         return []
-    s, yt = uk.S_YARI, kontrol_y(P)[2]
-    _, te_s = uk.planform(P, np.array([s]))
-    le_t, te_t = uk.planform(P, np.array([yt]))
-    c0 = W["k"] * (te_t[0] - le_t[0])
-    x0, z0 = te_s[0] - c0, kesit_degeri(P, K, s)[4]
+    s = uk.S_YARI
+    le_s, te_s = uk.planform(P, np.array([s]))
+    x0, c0, z0 = le_s[0], te_s[0] - le_s[0], kesit_degeri(P, K, s)[4]
     h, eg = W["h"], np.radians(W["egim"])
     x1 = x0 + h * np.tan(np.radians(W["ok"]))
     return ["#", "SURFACE", "Winglet", "8  1.0  8  1.0", "YDUPLICATE", "0.0",
@@ -198,10 +199,8 @@ def winglet_alani(P, K):
     W = K.get("winglet") or {}
     if W.get("h", 0) <= 0:
         return 0.0
-    yt = kontrol_y(P)[2]
-    le_t, te_t = uk.planform(P, np.array([yt]))
-    c0 = W["k"] * (te_t[0] - le_t[0])
-    return 2 * 0.5 * (1 + W["lam"]) * c0 * W["h"] / 1e6               # iki winglet, m²
+    le_s, te_s = uk.planform(P, np.array([uk.S_YARI]))
+    return 2 * 0.5 * (1 + W["lam"]) * (te_s[0] - le_s[0]) * W["h"] / 1e6     # iki winglet, m²
 
 
 def degerlendir(P, K, ad="ucan_kanat"):

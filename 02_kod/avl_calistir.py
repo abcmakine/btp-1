@@ -22,24 +22,24 @@ def oku(yol):
     return t, deger
 
 
-def calistir(ad="temiz", cl=0.318, trim=True):
+def calistir(ad="temiz", cl=0.318, trim=True, klasor=KLASOR):
     for f in ("st_serbest.txt", "ft_serbest.txt", "st_trim.txt", "ft_trim.txt"):
-        p = os.path.join(KLASOR, f)
+        p = os.path.join(klasor, f)
         if os.path.exists(p):
             os.remove(p)
     k = [f"LOAD {ad}.avl", "OPER", f"a c {cl}", "x", "st st_serbest.txt", "ft ft_serbest.txt"]
     if trim:
         k += ["d1 pm 0", "x", "st st_trim.txt", "ft ft_trim.txt"]
     k += ["", "QUIT"]
-    r = subprocess.run([AVL], input="\n".join(k) + "\n", capture_output=True, text=True, cwd=KLASOR, timeout=120)
+    r = subprocess.run([AVL], input="\n".join(k) + "\n", capture_output=True, text=True, cwd=klasor, timeout=120)
     sonuc = {}
     for etiket in ("serbest", "trim") if trim else ("serbest",):
-        p = os.path.join(KLASOR, f"st_{etiket}.txt")
+        p = os.path.join(klasor, f"st_{etiket}.txt")
         if not os.path.exists(p):
             sonuc[etiket] = {"hata": r.stdout[-600:]}
             continue
         t, d = oku(p)
-        _, f = oku(os.path.join(KLASOR, f"ft_{etiket}.txt"))
+        _, f = oku(os.path.join(klasor, f"ft_{etiket}.txt"))
         sonuc[etiket] = {"alfa": d("Alpha"), "CL": d("CLtot"), "CDi": d("CDind"), "Cm": d("Cmtot"),
                          "e": d("e"), "Xnp": d("Xnp"), "CLa": d("CLa"), "Cma": d("Cma"),
                          "Cnb": d("Cnb"), "Clb": d("Clb"), "elevon": f("elevon")}

@@ -1,0 +1,276 @@
+"""İP-1: kuyruksuz uçan kanat için çok amaçlı genetik algoritma (NSGA-II, Deb vd. 2002) ve veri seti.
+
+Genler (25): planform 10 (ucan_kanat_param.ARALIK), burulma 3 (kırılma, uç başı, uç; kök 0°), dihedral 3 panel,
+winglet 5 (h, eğim, ok, λ_w, toe), profil 4 (kök: merkez kesit kütüphanesi; kırılma, uç başı, uç: kanat kütüphanesi).
+Amaçlar (4, hepsi küçültülür): -t (uçuş süresi), -R (menzil), V_s (stall hızı), R_min (dönüş yarıçapı).
+Kısıtlar: Deb'in kısıtlı baskınlığı; ihlal derecesi kısıtların normalize aşımlarının toplamı (performans_uk).
+Operatörler: sürekli genlerde SBX çaprazlama (η=15) ve polinom mutasyon (η=20, p=1/n); profil genlerinde tekdüze
+çaprazlama ve rastgele yeniden seçim. Başlangıç nüfusu: Chupito karşılığı + Latin hiperküp.
+Her değerlendirme veri setine yazılır (03_cikti/ga/veri_seti.csv): genler, senaryo değerleri, kısıtlar, nesil.
+Senaryo PI'ları veri setinden sonradan hesaplanır (performans_uk.SENARYO).
+
+Kullanım: py -3.12 ga.py --nufus 48 --nesil 30 --isci 6 [--devam]
+"""
+import argparse
+import csv
+import json
+import os
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from scipy.stats import qmc
+
+import performans_uk as pu
+import ucan_kanat_param as uk
+from montaj import KOK
+
+KLASOR = os.path.join(KOK, "03_cikti", "ga")
+TARAMA = os.path.join(KOK, "03_cikti", "profil_tarama")
+BURULMA_ARALIK = [(-3, 3), (-6, 2), (-8, 2)]               # kırılma, uç başı, uç (derece; kök 0°)
+DIHEDRAL_ARALIK = [(-2, 4), (-2, 8), (-5, 15)]             # merkez, dış kanat, uç paneli (derece)
+WINGLET_ADLAR = ["h", "egim", "ok", "lam", "toe"]
+GA_NCHORD, GA_SERIT = 6, 10.0                              # GA'da AVL çözünürlüğü (12 × 5 mm'ye göre C_Di ~%3 düşük,
+                                                           # kararlılık türevleri aynı; Pareto cephesi sonda 12 × 5 ile yenilenir)
+
+
+def kutuphane():
+    oku_ = lambda ad: [r["profil"] for r in csv.DictReader(open(os.path.join(TARAMA, ad), encoding="utf-8"))]
+    return oku_("merkez_secilen.csv"), oku_("secilen.csv")
+
+
+MERKEZ, KANAT = kutuphane()
+SUREKLI = ([(k, uk.ARALIK[k]) for k in uk.ADLAR] + [(f"burulma{i+1}", a) for i, a in enumerate(BURULMA_ARALIK)]
+           + [(f"dihedral{i+1}", a) for i, a in enumerate(DIHEDRAL_ARALIK)]
+           + [(f"w_{k}", pu.au.WINGLET_ARALIK[k]) for k in WINGLET_ADLAR])
+KESIKLI = [("profil_kok", MERKEZ), ("profil_kirilma", KANAT), ("profil_ucbas", KANAT), ("profil_uc", KANAT)]
+LO = np.array([a[0] for _, a in SUREKLI], float)
+HI = np.array([a[1] for _, a in SUREKLI], float)
+
+
+def coz(x, z):
+    """Gen vektörü -> (planform P, kesit K)."""
+    v = dict(zip([k for k, _ in SUREKLI], x))
+    P = {k: float(v[k]) for k in uk.ADLAR}
+    K = {"profil": [KESIKLI[i][1][int(z[i])] for i in range(4)],
+         "burulma": [0.0] + [float(v[f"burulma{i+1}"]) for i in range(3)],
+         "dihedral": [float(v[f"dihedral{i+1}"]) for i in range(3)],
+         "winglet": {k: float(v[f"w_{k}"]) for k in WINGLET_ADLAR}}
+    return P, K
+
+
+def chupito_genleri():
+    ch = pu.au.chupito_param()
+    x = np.array([ch[k] for k in uk.ADLAR] + [0, 0, 0] + [0, 0, 3] + [0, 0, 30, 0.6, 0], float)
+    z = np.array([MERKEZ.index("naca23018"), KANAT.index("mh60"), KANAT.index("mh60"), KANAT.index("mh60")])
+    return np.clip(x, LO, HI), z
+
+
+def ihlal(d):
+    """Kısıt ihlal derecesi (0: uygun)."""
+    if not d.get("neden"):
+        return 0.0
+    if "t_dk" not in d:                                   # performans hesaplanamadı (geometri, CG, AVL, işletme)
+        sm = d.get("SM")
+        return 10.0 if sm is None or not np.isfinite(sm) else 2.0 + abs(sm - 0.08) * 10
+    v = 0.0
+    if d.get("Cnb") is not None:
+        v += max(0.0, (pu.CNB_MIN - d["Cnb"]) / pu.CNB_MIN)
+    v += 1.0 if (d.get("Clb") is None or d["Clb"] >= 0) else 0.0
+    v += max(0.0, (abs(d.get("elevon_seyir", 0)) - pu.ELEVON_MAX) / pu.ELEVON_MAX)
+    v += max(0.0, (0.85 - min(d.get("hacim_oran", 1), d.get("kalinlik_oran", 1))) / 0.85)
+    return v
+
+
+def amaclar(d):
+    if "t_dk" not in d:
+        return np.full(4, np.inf)
+    return np.array([-d["t_dk"], -d["menzil_km"], d["Vs"], d["Rmin"]])
+
+
+def _degerlendir(arg):
+    x, z = arg
+    pu.au.NCHORD, pu.au.SERIT_MM = GA_NCHORD, GA_SERIT
+    P, K = coz(x, z)
+    klasor = os.path.join(pu.KLASOR, f"is_{os.getpid()}")
+    try:
+        d = pu.degerlendir(P, K, klasor=klasor)
+    except Exception as e:                                # tek bir tasarımın hatası GA'yı durdurmasın
+        d = {"gecerli": False, "neden": [f"hata: {e}"]}
+    return d
+
+
+# --- NSGA-II ---
+def baskin(a, b, va, vb):
+    if va == 0 and vb == 0:
+        return np.all(a <= b) and np.any(a < b)
+    if va == 0 or vb == 0:
+        return va == 0
+    return va < vb
+
+
+def siralama(F, V):
+    n = len(F)
+    S = [[] for _ in range(n)]; c = np.zeros(n, int); cephe = [[]]
+    for i in range(n):
+        for j in range(n):
+            if i != j:
+                if baskin(F[i], F[j], V[i], V[j]):
+                    S[i].append(j)
+                elif baskin(F[j], F[i], V[j], V[i]):
+                    c[i] += 1
+        if c[i] == 0:
+            cephe[0].append(i)
+    k = 0
+    while cephe[k]:
+        yeni = []
+        for i in cephe[k]:
+            for j in S[i]:
+                c[j] -= 1
+                if c[j] == 0:
+                    yeni.append(j)
+        k += 1; cephe.append(yeni)
+    rank = np.zeros(n, int)
+    for k, f in enumerate(cephe):
+        rank[f] = k
+    return rank, cephe[:-1]
+
+
+def kalabalik(F, idx):
+    d = np.zeros(len(idx))
+    if len(idx) <= 2:
+        return d + np.inf
+    G = F[idx]
+    G = np.where(np.isfinite(G), G, 1e9)
+    for m in range(G.shape[1]):
+        o = np.argsort(G[:, m]); aralik = G[o[-1], m] - G[o[0], m] + 1e-12
+        d[o[0]] = d[o[-1]] = np.inf
+        d[o[1:-1]] += (G[o[2:], m] - G[o[:-2], m]) / aralik
+    return d
+
+
+def sec_hayatta(F, V, N):
+    rank, cephe = siralama(F, V)
+    secilen = []
+    for f in cephe:
+        if len(secilen) + len(f) <= N:
+            secilen += f
+        else:
+            d = kalabalik(F, f)
+            secilen += [f[i] for i in np.argsort(-d)[:N - len(secilen)]]
+            break
+    return np.array(secilen), rank
+
+
+def turnuva(rank, kd, rng):
+    i, j = rng.integers(0, len(rank), 2)
+    if rank[i] != rank[j]:
+        return i if rank[i] < rank[j] else j
+    return i if kd[i] > kd[j] else j
+
+
+def sbx(a, b, rng, eta=15.0, pc=0.9):
+    c1, c2 = a.copy(), b.copy()
+    if rng.random() > pc:
+        return c1, c2
+    for k in range(len(a)):
+        if rng.random() < 0.5 and abs(a[k] - b[k]) > 1e-12:
+            u = rng.random()
+            beta = (2 * u) ** (1 / (eta + 1)) if u <= 0.5 else (1 / (2 * (1 - u))) ** (1 / (eta + 1))
+            c1[k] = 0.5 * ((1 + beta) * a[k] + (1 - beta) * b[k])
+            c2[k] = 0.5 * ((1 - beta) * a[k] + (1 + beta) * b[k])
+    return np.clip(c1, LO, HI), np.clip(c2, LO, HI)
+
+
+def mutasyon(x, rng, eta=20.0):
+    x = x.copy(); p = 1.0 / len(x)
+    for k in range(len(x)):
+        if rng.random() < p:
+            u, d = rng.random(), HI[k] - LO[k]
+            dq = (2 * u) ** (1 / (eta + 1)) - 1 if u < 0.5 else 1 - (2 * (1 - u)) ** (1 / (eta + 1))
+            x[k] = np.clip(x[k] + dq * d, LO[k], HI[k])
+    return x
+
+
+def kesikli_cocuk(a, b, rng, p=0.1):
+    z = np.where(rng.random(len(a)) < 0.5, a, b)
+    for i in range(len(z)):
+        if rng.random() < p:
+            z[i] = rng.integers(0, len(KESIKLI[i][1]))
+    return z
+
+
+def kaydet(yol, nesil, x, z, d):
+    satir = {"nesil": nesil, **dict(zip([k for k, _ in SUREKLI], np.round(x, 4))),
+             **{KESIKLI[i][0]: KESIKLI[i][1][int(z[i])] for i in range(4)},
+             **{k: (round(v, 5) if isinstance(v, float) else v) for k, v in d.items()
+                if k not in ("neden", "elevon_aralik")},
+             "neden": "; ".join(d.get("neden", [])), "ihlal": round(ihlal(d), 4)}
+    yeni = not os.path.exists(yol)
+    alanlar = ANAHTARLAR
+    with open(yol, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, alanlar, extrasaction="ignore")
+        if yeni:
+            w.writeheader()
+        w.writerow(satir)
+
+
+ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
+              + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "Cnb",
+                 "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
+                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran"])
+
+
+def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti"):
+    os.makedirs(KLASOR, exist_ok=True)
+    yol = os.path.join(KLASOR, ad + ".csv")
+    if os.path.exists(yol):
+        os.remove(yol)
+    rng = np.random.default_rng(tohum)
+    x0, z0 = chupito_genleri()
+    X = [x0] + list(qmc.scale(qmc.LatinHypercube(d=len(LO), seed=tohum).random(nufus - 1), LO, HI))
+    Z = [z0] + [np.array([rng.integers(0, len(k[1])) for k in KESIKLI]) for _ in range(nufus - 1)]
+    t0 = time.time()
+    with ProcessPoolExecutor(isci) as ex:
+        D = list(ex.map(_degerlendir, zip(X, Z)))
+        for x, z, d in zip(X, Z, D):
+            kaydet(yol, 0, x, z, d)
+        X, Z = np.array(X), np.array(Z)
+        F = np.array([amaclar(d) for d in D]); V = np.array([ihlal(d) for d in D])
+        for g in range(1, nesil + 1):
+            rank, cephe = siralama(F, V)
+            kd = np.zeros(len(F))
+            for f in cephe:
+                kd[f] = kalabalik(F, f)
+            Xc, Zc = [], []
+            while len(Xc) < nufus:
+                a, b = turnuva(rank, kd, rng), turnuva(rank, kd, rng)
+                c1, c2 = sbx(X[a], X[b], rng)
+                Xc += [mutasyon(c1, rng), mutasyon(c2, rng)]
+                Zc += [kesikli_cocuk(Z[a], Z[b], rng), kesikli_cocuk(Z[b], Z[a], rng)]
+            Xc, Zc = np.array(Xc[:nufus]), np.array(Zc[:nufus])
+            Dc = list(ex.map(_degerlendir, zip(Xc, Zc)))
+            for x, z, d in zip(Xc, Zc, Dc):
+                kaydet(yol, g, x, z, d)
+            XA, ZA, DA = np.r_[X, Xc], np.r_[Z, Zc], D + Dc
+            FA = np.r_[F, [amaclar(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
+            s, _ = sec_hayatta(FA, VA, nufus)
+            X, Z, D, F, V = XA[s], ZA[s], [DA[i] for i in s], FA[s], VA[s]
+            n_gec = int((V == 0).sum())
+            en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)
+                  for j, k in enumerate(["-t", "-R", "Vs", "Rmin"])}
+            print(f"nesil {g}/{nesil}: geçerli {n_gec}/{nufus}, en iyiler {en}, {time.time()-t0:.0f} s", flush=True)
+    json.dump({"X": X.tolist(), "Z": Z.tolist(), "F": F.tolist(), "V": V.tolist()},
+              open(os.path.join(KLASOR, ad + "_son_nufus.json"), "w"))
+    return yol
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--nufus", type=int, default=48)
+    ap.add_argument("--nesil", type=int, default=30)
+    ap.add_argument("--isci", type=int, default=6)
+    ap.add_argument("--tohum", type=int, default=1)
+    ap.add_argument("--ad", default="veri_seti")
+    a = ap.parse_args()
+    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad))

@@ -137,9 +137,13 @@ def ozet(P):
             "E_max": float(E.max()), "nokta": len(P)}
 
 
+def xfoil_dosya(re):
+    return "xfoil.csv" if int(re) == 150000 else f"xfoil_Re{int(re)}.csv"
+
+
 def asama_xfoil(adaylar, re, isci):
     sat, eski = [], {}
-    yol = os.path.join(KLASOR, "xfoil.csv")
+    yol = os.path.join(KLASOR, xfoil_dosya(re))
     if os.path.exists(yol):                                 # kaldığı yerden devam
         for r in csv.DictReader(open(yol, encoding="utf-8")):
             eski[r["profil"]] = r
@@ -153,7 +157,7 @@ def asama_xfoil(adaylar, re, isci):
             o = ozet(f.result())
             sat.append({**g, "re": re, **({k: round(v, 5) for k, v in o.items()} if o else {}), "yakinsadi": bool(o)})
             if n % 20 == 0 or n == len(yapilacak):
-                yaz(sat, "xfoil.csv")
+                yaz(sat, xfoil_dosya(re))
                 print(f"  {n}/{len(yapilacak)}", flush=True)
     return sat
 
@@ -179,6 +183,8 @@ def asama_sec():
     ref = [r for r in R if r["refleks"] and f(r, "cm_seyir") > -0.04]
     gel = [r for r in R if not r["refleks"] and -0.10 < f(r, "cm_seyir") <= -0.0]
     puan(ref); puan(gel)
+    if COKLU_RE:
+        ref, gel = coklu_re_puan(ref, f), coklu_re_puan(gel, f)
     n_ref = N_SEC * 3 // 5
     # geleneksel: puan yüksek kamburluğu ödüllendirir ve hepsi C_m ≈ -0.09'da toplanır; C_m bantlarından ayrı ayrı al
     bant = [(-0.04, 0.0), (-0.07, -0.04), (-0.10, -0.07)]
@@ -194,6 +200,37 @@ def asama_sec():
         r["sinif"] = "refleks" if r["refleks"] else "geleneksel"
     yaz(secim, "secilen.csv")
     return secim
+
+
+COKLU_RE = True
+RE_PUAN = (60e3, 150e3, 300e3)                       # çok Re'li puan: kanat ucundan merkeze kadar Re aralığı
+CD_ALT = {60000: 0.008, 150000: 0.006, 300000: 0.004}   # sahte yakınsama süzgeci (Re'ye göre c_d alt sınırı)
+CEZA_STD = 0.5                                       # Re'ler arası puan tutarsızlığı cezası
+
+
+def coklu_re_puan(grup, f):
+    """Her Re'de sınıf içi z-puanı (aynı ölçüt ve ağırlıklar); son puan = ortalama - CEZA_STD·std. Herhangi bir
+    Re'de yakınsamayan ya da süzgece takılan profil elenir (tek Re'de iyi görünüp diğerlerinde bozulanlar dahil)."""
+    tablo = {150000: {r["profil"]: r for r in grup}}
+    for re in RE_PUAN:
+        if int(re) == 150000:
+            continue
+        yol = os.path.join(KLASOR, xfoil_dosya(re))
+        tablo[int(re)] = {r["profil"]: r for r in csv.DictReader(open(yol, encoding="utf-8"))
+                          if r.get("yakinsadi") == "True" and r.get("cd_seyir") not in ("", "nan")
+                          and f(r, "LD_max") < 150 and f(r, "cd_seyir") > CD_ALT[int(re)]}
+    ortak = [r for r in grup if all(r["profil"] in tablo[int(re)] for re in RE_PUAN)]
+    P = np.zeros((len(ortak), len(RE_PUAN)))
+    for j, re in enumerate(RE_PUAN):
+        T = tablo[int(re)]
+        for k, w, yon in (("E_max", 0.4, 1), ("cd_seyir", 0.3, -1), ("cl_max", 0.3, 1)):
+            v = np.array([f(T[r["profil"]], k) for r in ortak]) * yon
+            P[:, j] += w * (v - v.mean()) / (v.std() + 1e-12)
+    for r, p in zip(ortak, P):
+        r["puan_tek_re"] = r["puan"]
+        r["puan_re"] = ";".join(f"{q:+.2f}" for q in p)
+        r["puan"] = float(p.mean() - CEZA_STD * p.std())
+    return ortak
 
 
 def cesitli(grup, n):
@@ -238,7 +275,7 @@ def ciz(secim):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--asama", default="hepsi", choices=["geometri", "xfoil", "sec", "hepsi"])
+    ap.add_argument("--asama", default="hepsi", choices=["geometri", "xfoil", "xfoil_ek", "sec", "hepsi"])
     ap.add_argument("--isci", type=int, default=6)
     ap.add_argument("--re", type=float, default=150e3)
     a = ap.parse_args()
@@ -246,6 +283,13 @@ if __name__ == "__main__":
         aday = asama_geometri()
     if a.asama in ("xfoil", "hepsi"):
         asama_xfoil(aday, a.re, a.isci)
+    if a.asama == "xfoil_ek":                               # çok Re'li puan için ek Re'ler: 150k'da geçerli adaylar
+        aday = [r for r in csv.DictReader(open(os.path.join(KLASOR, "xfoil.csv"), encoding="utf-8"))
+                if r.get("yakinsadi") == "True" and r.get("cd_seyir") not in ("", "nan")]
+        for re in RE_PUAN:
+            if int(re) != 150000:
+                asama_xfoil([{k: r[k] for k in ("profil", "tc", "x_tc", "kambur", "x_kambur", "refleks", "firar_kal",
+                                                 "uygun")} for r in aday], re, a.isci)
     if a.asama in ("sec", "hepsi"):
         s = asama_sec()
         ciz(s)

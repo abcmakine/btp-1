@@ -1,0 +1,197 @@
+"""İP-1: parametrik kuyruksuz uçan kanadın tam değerlendirmesi: kütle/CG, AVL taraması, şerit sürüklemesi,
+dört senaryo değeri, kısıtlar ve performans endeksi (PI).
+
+Akış (bir tasarım, ayrı bir çalışma klasöründe; GA işçileri paralel çalışabilir):
+  1. kütle modeli -> toplam kütle, ulaşılabilir CG aralığı (kutle.py)
+  2. AVL seyirde nötr nokta -> hedef SM'ye en yakın ulaşılabilir CG (batarya konumu)
+  3. AVL taraması: her C_L'de elevonla trim (C_m = 0), şerit kuvvetleri (fs); seyirde kararlılık türevleri (st)
+  4. şerit profil sürüklemesi: her kanat şeridinde iki komşu kontrol profilinin polarları, AVL'deki kamburluk karışımıyla
+     aynı oranla karıştırılır (c_d ve c_l,max, yerel Re'de); winglet şeritleri NACA 0009; C_D = C_Di + C_Dp + ΔC_D0
+  5. işletme bölgesi: kritik oran (en yüklü şerit c_l / c_l,max) ≤ KRITIK_ISLETME ve |elevon| ≤ ELEVON_MAX
+     C_L,max: kritik oranın 1'e ulaştığı C_L (kritik kesit yöntemi)
+Senaryo değerleri (EK-2 PI terimlerinin kütle ve alan düzeltilmiş karşılıkları):
+  t   = η E / P_min,  P_min = W^1.5 √(2/(ρS)) / (C_L^1.5/C_D)_max      uçuş süresi, dk       (w1)
+  R   = η E (C_L/C_D)_max / W                                         menzil, km            (w2)
+  V_s = √(2W / (ρ S C_L,max))                                         stall hızı, m/s       (w3, irtifa)
+  R_min = 2 n (W/S) / (ρ g C_L,max √(n²-1)), n = N_YUK                dönüş yarıçapı, m     (w4)
+PI = w1 t/t_ref + w2 R/R_ref + w3 V_s,ref/V_s - w4 R_min/R_min,ref  (ref: Chupito karşılığı)
+"""
+import json
+import os
+import re
+import subprocess
+
+import numpy as np
+
+import avl_ucan_kanat as au
+import kutle
+import ucan_kanat_param as uk
+from avl_calistir import AVL, KLASOR, oku
+from performans import Polar, serit_oku
+from xfoil_polar import RE_VARSAYILAN
+
+RHO, NU, G = 1.225, 1.5e-5, 9.81
+CL_TARAMA = (0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95)
+KRITIK_ISLETME = 0.9           # işletme noktalarında en yüklü şeridin c_l / c_l,max sınırı (stall payı)
+ELEVON_MAX = 8.0               # derece, trim elevonu sınırı
+CNB_MIN = au.CNB_MIN           # 1/rad
+N_YUK = 3.0                    # dönüş yük faktörü
+E_BATARYA = 11.1 * 2.2 * 0.8   # Wh, 3S 2200 mAh, %80 kullanılabilir
+ETA = 0.5                      # toplam itki verimi (motor, pervane, ESC)
+DCD0 = 0.0015                  # kamera, motor, menteşe aralıkları gibi ek parazit sürükleme
+SENARYO = {                    # w1 (süre/tırmanma), w2 (menzil), w3 (C_L,max/irtifa), w4 (dönüş)
+    "sure": (0.6, 0.2, 0.1, 0.1), "menzil": (0.2, 0.6, 0.1, 0.1),
+    "irtifa": (0.4, 0.1, 0.4, 0.1), "donus": (0.1, 0.1, 0.2, 0.6)}
+_POLAR = {}
+
+
+def polar(ad):
+    if ad not in _POLAR:
+        _POLAR[ad] = Polar(ad, RE_VARSAYILAN)
+    return _POLAR[ad]
+
+
+def avl_tarama(ad, klasor, cls):
+    k = [f"LOAD {ad}.avl", "OPER"]
+    for i, cl in enumerate(cls):
+        for f in (f"fs_{i}.txt", f"ft_{i}.txt", f"st_{i}.txt"):
+            if os.path.exists(os.path.join(klasor, f)):
+                os.remove(os.path.join(klasor, f))
+        k += [f"a c {cl:.4f}", "d1 pm 0", "x", f"fs fs_{i}.txt", f"ft ft_{i}.txt", f"st st_{i}.txt"]
+    k += ["", "QUIT"]
+    try:
+        subprocess.run([AVL], input="\n".join(k) + "\n", capture_output=True, text=True, cwd=klasor, timeout=240)
+    except subprocess.TimeoutExpired:
+        pass
+    sonuc = []
+    for i in range(len(cls)):
+        ft = os.path.join(klasor, f"ft_{i}.txt")
+        if not os.path.exists(ft):
+            sonuc.append(None)
+            continue
+        _, d = oku(ft)
+        t, ds = oku(os.path.join(klasor, f"st_{i}.txt"))
+        clb, cnb, clr, cnr = ds("Clb"), ds("Cnb"), ds("Clr"), ds("Cnr")
+        # spiral kararlılığı: Clb·Cnr / (Clr·Cnb) > 1 (AVL'nin ekrana yazdığı ölçüt; dosyada yok, türevlerden)
+        spiral = clb * cnr / (clr * cnb) if None not in (clb, cnb, clr, cnr) and clr * cnb != 0 else None
+        sonuc.append({"CL": d("CLtot"), "CDi": d("CDind"), "alfa": d("Alpha"), "elevon": d("elevon"),
+                      "Cnb": cnb, "Clb": clb, "spiral": spiral,
+                      "kanat": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Kanat"),
+                      "winglet": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Winglet")})
+    return sonuc
+
+
+def nokta(P, K, r, W, S):
+    """Bir trim noktasında toplam C_D ve kritik oran."""
+    V = np.sqrt(2 * W / (RHO * S * r["CL"]))
+    CDp, kritik = 0.0, 0.0
+    for s in r["kanat"]:
+        a1, a2, w, *_ = au.kesit_degeri(P, K, abs(s["y"]) * 1000)
+        re_ = V * s["c"] / NU
+        p1, p2 = polar(a1), polar(a2)
+        cd = (1 - w) * p1.cd(s["cl"], re_) + w * p2.cd(s["cl"], re_)
+        clmax = (1 - w) * p1.clmax(re_) + w * p2.clmax(re_)
+        kritik = max(kritik, s["cl"] / clmax)
+        CDp += cd * s["A"]
+    for s in r["winglet"]:
+        CDp += polar("naca0009").cd(s["cl"], V * s["c"] / NU) * s["A"]
+    CDp = 2 * CDp / S
+    return {"CL": r["CL"], "V": V, "CDi": r["CDi"], "CDp": CDp, "CD": r["CDi"] + CDp + DCD0, "kritik": kritik,
+            "elevon": r["elevon"], "alfa": r["alfa"]}
+
+
+def degerlendir(P, K, ad="uk", klasor=None):
+    """Tam değerlendirme: senaryo değerleri, kısıtlar ve izlenen büyüklükler (sözlük)."""
+    klasor = klasor or KLASOR
+    os.makedirs(klasor, exist_ok=True)
+    out = {"gecerli": False, "neden": []}
+    # geometri ve iç hacim
+    if not uk.gecerli(P):
+        out["neden"].append("geometri")
+        return out
+    hac = au.hacim_kisit(P, K)
+    out["hacim_oran"], out["kalinlik_oran"] = hac["hacim_oran"], hac["kalinlik_oran"]
+    # kütle, nötr nokta, ulaşılabilir CG
+    e0, _ = au.elevon_y(P)
+    le0, te0 = uk.planform(P, np.array([e0]))
+    Kt = kutle.kutle_ve_cg(P, K["profil"][0], le0[0] + au.ELEVON_MENTESE * (te0[0] - le0[0]) - 10.0,
+                           au.winglet_alani(P, K), P_ch=au.chupito_param())
+    o = uk.ozellik(P)
+    S, W = o["S_m2"], Kt["kutle_g"] / 1000 * G
+    cl_seyir = 2 * W / (RHO * au.V_SEYIR**2 * S)
+    b = au.yaz(P, K, ad, kutle=W / G, klasor=klasor)
+    r0 = avl_tarama(ad, klasor, [cl_seyir])[0]
+    if r0 is None:
+        out["neden"].append("AVL")
+        return out
+    _, d0 = oku(os.path.join(klasor, "st_0.txt"))
+    xnp = d0("Xnp")
+    cg = kutle.cg_sec(Kt, xnp * 1000, b["MAC_m"] * 1000)
+    out.update({"kutle_g": Kt["kutle_g"], "S_m2": S, "AR": o["AR"], "MAC_mm": o["MAC_mm"], "Xnp_mm": xnp * 1000,
+                "SM": cg.get("SM", np.nan), "CL_seyir": cl_seyir})
+    if not cg["gecerli"]:
+        out["neden"].append("CG: " + cg["neden"])
+        return out
+    au.yaz(P, K, ad, xcg=cg["x_cg_mm"] / 1000, kutle=W / G, klasor=klasor)
+    cls = sorted(set([round(cl_seyir, 4)] + list(CL_TARAMA)))
+    R = avl_tarama(ad, klasor, cls)
+    N = [nokta(P, K, r, W, S) if r else None for r in R]
+    if any(n is None for n in N):
+        out["neden"].append("AVL tarama")
+        return out
+    i_s = cls.index(round(cl_seyir, 4))
+    rs = R[i_s]
+    out.update({"Cnb": rs["Cnb"], "Clb": rs["Clb"], "spiral": rs["spiral"], "elevon_seyir": rs["elevon"],
+                "LD_seyir": N[i_s]["CL"] / N[i_s]["CD"], "e_seyir": None})
+    cl = np.array([n["CL"] for n in N]); cd = np.array([n["CD"] for n in N])
+    kr = np.array([n["kritik"] for n in N]); el = np.array([n["elevon"] for n in N])
+    # C_L,max: kritik oran 1 (taramanın ötesindeyse son iki noktadan doğrusal uzatma, en fazla 1.5)
+    if kr.max() >= 1.0:
+        clmax = float(np.interp(1.0, kr, cl))
+    else:
+        clmax = float(min(1.5, cl[-1] + (1.0 - kr[-1]) * (cl[-1] - cl[-2]) / max(kr[-1] - kr[-2], 1e-6)))
+    islet = (kr <= KRITIK_ISLETME) & (np.abs(el) <= ELEVON_MAX)
+    if islet.sum() < 3:
+        out["neden"].append("işletme bölgesi dar (stall payı / elevon)")
+        return out
+    # polar: işletme noktalarına C_D = a + b C_L + c C_L² uydurulur, maksimumlar işletme aralığında aranır
+    c2 = np.polyfit(cl[islet], cd[islet], 2)
+    q = np.linspace(cl[islet].min(), cl[islet].max(), 300)
+    cdq = np.polyval(c2, q)
+    E, LD = q**1.5 / cdq, q / cdq
+    Emax, LDmax = float(E.max()), float(LD.max())
+    P_min = W**1.5 * np.sqrt(2 / (RHO * S)) / Emax
+    t = ETA * E_BATARYA / P_min * 60
+    Rng = ETA * E_BATARYA * 3600 * LDmax / W / 1000
+    Vs = float(np.sqrt(2 * W / (RHO * S * clmax)))
+    Rmin = 2 * N_YUK * (W / S) / (RHO * G * clmax * np.sqrt(N_YUK**2 - 1))
+    out.update({"t_dk": t, "menzil_km": Rng, "Vs": Vs, "Rmin": Rmin, "CLmax": clmax, "Emax": Emax, "LDmax": LDmax,
+                "CL_Emax": float(q[E.argmax()]), "CL_LDmax": float(q[LD.argmax()]),
+                "elevon_aralik": [float(el[islet].min()), float(el[islet].max())]})
+    # kısıtlar
+    if rs["Cnb"] is None or rs["Cnb"] < CNB_MIN:
+        out["neden"].append(f"C_nβ < {CNB_MIN}")
+    if rs["Clb"] is None or rs["Clb"] >= 0:
+        out["neden"].append("C_lβ ≥ 0")
+    # spiral modu kısıt değil, izlenir: AVL viskoz sapma sönümlemesini (profil sürüklemesinin C_nr katkısı) içermez,
+    # kuyruksuz kanatta C_nr'yi küçük bulur ve ölçütü kararsız yöne kaydırır
+    if abs(rs["elevon"]) > ELEVON_MAX:
+        out["neden"].append("seyirde elevon sınırı")
+    if not hac["saglar"]:
+        out["neden"].append("iç hacim < %85")
+    out["gecerli"] = not out["neden"]
+    return out
+
+
+def pi(d, ref, w):
+    return (w[0] * d["t_dk"] / ref["t_dk"] + w[1] * d["menzil_km"] / ref["menzil_km"]
+            + w[2] * ref["Vs"] / d["Vs"] - w[3] * d["Rmin"] / ref["Rmin"])
+
+
+if __name__ == "__main__":
+    import time
+    t0 = time.time()
+    ch = au.chupito_param()
+    d = degerlendir(ch, au.KESIT_CHUPITO, klasor=os.path.join(KLASOR, "is_test"))
+    print(json.dumps(d, indent=1, default=float, ensure_ascii=False))
+    print(f"{time.time() - t0:.1f} s")
