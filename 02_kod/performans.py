@@ -151,7 +151,7 @@ def kuyruk_parazit(V, Sref, hiz, polar_k):
 
 
 def calis(kutle=0.65, cl_listesi=None):
-    from avl_model import VERI, yaz
+    from avl_model import VERI, dis_kok, yaz
     V = json.load(open(VERI, encoding="utf-8"))
     bilgi = yaz(V, 250.0, kutle)
     S = bilgi["Sref_m2"]
@@ -160,6 +160,7 @@ def calis(kutle=0.65, cl_listesi=None):
     pf = Polar("naca0009", [60e3, 100e3, 200e3, 300e3])
     cl_listesi = cl_listesi or list(np.round(np.arange(0.12, 0.96, 0.04), 3))
     f_acik = acik_oran(V)                                   # gövde içindeki veter kısmı profil sürüklemesine katılmaz
+    y_dis = dis_kok() / 1000                                # m: merkez gövde (simetrik, sabit) / dış kanat sınırı
     sonuc = []
     for r in avl_tarama(cl_listesi):
         if r is None:
@@ -168,8 +169,11 @@ def calis(kutle=0.65, cl_listesi=None):
         CDp, kritik = 0.0, 0.0
         for s in r["seritler"]:
             re_ = V_ * s["c"] / NU
-            kritik = max(kritik, s["cl"] / pk.clmax(re_))
-            CDp += pk.cd(s["cl"], re_) * s["A"] * f_acik(abs(s["y"]) * 1000)
+            merkez = abs(s["y"]) < y_dis                        # merkez gövde: gövde gibi sabit katkı, stall ölçütü dışı
+            p_ = pf if merkez else pk
+            if not merkez:
+                kritik = max(kritik, s["cl"] / pk.clmax(re_))
+            CDp += p_.cd(s["cl"], re_) * s["A"] * f_acik(abs(s["y"]) * 1000)
         CDp = 2 * CDp / S                                   # iki yarı
         CDf, gb = govde_parazit(V, S, V_)
         CDk = kuyruk_parazit(V, S, V_, pf)

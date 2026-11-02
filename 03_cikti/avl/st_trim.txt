@@ -3,8 +3,8 @@
 
  Configuration: temiz - Chupito sinifi ucan kanat (temiz parametrik model)  
      # Surfaces =   4
-     # Strips   = 196
-     # Vortices =2276
+     # Strips   = 178
+     # Vortices =2060
 
   Sref = 0.13987       Cref = 0.19748       Bref = 0.79000    
   Xref = 0.95857E-01   Yref =  0.0000       Zref =  0.0000    
@@ -13,21 +13,21 @@
 
  Run case:  -unnamed-                              
 
-  Alpha =   5.80067     pb/2V =  -0.00000     p'b/2V =  -0.00000
+  Alpha =   6.03918     pb/2V =  -0.00000     p'b/2V =  -0.00000
   Beta  =   0.00000     qc/2V =   0.00000
   Mach  =     0.000     rb/2V =  -0.00000     r'b/2V =  -0.00000
 
-  CXtot =   0.02506     Cltot =  -0.00000     Cl'tot =  -0.00000
+  CXtot =   0.02594     Cltot =  -0.00000     Cl'tot =  -0.00000
   CYtot =  -0.00000     Cmtot =   0.00000
-  CZtot =  -0.31709     Cntot =   0.00000     Cn'tot =   0.00000
+  CZtot =  -0.31703     Cntot =  -0.00000     Cn'tot =  -0.00000
 
   CLtot =   0.31800
-  CDtot =   0.00712
-  CDvis =   0.00000     CDind = 0.0071195
-  CLff  =   0.31858     CDff  = 0.0075006    | Trefftz
-  CYff  =   0.00000         e =    0.9653    | Plane  
+  CDtot =   0.00756
+  CDvis =   0.00000     CDind = 0.0075605
+  CLff  =   0.31865     CDff  = 0.0076274    | Trefftz
+  CYff  =   0.00000         e =    0.9497    | Plane  
 
-   elevon          =  -4.35467
+   elevon          =  -4.71944
 
  ---------------------------------------------------------------
 
@@ -35,35 +35,35 @@
 
                              alpha                beta
                   ----------------    ----------------
- z' force CL |    CLa =   3.782724    CLb =   0.000000
- y  force CY |    CYa =  -0.000000    CYb =  -0.249854
- x  force CD |    CDa =   0.164559    CDb =  -0.000000
- x' mom.  Cl'|    Cla =  -0.000000    Clb =  -0.008963
- y  mom.  Cm |    Cma =  -0.370889    Cmb =  -0.000000
- z' mom.  Cn'|    Cna =   0.000000    Cnb =   0.054779
+ z' force CL |    CLa =   3.783053    CLb =  -0.000000
+ y  force CY |    CYa =  -0.000000    CYb =  -0.249732
+ x  force CD |    CDa =   0.170756    CDb =   0.000000
+ x' mom.  Cl'|    Cla =  -0.000000    Clb =  -0.009415
+ y  mom.  Cm |    Cma =  -0.370352    Cmb =   0.000000
+ z' mom.  Cn'|    Cna =   0.000000    Cnb =   0.054674
 
                      roll rate  p'      pitch rate  q'        yaw rate  r'
                   ----------------    ----------------    ----------------
- z' force CL |    CLp =   0.000000    CLq =   4.459754    CLr =   0.000000
- y  force CY |    CYp =   0.034203    CYq =  -0.000000    CYr =   0.151615
- x  force CD |    CDp =   0.000000    CDq =   0.197394    CDr =   0.000000
- x' mom.  Cl'|    Clp =  -0.337221    Clq =  -0.000000    Clr =   0.074047
- y  mom.  Cm |    Cmp =   0.000000    Cmq =  -1.193116    Cmr =   0.000000
- z' mom.  Cn'|    Cnp =  -0.022372    Cnq =   0.000000    Cnr =  -0.037628
+ z' force CL |    CLp =   0.000000    CLq =   4.459898    CLr =  -0.000000
+ y  force CY |    CYp =   0.034529    CYq =  -0.000000    CYr =   0.151032
+ x  force CD |    CDp =   0.000000    CDq =   0.202926    CDr =  -0.000000
+ x' mom.  Cl'|    Clp =  -0.337429    Clq =  -0.000000    Clr =   0.075382
+ y  mom.  Cm |    Cmp =  -0.000000    Cmq =  -1.191920    Cmr =   0.000000
+ z' mom.  Cn'|    Cnp =  -0.022372    Cnq =  -0.000000    Cnr =  -0.037711
 
                   elevon       d01 
                   ----------------
- z' force CL |   CLd01 =   0.021328
+ z' force CL |   CLd01 =   0.021360
  y  force CY |   CYd01 =  -0.000000
- x  force CD |   CDd01 =   0.000810
- x' mom.  Cl'|   Cld01 =  -0.000000
- y  mom.  Cm |   Cmd01 =  -0.007914
- z' mom.  Cn'|   Cnd01 =  -0.000000
- Trefftz drag| CDffd01 =   0.000835
- span eff.   |    ed01 =   0.022255
+ x  force CD |   CDd01 =   0.000804
+ x' mom.  Cl'|   Cld01 =   0.000000
+ y  mom.  Cm |   Cmd01 =  -0.007916
+ z' mom.  Cn'|   Cnd01 =   0.000000
+ Trefftz drag| CDffd01 =   0.000806
+ span eff.   |    ed01 =   0.027424
 
 
 
- Neutral point  Xnp =   0.115219
+ Neutral point  Xnp =   0.115190
 
- Clb Cnr / Clr Cnb  =   0.083151    (  > 1 if spirally stable )
+ Clb Cnr / Clr Cnb  =   0.086150    (  > 1 if spirally stable )

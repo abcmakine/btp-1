@@ -6,7 +6,7 @@ Eksen dönüşümü (temiz model, mm -> AVL, m):
   AVL Y = |x| / 1000        (açıklık, sağ yarı; YDUPLICATE 0 ile ayna)
   AVL Z = y / 1000          (yukarı)
 Kanat: kökten (x = 0) uca (x = -395) sık kesitler; hücum kenarı modelin hücum eğrisinden (kontrol le), firar doğrusu
-parametreden, uçta winglet kalkışı. Profil her kesitte MH 60 (AFILE). Elevon: Peregrine elevonu (açıklık 59-273 mm,
+parametreden, uçta winglet kalkışı. Profil dış kanatta MH 60 (AFILE), merkez gövdede (y < 85) simetrik NACA 0009 (sabit). Elevon: Peregrine elevonu (açıklık 59-273 mm,
 menteşe ~%75 veter). Dikey kuyruklar yanal kararlılık için (boyuna sonuçları etkilemez).
 
 Kullanım: py -3.12 avl_model.py [--xcg_mm 250]  -> 03_cikti/avl/temiz.avl
@@ -29,6 +29,13 @@ KESIT_SAYISI = 31
 DIS_DAGILIM = "yarim"           # dış kanat: kosinus (iki uç sık) | yarim (yalnız uç sık, sinüs)
 AZ_TOL = 2.0                    # mm (az): hucum kenari dogrusal ara deger sapma siniri
 TEGET = os.path.join(KOK, "03_cikti", "temiz", "kanat_teget.json")
+KOK_PROFIL = "0009"             # merkez gövde (y < Y_DIS) kesitleri: simetrik NACA, tüm tasarımlarda sabit
+
+
+def dis_kok(T=None):
+    """Dış kanat kökü y_dis (mm): hücum eğrisinin kök eğrisini bitirdiği geçiş noktası (85)."""
+    T = T or json.load(open(TEGET, encoding="utf-8"))
+    return abs(T["kok"]["noktalar"][-1][0])
 
 
 def govde_girisi(V, le):
@@ -46,7 +53,7 @@ def planform_istasyonlari(V, le, x_uc, n=KESIT_SAYISI):
     merkez şeritlerinin yanında 1 mm'lik şerit sahte bir c_l tepesi verdi (2.5 mm'lik referans modelde yok)."""
     T = json.load(open(TEGET, encoding="utf-8"))
     s = abs(x_uc)
-    y_dis = abs(T["kok"]["noktalar"][-1][0])                 # kök eğrisinin bittiği geçiş noktası (85)
+    y_dis = dis_kok(T)                                       # kök eğrisinin bittiği geçiş noktası (85)
     merkez = sorted({0.0, round(govde_girisi(V, le), 1)} | {v for v in ELEVON_Y if v < y_dis})
     sab = {y_dis, s} | {v for v in ELEVON_Y if v > y_dis} | {abs(p[0]) for p in T["uc"]["noktalar"]}
     sab = np.array(sorted(sab))
@@ -149,12 +156,13 @@ def yaz(V, xcg_mm=None, kutle_kg=0.65, ad="temiz"):
          "0.0                      ! CDp (profil suruklemesi ayri, XFOIL)",
          "#", "SURFACE", "Kanat", "12  1.0                ! Nchord Cspace (Nspan kesit bazinda)",
          "YDUPLICATE", "0.0", "ANGLE", "0.0"]
+    y_dis = dis_kok()
     for i, s in enumerate(sec):
         yb = abs(s["x"])
         gen = abs(sec[i + 1]["x"] - s["x"]) if i + 1 < len(sec) else 5.0
         ns = max(1, int(round(gen / 5.0)))                   # bu kesitten sonrakine kadar girdap sayisi (~5 mm)
-        L += ["SECTION", f"{X(s['zle']):.6f}  {yb/1000:.6f}  {s['y']/1000:.6f}  {s['c']/1000:.6f}  0.0  {ns}  0.0",
-              "AFILE", prof]
+        L += ["SECTION", f"{X(s['zle']):.6f}  {yb/1000:.6f}  {s['y']/1000:.6f}  {s['c']/1000:.6f}  0.0  {ns}  0.0"]
+        L += ["NACA", KOK_PROFIL] if yb < y_dis - 1e-6 else ["AFILE", prof]    # merkez gövde simetrik ve sabit
         if ELEVON_Y[0] - 1e-6 <= yb <= ELEVON_Y[1] + 1e-6:
             xh = (s["zle"] - (ELEVON_MENTESE[0] * yb + ELEVON_MENTESE[1])) / s["c"]   # kesitte menteşe/veter
             L += ["CONTROL", f"elevon  1.0  {xh:.4f}  0.0 0.0 0.0  1.0"]
