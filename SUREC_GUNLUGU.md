@@ -520,7 +520,7 @@ btp1/
 #### Açık işler (İP-1)
 1. Amaç formülleri ve PI: uçuş süresi (C_L^1.5/C_D), menzil (L/D), dönüş (C_L,max ya da güvenli işletme sınırı), irtifa (itki/güç modeli gerekir: Chupito motor, pervane, batarya).
 2. Kısıtlar: SM alt sınırı, trim elevonu sınırı, dihedral için yanal kararlılık (C_lβ < 0, spiral).
-3. Profil kütüphanesi: ~20 profil (refleks + geleneksel), XFOIL polarları. (Başlandı.)
+3. Profil kütüphanesi: 20 profil seçildi (12 refleks + 8 geleneksel, 3 C_m bandı), 9 Re polar hazır (profil_tara.py). Kullanıcı: şimdilik yeterli; beğenilmezse büyütme (30–40) + çok Re'li puan ile dönülecek. M6 ve M17 koordinatları kaba.
 4. Genlerin avl_model'e bağlanması: burulma, panel dihedralı, istasyon profili + polar karıştırma.
 5. Duyarlılık taraması (gen başına), sonra GA (tür, nüfus, kuşak).
 6. Elevon sapmasının profil sürüklemesi (elevonlu XFOIL polarları) – kullanıcı: sonra.
