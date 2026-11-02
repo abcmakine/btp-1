@@ -27,6 +27,7 @@ KESIT_SAYISI = 31
 ELEVON_MENTESE = 0.75              # menteşe/veter
 ELEVON_PAY = 0.05                  # elevon, kırılmadan ve uç başından dış kanat açıklığının bu oranı kadar içeride
 SM_HEDEF = 0.08                    # statik marj (MAC oranı)
+HACIM_ORAN = 0.85                  # iç hacim kısıtı: merkez hacmi ve kök kalınlığı Chupito gövdesinin en az bu oranı
 UK_DIR = "uk"                      # karışık profil dosyaları (AVL klasörüne göre)
 KESIT_CHUPITO = {"profil": ["naca23018", "mh60", "mh60", "mh60"],  # kök: kalın merkez kesit (merkez_profil_tara)
                  "burulma": [0.0, 0.0, 0.0, 0.0], "dihedral": [0.0, 0.0, 3.0]}
@@ -115,6 +116,14 @@ def chupito_gereksinim():
     return {"hacim_L": float(np.trapezoid(A, K[:, 0]) / 1e6), "h_mm": float((K[:, 2] + K[:, 3]).max())}
 
 
+def hacim_kisit(P, K, G=None):
+    """İç hacim kısıtı: merkez gövde hacmi ve kök kalınlığı Chupito gövdesinin HACIM_ORAN katından az olmamalı."""
+    G = G or chupito_gereksinim()
+    h = hacim_kontrol(P, K)
+    o_V, o_h = h["hacim_L"] / G["hacim_L"], h["h_kok_mm"] / G["h_mm"]
+    return {**h, "hacim_oran": o_V, "kalinlik_oran": o_h, "saglar": bool(min(o_V, o_h) >= HACIM_ORAN)}
+
+
 def yaz(P, K, ad="ucan_kanat", xcg=None, kutle=0.65):
     os.makedirs(os.path.join(KLASOR, UK_DIR), exist_ok=True)
     o = uk.ozellik(P)
@@ -158,7 +167,7 @@ def degerlendir(P, K, ad="ucan_kanat", cl=0.318):
     xcg = r["Xnp"] - SM_HEDEF * b["MAC_m"]
     b = yaz(P, K, ad, xcg=xcg)
     s = calistir(ad, cl)
-    return {"geometri": b, "hacim": hacim_kontrol(P, K), **s}
+    return {"geometri": b, "hacim": hacim_kisit(P, K), **s}
 
 
 if __name__ == "__main__":
