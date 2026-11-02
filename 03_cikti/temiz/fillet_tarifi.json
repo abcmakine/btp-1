@@ -1,0 +1,75 @@
+{
+ "aciklama": "6 Birlesim (parcalari_birlestir) sonrasi fillet sirasi; her adim fusion/fillet_adim.py ile tek cagri. 2026-10-31 kuyruklar Chupito yerinde (firar -12/-9), motor 24 mm iken 'peregrini 2'de hepsi saglikli.",
+ "on_kosul": "alt_dengeleyici.yuvarlama None (plaka yuvarlamalari birlesimden sonra)",
+ "adimlar": [
+  {
+   "grup": "birlesim:alt_deng-govde",
+   "r": 3.0,
+   "dahil": [
+    {
+     "grup": "kenar:govde:kalin",
+     "y_max": -10
+    },
+    {
+     "grup": "kenar:alt_deng:kalin",
+     "max_aci": 60
+    },
+    {
+     "grup": "birlesim:motor-govde",
+     "y_max": -10
+    },
+    {
+     "grup": "kenar:motor:kalin",
+     "y_max": -10,
+     "y_min": -20,
+     "max_mm": 15
+    }
+   ]
+  },
+  {
+   "grup": "birlesim:kanat-govde",
+   "r": 8.0,
+   "dahil": [
+    {
+     "grup": "kenar:kanat:ince",
+     "max_mm": 5,
+     "min_aci": 90
+    }
+   ]
+  },
+  {
+   "grup": "birlesim:ust_deng-govde",
+   "r": 4.0,
+   "dahil": [
+    {
+     "grup": "birlesim:motor-govde",
+     "y_min": 10
+    },
+    {
+     "grup": "kenar:motor:ince",
+     "max_mm": 5,
+     "y_max": 30
+    }
+   ]
+  },
+  {
+   "grup": "kenar:alt_deng:kalin",
+   "r": 4.5,
+   "min_aci": 60
+  },
+  {
+   "grup": "kenar:motor:kalin",
+   "r": 4.9,
+   "y_max": -30
+  },
+  {
+   "grup": "kenar:burun:kalin",
+   "r": 3.0
+  },
+  {
+   "grup": "kenar:motor:kalin",
+   "r": 1.5,
+   "y_min": 10
+  }
+ ]
+}

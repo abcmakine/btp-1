@@ -1,0 +1,7 @@
+Lunit = 1.0 m
+Munit = 1.0 kg
+Tunit = 1.0 s
+g = 9.81
+rho = 1.225
+# m  x  y  z  Ixx Iyy Izz
+0.650  0.0959  0.0  0.0  0.006  0.004  0.010

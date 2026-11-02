@@ -1,0 +1,117 @@
+{
+ "mevcut_7uc_3ara": {
+  "stl_medyan": 0.04818332874439866,
+  "stl_p90": 0.19573491507558172,
+  "kalinlik_maks": 0.11423196855672302,
+  "kalinlik_rms": 0.022843501209691787,
+  "kalinlik_uc_maks": 0.02938264325173634,
+  "veter_maks": 1.199954115321134,
+  "hacim": 970.7495360937907,
+  "istasyon": 14,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 15,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.5704548952825513,
+   "firar": 0.1489719098009499,
+   "ust": 0.41205391146655546,
+   "alt": 0.4573170865762841
+  },
+  "kilavuzsuz_loft": false
+ },
+ "4uc_3ara": {
+  "stl_medyan": 0.054601471923463755,
+  "stl_p90": 0.19116298275703672,
+  "kalinlik_maks": 0.14791120120226253,
+  "kalinlik_rms": 0.033647708401229444,
+  "kalinlik_uc_maks": 0.14791120120226253,
+  "veter_maks": 0.6192663584746185,
+  "hacim": 970.7597401418258,
+  "istasyon": 11,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 15,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.3608255355328128,
+   "firar": 0.16393141017536803,
+   "ust": 0.2744901301742602,
+   "alt": 0.38922513387978597
+  },
+  "kilavuzsuz_loft": false
+ },
+ "3uc_2ara": {
+  "stl_medyan": 0.162023346947851,
+  "stl_p90": 1.0975425854365592,
+  "kalinlik_maks": 0.9531328989246077,
+  "kalinlik_rms": 0.3713071465836505,
+  "kalinlik_uc_maks": 0.2742622657250706,
+  "veter_maks": 9.278839731907851,
+  "hacim": 958.5456660172399,
+  "istasyon": 9,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 13,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.36039871357786935,
+   "firar": 0.18561729946688751,
+   "ust": 0.314432728459241,
+   "alt": 0.2967234326337339
+  },
+  "kilavuzsuz_loft": true
+ },
+ "4uc_2ara": {
+  "stl_medyan": 0.061377962659806135,
+  "stl_p90": 0.20502546789435475,
+  "kalinlik_maks": 0.09393096058556694,
+  "kalinlik_rms": 0.018509777084246344,
+  "kalinlik_uc_maks": 0.03416275471488461,
+  "veter_maks": 0.9210178043169606,
+  "hacim": 969.9232885269681,
+  "istasyon": 10,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 13,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.44485094333095604,
+   "firar": 0.18609958698437892,
+   "ust": 0.2690009473094342,
+   "alt": 0.30576315137075316
+  },
+  "kilavuzsuz_loft": false
+ },
+ "3uc_1ara": {
+  "stl_medyan": 0.0832459873119888,
+  "stl_p90": 0.3000605101777472,
+  "kalinlik_maks": 0.21158419177824328,
+  "kalinlik_rms": 0.09062547047526597,
+  "kalinlik_uc_maks": 0.12390428626662242,
+  "veter_maks": 2.85013630944394,
+  "hacim": 969.8433893832424,
+  "istasyon": 8,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 12,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.43280590692166704,
+   "firar": 0.1804238425894143,
+   "ust": 0.27407636332397295,
+   "alt": 0.2991111757595715
+  },
+  "kilavuzsuz_loft": false
+ }
+}

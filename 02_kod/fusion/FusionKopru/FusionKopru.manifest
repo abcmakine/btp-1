@@ -1,0 +1,13 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "addin",
+    "id": "6f1c2a7e-4b8d-4e57-9a3c-1d2e5f8b9c40",
+    "author": "btp1",
+    "description": {
+        "": "Fusion icinde dis betikleri calistiran kopru (02_kod/fusion/fusion_calistir.py)"
+    },
+    "version": "1.0.0",
+    "runOnStartup": true,
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

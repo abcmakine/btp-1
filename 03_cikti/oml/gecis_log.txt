@@ -1,0 +1,10 @@
+1. govde: gecerli=True burun kenari R=1.5; motor koku R 18.5 -> 18.5, z -150 .. -40 (2 s)
+   gövde U motor koku: gecis fillet R=None, gecerli=True (2 s)
+2. kanat: firar kenari-gövde R=None, akis yuzeyi-gövde R=6.0, gecerli=True (13 s)
+3a. alt dengeleyici: kok fillet R=16.0, gecerli=True (21 s)
+    dis hat yuvarlatmasi (6 kenar): R=None, gecerli=True (23 s)
+3b. ust dengeleyici: fillet R=16.0, gecerli=True (28 s)
+4. arka kesim z=-148.53: gecerli=True kati=1 (29 s)
+   simetrik dikiste 4 serbest kenar kaldi; STEP'ten geri okunup tekrar dikiliyor
+ucak: gecerli=True hacim=3742 cm3 aciklik=840.3 uzunluk=497.5 (34 s)
+tamam

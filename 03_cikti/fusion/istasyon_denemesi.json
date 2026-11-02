@@ -1,0 +1,94 @@
+{
+ "4uc_1ara": {
+  "stl_medyan": 0.06825839443414354,
+  "stl_p90": 0.2209709563568544,
+  "kalinlik_maks": 0.10047385980472257,
+  "kalinlik_rms": 0.0187990282537941,
+  "kalinlik_uc_maks": 0.03550977054743498,
+  "veter_maks": 1.7300933948916253,
+  "hacim": 970.4104471086599,
+  "istasyon": 9,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 13,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.5114455182913444,
+   "firar": 0.16190373406845918,
+   "ust": 0.3092197982547272,
+   "alt": 0.3387704283862416
+  },
+  "kilavuzsuz_loft": false
+ },
+ "4uc_2ara_b": {
+  "stl_medyan": 0.06747028755440491,
+  "stl_p90": 0.2362487479495558,
+  "kalinlik_maks": 0.0894443929690425,
+  "kalinlik_rms": 0.0223035248247418,
+  "kalinlik_uc_maks": 0.06332996098832666,
+  "veter_maks": 1.0396939640269522,
+  "hacim": 969.4483223953983,
+  "istasyon": 10,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 13,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.360400871245735,
+   "firar": 0.19223519026263367,
+   "ust": 0.2647318697963165,
+   "alt": 0.29751654203777483
+  },
+  "kilavuzsuz_loft": false
+ },
+ "4uc_2ara_c": {
+  "stl_medyan": 0.13239794142462938,
+  "stl_p90": 0.6630341483882742,
+  "kalinlik_maks": 0.8360938665809527,
+  "kalinlik_rms": 0.3169373941608309,
+  "kalinlik_uc_maks": 0.06458421220007438,
+  "veter_maks": 8.15750668114461,
+  "hacim": 959.7670486393524,
+  "istasyon": 10,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 15,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.41714427760478756,
+   "firar": 0.19847808130355513,
+   "ust": 0.36368699804238275,
+   "alt": 0.37687629976223286
+  },
+  "kilavuzsuz_loft": true
+ },
+ "3uc_2ara_b": {
+  "stl_medyan": 0.06366307935934848,
+  "stl_p90": 0.21852229099552783,
+  "kalinlik_maks": 0.20976685134714046,
+  "kalinlik_rms": 0.061230618850315076,
+  "kalinlik_uc_maks": 0.20976685134714046,
+  "veter_maks": 1.0406062031262593,
+  "hacim": 969.3434241686597,
+  "istasyon": 9,
+  "kilavuz_nokta": {
+   "hucum": 19,
+   "firar": 14,
+   "ust": 19,
+   "alt": 19
+  },
+  "kilavuz_sapma": {
+   "hucum": 0.360688293764793,
+   "firar": 0.1932619249643361,
+   "ust": 0.3856623186197931,
+   "alt": 0.3704546510108737
+  },
+  "kilavuzsuz_loft": false
+ }
+}

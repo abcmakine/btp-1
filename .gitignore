@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# GitHub 100 MB sınırı: eski parametrik OML, betikle yeniden üretilir
+03_cikti/oml/parametrik/ucak_oml.step
+# AVL ara çıktıları
+03_cikti/avl/fs_*.txt
+03_cikti/avl/ft_*.txt
+03_cikti/xfoil/_parca*.pol

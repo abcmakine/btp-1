@@ -1,0 +1,12 @@
+{
+ "fillet": {
+  "kanat_govde": null,
+  "alt_dengeleyici": 6.0,
+  "ust_dengeleyici": null,
+  "burun": 1.0
+ },
+ "ust_dengeleyici": {
+  "y_delme": 155.33986550662758,
+  "z_delme": 8.0
+ }
+}

@@ -1,0 +1,12 @@
+parca_10.stl <- obj_10_F__1.stl
+parca_11.stl <- obj_11_组合体.stl
+parca_12.stl <- obj_12_组合体.stl
+parca_01.stl <- obj_1____2.stl
+parca_02.stl <- obj_2_R__1.stl
+parca_03.stl <- obj_3___1.stl
+parca_04.stl <- obj_4___2.stl
+parca_05.stl <- obj_5_F__2.stl
+parca_06.stl <- obj_6____1_(3).stl
+parca_07.stl <- obj_7___3_(3).stl
+parca_08.stl <- obj_8___4.stl
+parca_09.stl <- obj_9_R__2.stl

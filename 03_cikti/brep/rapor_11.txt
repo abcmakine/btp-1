@@ -1,0 +1,13 @@
+parca 11 -> elevon_sag: eslesme rms 0.0000 mm, det +1, ucgen 3610
+yuz   4 alan   92.87 cm2  dis 1.00  ?               R     nan (   2.4-   2.4)  merkez (577,116,-41)
+yuz   5 alan   91.82 cm2  dis 0.95  ?               R     nan (   nan-   nan)  merkez (578,119,-41)
+yuz   0 alan   15.13 cm2  dis 0.58  ?               R     nan (   3.6-   3.6)  merkez (561,120,-12)
+yuz  23 alan   14.90 cm2  dis 0.17  ?               R     nan (   nan-   nan)  merkez (660,118,-36)
+yuz   1 alan   11.55 cm2  dis 0.48  fillet_degisken R     3.2 (   3.0-  16.5)  merkez (575,116,-17)
+yuz   2 alan    1.87 cm2  dis 0.00  ?               R     nan (   nan-   nan)  merkez (681,118,-76)
+yuz  19 alan    1.55 cm2  dis 0.00  ?               R     nan (   nan-   nan)  merkez (654,119,-49)
+yuz  22 alan    0.82 cm2  dis 0.00  ?               R     nan (   nan-   nan)  merkez (598,118,-28)
+yuz  21 alan    0.67 cm2  dis 0.00  ?               R     nan (   nan-   nan)  merkez (598,119,-28)
+yuz  14 alan    0.51 cm2  dis 0.00  ?               R     nan (   nan-   nan)  merkez (668,119,-50)
+yuz   6 alan    0.36 cm2  dis 0.00  ?               R     nan (   nan-   nan)  merkez (619,119,-32)
+yuz   3 alan    0.27 cm2  dis 1.00  duzlem          R     inf (1000000000.0-1000000000.0)  merkez (461,119,23)

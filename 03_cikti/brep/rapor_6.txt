@@ -1,0 +1,13 @@
+parca 06 -> kapak_06: eslesme rms 0.0000 mm, det +1, ucgen 10442
+yuz  19 alan   46.88 cm2  dis 1.00  fillet_sabit    R    33.4 (  31.6-  39.1)  merkez (761,160,71)
+yuz  20 alan   46.88 cm2  dis 1.00  fillet_sabit    R    33.4 (  31.6-  40.5)  merkez (722,160,72)
+yuz  23 alan   39.96 cm2  dis 0.00  fillet_sabit    R    29.6 (  27.6-  35.0)  merkez (756,156,69)
+yuz  24 alan   34.12 cm2  dis 0.00  fillet_degisken R    30.7 (  28.1-  38.1)  merkez (725,157,76)
+yuz  18 alan   18.41 cm2  dis 0.00  ?               R     nan (  98.8- 108.4)  merkez (741,150,59)
+yuz   1 alan    3.16 cm2  dis 0.00  duzlem          R     inf (1000000000.0-1000000000.0)  merkez (739,164,127)
+yuz  22 alan    3.03 cm2  dis 0.00  fillet_degisken R     4.9 (   2.3-  16.9)  merkez (741,154,19)
+yuz  21 alan    0.69 cm2  dis 0.53  fillet_sabit    R    16.3 (  15.9-  18.0)  merkez (735,156,11)
+yuz   9 alan    0.43 cm2  dis 0.00  serbest         R     1.1 (   1.1-   1.1)  merkez (743,166,125)
+yuz   8 alan    0.40 cm2  dis 0.00  duzlem          R     inf (1000000000.0-1000000000.0)  merkez (776,157,127)
+yuz  17 alan    0.38 cm2  dis 0.00  serbest         R     1.1 (   1.1-   1.1)  merkez (772,160,124)
+yuz   0 alan    0.38 cm2  dis 0.00  serbest         R     1.1 (   1.1-   1.1)  merkez (714,160,125)
