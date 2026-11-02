@@ -11,6 +11,9 @@ Elevon: dış kanatta, kırılmadan sonra ve uç bölgesinden önce; menteşe ve
 İstasyonlar (yarım kanat 31): kök, kırılma geçişinin iki ucu, kırılma, elevon sınırları, uç başı ve uç sabit; merkez
 gövdede birkaç, dış kanatta yarım kosinüs (uçta sık).
 Ağırlık merkezi: nötr noktanın SM_HEDEF·MAC önüne konur (her tasarımda aynı statik marj).
+Winglet (kuyruksuz tasarımda yön kararlılığı): uçta ayrı yüzey, NACA 0009; K["winglet"] = {h: yükseklik mm,
+  egim: dikeyden dışa eğim derece, ok: hücum ok açısı derece, k: kök veteri / uç bölgesi başı veteri ct, lam: sivrilme,
+  toe: burun içe açı derece}. Kök veterinin firarı kanat ucunun firarıyla hizalı. h = 0 winglet yok demektir.
 
 Kullanım: py -3.12 avl_ucan_kanat.py  -> Chupito parametreleriyle 03_cikti/avl/ucan_kanat.avl ve kontrol çıktısı
 """
@@ -30,7 +33,10 @@ SM_HEDEF = 0.08                    # statik marj (MAC oranı)
 HACIM_ORAN = 0.85                  # iç hacim kısıtı: merkez hacmi ve kök kalınlığı Chupito gövdesinin en az bu oranı
 UK_DIR = "uk"                      # karışık profil dosyaları (AVL klasörüne göre)
 KESIT_CHUPITO = {"profil": ["naca23018", "mh60", "mh60", "mh60"],  # kök: kalın merkez kesit (merkez_profil_tara)
-                 "burulma": [0.0, 0.0, 0.0, 0.0], "dihedral": [0.0, 0.0, 3.0]}
+                 "burulma": [0.0, 0.0, 0.0, 0.0], "dihedral": [0.0, 0.0, 3.0],
+                 "winglet": {"h": 0.0, "egim": 0.0, "ok": 30.0, "k": 0.8, "lam": 0.6, "toe": 0.0}}
+WINGLET_ARALIK = {"h": (0, 120), "egim": (0, 30), "ok": (0, 45), "k": (0.4, 1.0), "lam": (0.3, 1.0), "toe": (-4, 2)}
+CNB_MIN = 0.03                     # yön kararlılığı alt sınırı, 1/rad (geçici; kısıtlar konuşulunca kesinleşecek)
 
 
 def kontrol_y(P):
@@ -151,11 +157,30 @@ def yaz(P, K, ad="ucan_kanat", xcg=None, kutle=0.65):
               "AFILE", dosya]
         if e0 - 1e-6 <= y <= e1 + 1e-6:
             L += ["CONTROL", f"elevon  1.0  {ELEVON_MENTESE:.3f}  0.0 0.0 0.0  1.0"]
+    L += winglet_satirlari(P, K)
     open(os.path.join(KLASOR, ad + ".avl"), "w").write("\n".join(L) + "\n")
     m = ["Lunit = 1.0 m", "Munit = 1.0 kg", "Tunit = 1.0 s", "g = 9.81", "rho = 1.225",
          f"{kutle:.3f}  {xcg:.4f}  0.0  0.0  0.006  0.004  0.010"]
     open(os.path.join(KLASOR, ad + ".mass"), "w").write("\n".join(m) + "\n")
     return {"S_m2": S, "MAC_m": mac, "AR": o["AR"], "Xcg_m": xcg, "istasyon": len(ys)}
+
+
+def winglet_satirlari(P, K):
+    """Uçta winglet yüzeyi (AVL SURFACE); kök veterinin firarı kanat ucunun firarıyla hizalı."""
+    W = K.get("winglet") or {}
+    if W.get("h", 0) <= 0:
+        return []
+    s, yt = uk.S_YARI, kontrol_y(P)[2]
+    _, te_s = uk.planform(P, np.array([s]))
+    le_t, te_t = uk.planform(P, np.array([yt]))
+    c0 = W["k"] * (te_t[0] - le_t[0])
+    x0, z0 = te_s[0] - c0, kesit_degeri(P, K, s)[4]
+    h, eg = W["h"], np.radians(W["egim"])
+    x1 = x0 + h * np.tan(np.radians(W["ok"]))
+    return ["#", "SURFACE", "Winglet", "8  1.0  8  1.0", "YDUPLICATE", "0.0",
+            "SECTION", f"{x0/1000:.6f}  {s/1000:.6f}  {z0/1000:.6f}  {c0/1000:.6f}  {W['toe']:.3f}", "NACA", "0009",
+            "SECTION", f"{x1/1000:.6f}  {(s + h*np.sin(eg))/1000:.6f}  {(z0 + h*np.cos(eg))/1000:.6f}  "
+            f"{W['lam']*c0/1000:.6f}  {W['toe']:.3f}", "NACA", "0009"]
 
 
 def degerlendir(P, K, ad="ucan_kanat", cl=0.318):

@@ -42,7 +42,7 @@ def calistir(ad="temiz", cl=0.318, trim=True):
         _, f = oku(os.path.join(KLASOR, f"ft_{etiket}.txt"))
         sonuc[etiket] = {"alfa": d("Alpha"), "CL": d("CLtot"), "CDi": d("CDind"), "Cm": d("Cmtot"),
                          "e": d("e"), "Xnp": d("Xnp"), "CLa": d("CLa"), "Cma": d("Cma"),
-                         "elevon": f("elevon")}
+                         "Cnb": d("Cnb"), "Clb": d("Clb"), "elevon": f("elevon")}
     return sonuc
 
 
