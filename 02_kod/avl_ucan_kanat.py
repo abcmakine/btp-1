@@ -37,8 +37,9 @@ UK_DIR = "uk"                      # karışık profil dosyaları (AVL klasörü
 KESIT_CHUPITO = {"profil": ["naca23018", "mh60", "mh60", "mh60"],  # kök: kalın merkez kesit (merkez_profil_tara)
                  "burulma": [0.0, 0.0, 0.0, 0.0], "dihedral": [0.0, 0.0, 3.0],
                  "winglet": {"h": 0.0, "egim": 0.0, "ok": 30.0, "lam": 0.6, "toe": 0.0, "k": 1.0},
-                 "kuyruk": {"ust": {"h": 114.0, "c": 0.25, "lam": 0.6, "ok": 30.0},   # Chupito'nun kuyrukları
-                            "alt": {"h": 47.0, "c": 0.25, "lam": 0.6, "ok": 30.0}}}
+                 "kuyruk": {"ust": {"h": 114.0, "c": 0.25, "lam": 0.6, "ok": 30.0, "profil": "naca0009"},
+                            "alt": {"h": 47.0, "c": 0.25, "lam": 0.6, "ok": 30.0, "profil": "naca0012"}}}
+# Chupito'nun kuyrukları: üstü ince profilli, altı inişe dayanıklı kalın (yaklaşık 0012)
 WINGLET_ARALIK = {"h": (0, 100), "egim": (0, 30), "ok": (0, 45), "lam": (0.3, 1.0), "toe": (-4, 2), "k": (0.6, 1.0)}
 # dikey kuyruklar (merkez kesitin arkasında, y = 0): h yükseklik mm, c kök veteri / c0, lam sivrilme, ok hücum ok açısı
 KUYRUK_ARALIK = {"ust": {"h": (0, 150), "c": (0.1, 0.4), "lam": (0.3, 1.0), "ok": (0, 50)},
@@ -47,6 +48,7 @@ KUYRUK_ARALIK = {"ust": {"h": (0, 150), "c": (0.1, 0.4), "lam": (0.3, 1.0), "ok"
 PERVANE_X = 35.0                   # mm: pervane düzlemi, merkez kesit firarının (x = c0) bu kadar gerisinde
 PERVANE_R = 89.0                   # mm: pervane yarıçapı
 PERVANE_PAY = 10.0                 # mm: pervane diskiyle kuyruk arasında radyal ve eksenel en az boşluk
+KUYRUK_PROFILLER = ["naca0009", "naca0012"]   # simetrik; kütle kalınlıkla orantılı (0009'a göre)
 H_YOK = 15.0                       # mm: bundan kısa winglet/kuyruk yok sayılır (yozlaşmış yüzey olmasın)
 AR_EK_MAX = 2.0                    # winglet ve kuyrukların en büyük açıklık oranı (h / ortalama veter)
 VETER_EK_MIN = 40.0                # mm: winglet ve kuyrukların en küçük ortalama veteri (Re ≳ 40 bin)
@@ -291,14 +293,22 @@ def ek_kisit(P, K):
     return ih
 
 
+def kuyruk_profili(K, ad):
+    """Ek yüzeyin profili: dikey kuyruklarda genden (naca0009 / naca0012), wingletde naca0009."""
+    if ad == "Winglet":
+        return "naca0009"
+    return ((K.get("kuyruk") or {}).get("ust" if ad.startswith("Ust") else "alt") or {}).get("profil", "naca0009")
+
+
 def ek_satirlari(P, K):
     """Winglet ve dikey kuyruklar (AVL SURFACE, NACA 0009)."""
     L = []
     for ad, ((x0, y0, z0, c0), (x1, y1, z1, c1), cift) in ek_yuzeyler(P, K).items():
         toe = (K.get("winglet") or {}).get("toe", 0.0) if ad == "Winglet" else 0.0
+        naca = kuyruk_profili(K, ad)[-4:]
         L += ["#", "SURFACE", ad, "8  1.0  8  1.0"] + (["YDUPLICATE", "0.0"] if cift else [])
         for x, y, z, c in ((x0, y0, z0, c0), (x1, y1, z1, c1)):
-            L += ["SECTION", f"{x/1000:.6f}  {y/1000:.6f}  {z/1000:.6f}  {c/1000:.6f}  {toe:.3f}", "NACA", "0009"]
+            L += ["SECTION", f"{x/1000:.6f}  {y/1000:.6f}  {z/1000:.6f}  {c/1000:.6f}  {toe:.3f}", "NACA", naca]
     return L
 
 
@@ -316,7 +326,8 @@ def chupito_param():
 def ek_kutle(P, K):
     """Kütle modeli için ek yüzeyler: [(alan m², x mm, kanat yapısı mı)]: dikey kuyruklar (ince plaka) ve uç
     kıvrımının izdüşümde görünmeyen alanı (kanat yapısı)."""
-    ek = [(o["alan_m2"], o["x_mm"], False) for o in ek_ozellik(P, K).values()]
+    ek = [(o["alan_m2"], o["x_mm"], False, int(kuyruk_profili(K, ad)[-2:]) / 9.0)    # kalınlıkla orantılı kütle
+          for ad, o in ek_ozellik(P, K).items()]
     A, x = kivrim_ek_alan(P, K)
     if A > 0:
         ek.append((A, x, True))

@@ -78,8 +78,8 @@ def avl_tarama(ad, klasor, cls):
                       "Cnb": cnb, "Clb": clb, "spiral": spiral,
                       "kanat": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Kanat"),
                       "winglet": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Winglet"),
-                      "kuyruk": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Ust_kuyruk")
-                      + serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Alt_kuyruk")})
+                      "Ust_kuyruk": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Ust_kuyruk"),
+                      "Alt_kuyruk": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Alt_kuyruk")})
     return sonuc
 
 
@@ -98,8 +98,10 @@ def nokta(P, K, r, W, S):
     for s in r["winglet"]:
         CDp += polar("naca0009").cd(s["cl"], V * s["c"] / NU) * s["A"]
     CDp = 2 * CDp / S                                       # kanat ve winglet: iki yarı
-    for s in r.get("kuyruk", []):                           # dikey kuyruklar simetri düzleminde, tek yüzey
-        CDp += polar("naca0009").cd(s["cl"], V * s["c"] / NU) * s["A"] / S
+    for ad in ("Ust_kuyruk", "Alt_kuyruk"):                 # dikey kuyruklar simetri düzleminde, tek yüzey
+        pk_ = polar(au.kuyruk_profili(K, ad))
+        for s in r.get(ad, []):
+            CDp += pk_.cd(s["cl"], V * s["c"] / NU) * s["A"] / S
     return {"CL": r["CL"], "V": V, "CDi": r["CDi"], "CDp": CDp, "CD": r["CDi"] + CDp + DCD0, "kritik": kritik,
             "elevon": r["elevon"], "alfa": r["alfa"]}
 

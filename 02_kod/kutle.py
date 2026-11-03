@@ -28,7 +28,8 @@ SABIT = {                     # g
 BATARYA = {"boy": 105.0, "en": 35.0, "yukseklik": 25.0, "pay": 5.0}     # mm
 KUTLE_CHUPITO = 650.0          # g
 MOTOR_ARKA = 15.0              # mm, motor+pervane CG'si kök firarının arkasında
-RHO_EK = 300.0                 # g/m²: dikey kuyruk ve winglet (ince plaka: ~3 mm köpük + takviye), kanattan çok hafif
+RHO_EK = 300.0                 # g/m²: %9 kalın profilli hafif köpük kuyruk (EPP ~30 kg/m³ × 0.68·t + kaplama/takviye);
+                               # kalınlık çarpanıyla ölçeklenir (0012 için 4/3); kanattan çok hafif (kiriş, servo, kablo yok)
 SM_ARALIK = (0.05, 0.15)       # kabul edilen statik marj aralığı (MAC oranı)
 SM_HEDEF = 0.08
 
@@ -80,7 +81,7 @@ def alan_yogunlugu(P_ch, ek_ch=()):
     """Yapının alan yoğunluğu (g/m²): Chupito'nun 650 g'ından sabit bileşenler çıkarılır, kalan Chupito'nun kanat
     alanına ve (varsa) dikey kuyruk/winglet alanlarına bölünür."""
     S, _ = _alan_merkezi(P_ch)
-    ince = sum(e[0] for e in ek_ch if not (len(e) > 2 and e[2]))
+    ince = sum(e[0] * (e[3] if len(e) > 3 else 1.0) for e in ek_ch if not (len(e) > 2 and e[2]))
     kanat = sum(e[0] for e in ek_ch if len(e) > 2 and e[2])
     return (KUTLE_CHUPITO - sum(SABIT.values()) - RHO_EK * ince) / (S + kanat)
 
@@ -95,8 +96,8 @@ def kutle_ve_cg(P, kok_profil, elevon_x, ek=(), P_ch=None, rho=None):
     parca = [(SABIT["kamera_verici"], 0.06 * c0), (SABIT["motor_pervane"], c0 + MOTOR_ARKA),
              (SABIT["esc"], 0.80 * c0), (SABIT["alici_kablo"], 0.35 * c0), (SABIT["servo"], elevon_x),
              (m_yapi, x_yapi)]
-    for e in ek:                                         # (alan, x[, kanat yapısı mı])
-        m_e = (rho if len(e) > 2 and e[2] else RHO_EK) * e[0]
+    for e in ek:                                         # (alan, x[, kanat yapısı mı[, kalınlık çarpanı]])
+        m_e = (rho if len(e) > 2 and e[2] else RHO_EK * (e[3] if len(e) > 3 else 1.0)) * e[0]
         parca.append((m_e, e[1])); m_yapi += m_e
     m0 = sum(m for m, _ in parca); M0 = sum(m * x for m, x in parca)
     m = m0 + SABIT["batarya"]

@@ -39,7 +39,7 @@ def calistir(ad, nc, sm, isci):
     S = [V[i] for i in sorted(sec)]
     adlar = [k for k, _ in ga.SUREKLI]
     args = [(np.array([r[k] for k in adlar]),
-             np.array([ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(4)]), nc, sm) for r in S]
+             np.array([ga.KESIKLI[i][1].index(r.get(ga.KESIKLI[i][0]) or "naca0009") for i in range(len(ga.KESIKLI))]), nc, sm) for r in S]
     with ProcessPoolExecutor(isci) as ex:
         D = list(ex.map(_yeniden, args))
     sat = []

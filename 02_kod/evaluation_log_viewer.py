@@ -230,7 +230,7 @@ class EvaluationLogViewer(tk.Tk):
                f"C_lβ {bic('Clb', 4)} | spiral {bic('spiral')} | elevon {bic('elevon_seyir')}° | (L/D)max {bic('LDmax')} "
                f"| C_L,max {bic('CLmax')}",
                "planform: " + "  ".join(f"{k} {r[k]:.3g}" for k in ga.uk.ADLAR),
-               "profil: " + " / ".join(str(r[k]) for k, _ in ga.KESIKLI)
+               "profil: " + " / ".join(str(r.get(k, "–")) for k, _ in ga.KESIKLI)
                + " | burulma " + " ".join(f"{r[f'burulma{i+1}']:+.1f}" for i in range(3))
                + "° | dihedral " + " ".join(f"{r[f'dihedral{i+1}']:+.1f}" for i in range(3)) + "°",
                ("winglet: " + "  ".join(f"{k} {r['w_' + k]:.3g}" for k in ga.WINGLET_ADLAR if "w_" + k in r))

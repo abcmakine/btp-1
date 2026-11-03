@@ -68,13 +68,13 @@ def winglet_yuzeyi(P, K, n=12):
 
 
 def kuyruk_yuzeyleri(P, K, n=10):
-    """Dikey kuyruklar (simetri düzleminde): kalınlık y yönünde, NACA 0009; kök gövde yüzeyinin konturunu izler."""
+    """Dikey kuyruklar (simetri düzleminde): kalınlık y yönünde, NACA 00xx (gen); kök gövde konturunu izler."""
     out = []
-    xp, u, al = _naca00(0.09)
-    xs = np.r_[xp[::-1], xp[1:]]; ts = np.r_[u[::-1], al[1:]]
     for ad, ((x0, y0, z0, c0), (x1, y1, z1, c1), cift) in au.ek_yuzeyler(P, K).items():
         if cift:
             continue
+        xp, u, al = _naca00(int(au.kuyruk_profili(K, ad)[-2:]) / 100)
+        xs = np.r_[xp[::-1], xp[1:]]; ts = np.r_[u[::-1], al[1:]]
         isaret = 1 if z1 > z0 else -1
         z_kok = isaret * au.govde_yuzeyi(P, K, x0 + xs * c0, isaret)
         X, Y, Z = [], [], []
@@ -146,11 +146,12 @@ def satirdan(r):
     """Veri seti satırı -> (P, K)."""
     import ga
     P = {k: float(r[k]) for k in uk.ADLAR}
-    K = {"profil": [r[k] for k, _ in ga.KESIKLI], "burulma": [0.0] + [float(r[f"burulma{i+1}"]) for i in range(3)],
+    K = {"profil": [r[k] for k, _ in ga.KESIKLI[:4]], "burulma": [0.0] + [float(r[f"burulma{i+1}"]) for i in range(3)],
          "dihedral": [float(r[f"dihedral{i+1}"]) for i in range(3)],
          "winglet": {k: float(r[f"w_{k}"]) for k in ga.WINGLET_ADLAR if f"w_{k}" in r},
-         "kuyruk": {t: {k: float(r[f"{o}_{k}"]) for k in ga.KUYRUK_ADLAR} for o, t in (("u", "ust"), ("a", "alt"))
-                    if f"{o}_h" in r}}
+         "kuyruk": {t: {**{k: float(r[f"{o}_{k}"]) for k in ga.KUYRUK_ADLAR},
+                        "profil": r.get(f"profil_{t}_kuyruk") or "naca0009"}
+                    for o, t in (("u", "ust"), ("a", "alt")) if f"{o}_h" in r}}
     return P, K
 
 
