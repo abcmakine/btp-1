@@ -51,10 +51,13 @@ def pareto(F):
     return np.flatnonzero(ok)
 
 
-def ref_degerler():
+def ref_degerler(R=None):
+    """Chupito referansı. Koşu 1 (kuyruk genleri yok) eski referansıyla (wingletsiz, kuyruksuz Chupito karşılığı)
+    okunur; yeni koşular gerçek Chupito'yla (üst ve alt dikey kuyruklu) karşılaştırılır."""
     import performans_uk as pu
     import json
-    yol = os.path.join(KLASOR, "chupito_ref.json")
+    eski = R is not None and len(R) and "u_h" not in R[0]
+    yol = os.path.join(KLASOR, "chupito_ref.json" if eski else "chupito_ref_kuyruklu.json")
     if not os.path.exists(yol):
         import ga                                         # referans GA ile aynı AVL çözünürlüğünde
         pu.au.NCHORD, pu.au.SERIT_MM = ga.GA_NCHORD, ga.GA_SERIT
@@ -142,12 +145,13 @@ def planformlar(R, ref, cikti):
             for g in G:                                   # her nesilde (birikimli) bu senaryonun en iyisi
                 aday = [r for r in V if r["nesil"] <= g]
                 b = max(aday, key=lambda r: pi_hesap(r, ref, w))
-                P = {k: b[k] for k in uk.ADLAR}
-                le, te = uk.planform(P, y)
+                import tasarim_3b as t3
+                P_, K_ = t3.satirdan(b)
+                le, te = uk.planform(pu.au.uc_duzelt(P_, K_), y)     # winglet varsa kesik uç
                 renk = cmap(g / nmax)
                 a.plot(y, le, color=renk, lw=1.4 if g == G[-1] else 0.7)
                 a.plot(y, te, color=renk, lw=1.4 if g == G[-1] else 0.7)
-                if g == G[-1] and b["w_h"] > 0:          # son en iyinin wingleti (yandan değil, uçta dikey çizgi)
+                if g == G[-1] and b.get("w_h", 0) > 0:          # son en iyinin wingleti (yandan değil, uçta dikey çizgi)
                     a.annotate(f"winglet {b['w_h']:.0f} mm", (uk.S_YARI, le[-1]), xytext=(-90, -15),
                                textcoords="offset points", fontsize=8)
             a.set_title(f"{sen}: en iyi PI = {pi_hesap(b, ref, w):.2f}\nS {b['S_m2']:.3f} m², AR {b['AR']:.2f}, "
@@ -195,7 +199,9 @@ def _sureler(ad):
 
 
 def _kimlik(r):
-    return (f"S {r['S_m2']:.3f} AR {r['AR']:.2f} Λo {r['Lo']:+.0f}° wl {r['w_h']:.0f} mm "
+    uc = f"wl {r['w_h']:.0f} mm" if "w_h" in r else f"kıvrım {r['dihedral3']:.0f}°"
+    kuy = f" kuyruk {r['u_h']:.0f}/{r['a_h']:.0f}" if "u_h" in r else ""
+    return (f"S {r['S_m2']:.3f} AR {r['AR']:.2f} Λo {r['Lo']:+.0f}° {uc}{kuy} "
             f"{r['profil_kok']}/{r['profil_kirilma']}/{r['profil_uc']} {r['kutle_g']:.0f} g")
 
 
@@ -302,7 +308,7 @@ def ciz(ad="veri_seti", bitti=False, ucb=True):
     cikti = os.path.join(KLASOR, f"izleme_{ad}")
     os.makedirs(cikti, exist_ok=True)
     R = oku(ad)
-    ref = ref_degerler()
+    ref = ref_degerler(R)
     for f in (ilerleme, amac_uzayi, planformlar):
         try:
             f(R, ref, cikti)

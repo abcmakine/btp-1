@@ -28,8 +28,11 @@ from montaj import KOK
 KLASOR = os.path.join(KOK, "03_cikti", "ga")
 TARAMA = os.path.join(KOK, "03_cikti", "profil_tarama")
 BURULMA_ARALIK = [(-3, 3), (-6, 2), (-8, 2)]               # kırılma, uç başı, uç (derece; kök 0°)
-DIHEDRAL_ARALIK = [(-2, 4), (-2, 8), (-5, 15)]             # merkez, dış kanat, uç paneli (derece)
-WINGLET_ADLAR = ["h", "egim", "ok", "lam", "toe"]
+DIHEDRAL_ARALIK = [(-2, 4), (-2, 8), (-5, 60)]             # merkez, dış kanat, uç paneli = uç kıvrımı (derece)
+WINGLET_ADLAR = ["h", "egim", "ok", "lam", "toe", "k"]
+KUYRUK_ADLAR = ["h", "c", "lam", "ok"]                     # üst (u_) ve alt (a_) dikey kuyruk
+MUTASYON_K = 2.0                                           # gen başına mutasyon olasılığı = MUTASYON_K / n
+GOC_ORAN = 0.10                                            # her nesilde çocukların bu oranı göçmen (yeni tasarım)
 IZLE = True                                                # her nesil sonunda ga_izle panolarını güncelle
 GA_NCHORD, GA_SERIT = 6, 10.0                              # GA'da AVL çözünürlüğü (12 × 5 mm'ye göre C_Di ~%3 düşük,
                                                            # kararlılık türevleri aynı; Pareto cephesi sonda 12 × 5 ile yenilenir)
@@ -43,7 +46,7 @@ def kutuphane():
 MERKEZ, KANAT = kutuphane()
 SUREKLI = ([(k, uk.ARALIK[k]) for k in uk.ADLAR] + [(f"burulma{i+1}", a) for i, a in enumerate(BURULMA_ARALIK)]
            + [(f"dihedral{i+1}", a) for i, a in enumerate(DIHEDRAL_ARALIK)]
-           + [(f"w_{k}", pu.au.WINGLET_ARALIK[k]) for k in WINGLET_ADLAR])
+           + [(f"{o}_{k}", pu.au.KUYRUK_ARALIK[t][k]) for o, t in (("u", "ust"), ("a", "alt")) for k in KUYRUK_ADLAR])
 KESIKLI = [("profil_kok", MERKEZ), ("profil_kirilma", KANAT), ("profil_ucbas", KANAT), ("profil_uc", KANAT)]
 LO = np.array([a[0] for _, a in SUREKLI], float)
 HI = np.array([a[1] for _, a in SUREKLI], float)
@@ -56,13 +59,15 @@ def coz(x, z):
     K = {"profil": [KESIKLI[i][1][int(z[i])] for i in range(4)],
          "burulma": [0.0] + [float(v[f"burulma{i+1}"]) for i in range(3)],
          "dihedral": [float(v[f"dihedral{i+1}"]) for i in range(3)],
-         "winglet": {k: float(v[f"w_{k}"]) for k in WINGLET_ADLAR}}
+         "winglet": {"h": 0.0},                       # ayrı winglet yok: uç kıvrımı (uç paneli dihedralı) ile
+         "kuyruk": {t: {k: float(v[f"{o}_{k}"]) for k in KUYRUK_ADLAR} for o, t in (("u", "ust"), ("a", "alt"))}}
     return P, K
 
 
 def chupito_genleri():
     ch = pu.au.chupito_param()
-    x = np.array([ch[k] for k in uk.ADLAR] + [0, 0, 0] + [0, 0, 3] + [0, 0, 30, 0.6, 0], float)
+    x = np.array([ch[k] for k in uk.ADLAR] + [0, 0, 0] + [0, 0, 3]
+                 + [114, 0.25, 0.6, 30] + [47, 0.25, 0.6, 30], float)     # Chupito: üst ~114 mm, alt ~47 mm kuyruk
     z = np.array([MERKEZ.index("naca23018"), KANAT.index("mh60"), KANAT.index("mh60"), KANAT.index("mh60")])
     return np.clip(x, LO, HI), z
 
@@ -80,6 +85,7 @@ def ihlal(d):
     v += 1.0 if (d.get("Clb") is None or d["Clb"] >= 0) else 0.0
     v += max(0.0, (abs(d.get("elevon_seyir", 0)) - pu.ELEVON_MAX) / pu.ELEVON_MAX)
     v += max(0.0, (0.85 - min(d.get("hacim_oran", 1), d.get("kalinlik_oran", 1))) / 0.85)
+    v += d.get("ek_ihlal", 0.0)
     return v
 
 
@@ -150,14 +156,21 @@ def kalabalik(F, idx):
     return d
 
 
-def sec_hayatta(F, V, N):
+def kalabalik_ortak(F, X, idx):
+    """Kalabalık mesafesi amaç uzayında ve gen uzayında (aralığa göre normalize) toplanır: aynı amaç değerlerine
+    farklı geometriyle ulaşan tasarımlar da korunur (çeşitlilik)."""
+    U = (np.asarray(X, float) - LO) / (HI - LO)
+    return kalabalik(F, idx) + kalabalik(U, idx)
+
+
+def sec_hayatta(F, V, N, X=None):
     rank, cephe = siralama(F, V)
     secilen = []
     for f in cephe:
         if len(secilen) + len(f) <= N:
             secilen += f
         else:
-            d = kalabalik(F, f)
+            d = kalabalik(F, f) if X is None else kalabalik_ortak(F, X, f)
             secilen += [f[i] for i in np.argsort(-d)[:N - len(secilen)]]
             break
     return np.array(secilen), rank
@@ -184,7 +197,7 @@ def sbx(a, b, rng, eta=15.0, pc=0.9):
 
 
 def mutasyon(x, rng, eta=20.0):
-    x = x.copy(); p = 1.0 / len(x)
+    x = x.copy(); p = MUTASYON_K / len(x)
     for k in range(len(x)):
         if rng.random() < p:
             u, d = rng.random(), HI[k] - LO[k]
@@ -219,18 +232,30 @@ def kaydet(yol, nesil, x, z, d):
 ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
               + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "Cnb",
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
-                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran"])
+                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "ek_ihlal", "eps_uc",
+                 "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",
+                 "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm"])
 
 
-def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti"):
+def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None):
+    """baslangic: uygun bölge taramasının adı; verilirse 0. nesil oradaki geçerli tasarımlardan gen uzayında
+    birbirine en uzak olanlardır ve göçmenler de o havuzdan gelir; verilmezse Latin hiperküp."""
     os.makedirs(KLASOR, exist_ok=True)
     yol = os.path.join(KLASOR, ad + ".csv")
     if os.path.exists(yol):
         os.remove(yol)
     rng = np.random.default_rng(tohum)
     x0, z0 = chupito_genleri()
-    X = [x0] + list(qmc.scale(qmc.LatinHypercube(d=len(LO), seed=tohum).random(nufus - 1), LO, HI))
-    Z = [z0] + [np.array([rng.integers(0, len(k[1])) for k in KESIKLI]) for _ in range(nufus - 1)]
+    goc_havuz = None
+    if baslangic:
+        import uygun_bolge
+        Xb, Zb = uygun_bolge.cesitli_baslangic(baslangic, nufus - 1, tohum)
+        X, Z = [x0] + list(Xb), [z0] + list(Zb)
+        Xh, Zh = uygun_bolge.cesitli_baslangic(baslangic, 10**6, tohum)   # tüm geçerliler (yetmezse en az ihlalliler)
+        goc_havuz = (Xh, Zh)
+    else:
+        X = [x0] + list(qmc.scale(qmc.LatinHypercube(d=len(LO), seed=tohum).random(nufus - 1), LO, HI))
+        Z = [z0] + [np.array([rng.integers(0, len(k[1])) for k in KESIKLI]) for _ in range(nufus - 1)]
     t0 = time.time()
     with ProcessPoolExecutor(isci) as ex:
         D = list(ex.map(_degerlendir, zip(X, Z)))
@@ -242,7 +267,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti"):
             rank, cephe = siralama(F, V)
             kd = np.zeros(len(F))
             for f in cephe:
-                kd[f] = kalabalik(F, f)
+                kd[f] = kalabalik_ortak(F, X, f)
             Xc, Zc = [], []
             while len(Xc) < nufus:
                 a, b = turnuva(rank, kd, rng), turnuva(rank, kd, rng)
@@ -250,12 +275,19 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti"):
                 Xc += [mutasyon(c1, rng), mutasyon(c2, rng)]
                 Zc += [kesikli_cocuk(Z[a], Z[b], rng), kesikli_cocuk(Z[b], Z[a], rng)]
             Xc, Zc = np.array(Xc[:nufus]), np.array(Zc[:nufus])
+            n_goc = int(round(GOC_ORAN * nufus))               # göçmenler: havuzdan rastgele ya da yeni rastgele tasarım
+            for i in rng.choice(nufus, n_goc, replace=False):
+                if goc_havuz is not None and len(goc_havuz[0]):
+                    j = rng.integers(len(goc_havuz[0])); Xc[i], Zc[i] = goc_havuz[0][j], goc_havuz[1][j]
+                else:
+                    Xc[i] = LO + rng.random(len(LO)) * (HI - LO)
+                    Zc[i] = [rng.integers(0, len(k[1])) for k in KESIKLI]
             Dc = list(ex.map(_degerlendir, zip(Xc, Zc)))
             for x, z, d in zip(Xc, Zc, Dc):
                 kaydet(yol, g, x, z, d)
             XA, ZA, DA = np.r_[X, Xc], np.r_[Z, Zc], D + Dc
             FA = np.r_[F, [amaclar(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
-            s, _ = sec_hayatta(FA, VA, nufus)
+            s, _ = sec_hayatta(FA, VA, nufus, XA)
             X, Z, D, F, V = XA[s], ZA[s], [DA[i] for i in s], FA[s], VA[s]
             n_gec = int((V == 0).sum())
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)
@@ -279,5 +311,6 @@ if __name__ == "__main__":
     ap.add_argument("--isci", type=int, default=6)
     ap.add_argument("--tohum", type=int, default=1)
     ap.add_argument("--ad", default="veri_seti")
+    ap.add_argument("--baslangic", help="uygun bölge taramasının adı (ör. tarama1)")
     a = ap.parse_args()
-    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad))
+    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic))

@@ -77,7 +77,9 @@ def avl_tarama(ad, klasor, cls):
         sonuc.append({"CL": d("CLtot"), "CDi": d("CDind"), "alfa": d("Alpha"), "elevon": d("elevon"),
                       "Cnb": cnb, "Clb": clb, "spiral": spiral,
                       "kanat": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Kanat"),
-                      "winglet": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Winglet")})
+                      "winglet": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Winglet"),
+                      "kuyruk": serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Ust_kuyruk")
+                      + serit_oku(os.path.join(klasor, f"fs_{i}.txt"), "Alt_kuyruk")})
     return sonuc
 
 
@@ -95,7 +97,9 @@ def nokta(P, K, r, W, S):
         CDp += cd * s["A"]
     for s in r["winglet"]:
         CDp += polar("naca0009").cd(s["cl"], V * s["c"] / NU) * s["A"]
-    CDp = 2 * CDp / S
+    CDp = 2 * CDp / S                                       # kanat ve winglet: iki yarı
+    for s in r.get("kuyruk", []):                           # dikey kuyruklar simetri düzleminde, tek yüzey
+        CDp += polar("naca0009").cd(s["cl"], V * s["c"] / NU) * s["A"] / S
     return {"CL": r["CL"], "V": V, "CDi": r["CDi"], "CDp": CDp, "CD": r["CDi"] + CDp + DCD0, "kritik": kritik,
             "elevon": r["elevon"], "alfa": r["alfa"]}
 
@@ -105,6 +109,10 @@ def degerlendir(P, K, ad="uk", klasor=None):
     klasor = klasor or KLASOR
     os.makedirs(klasor, exist_ok=True)
     out = {"gecerli": False, "neden": []}
+    P = au.uc_duzelt(P, K)                                  # winglet varsa kesik uç
+    out["eps_uc"] = P["eps"]
+    for ad_, o_ in au.ek_ozellik(P, K).items():
+        out[f"{ad_}_alan_m2"], out[f"{ad_}_AR"], out[f"{ad_}_veter_mm"] = o_["alan_m2"], o_["AR"], o_["veter_mm"]
     # geometri ve iç hacim
     if not uk.gecerli(P):
         out["neden"].append("geometri")
@@ -115,7 +123,7 @@ def degerlendir(P, K, ad="uk", klasor=None):
     e0, _ = au.elevon_y(P)
     le0, te0 = uk.planform(P, np.array([e0]))
     Kt = kutle.kutle_ve_cg(P, K["profil"][0], le0[0] + au.ELEVON_MENTESE * (te0[0] - le0[0]) - 10.0,
-                           au.winglet_alani(P, K), P_ch=au.chupito_param())
+                           au.ek_kutle(P, K), rho=au.rho_yapi())
     o = uk.ozellik(P)
     S, W = o["S_m2"], Kt["kutle_g"] / 1000 * G
     cl_seyir = 2 * W / (RHO * au.V_SEYIR**2 * S)
@@ -179,6 +187,9 @@ def degerlendir(P, K, ad="uk", klasor=None):
         out["neden"].append("seyirde elevon sınırı")
     if not hac["saglar"]:
         out["neden"].append("iç hacim < %85")
+    ek = au.ek_kisit(P, K)                                  # winglet/kuyruk gerçekçiliği (AR, en küçük veter)
+    out["ek_ihlal"] = float(sum(v for *_, v in ek))
+    out["neden"] += [m for _, m, _ in ek]
     out["gecerli"] = not out["neden"]
     return out
 

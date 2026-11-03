@@ -30,7 +30,7 @@ def _yeniden(arg):
 
 def calistir(ad, nc, sm, isci):
     R = ga_izle.oku(ad)
-    ref = ga_izle.ref_degerler()
+    ref = ga_izle.ref_degerler(R)
     V = [r for r in R if r["gecerli"]]
     F = np.array([[-r["t_dk"], -r["menzil_km"], r["Vs"], r["Rmin"]] for r in V])
     sec = set(ga_izle.pareto(F))

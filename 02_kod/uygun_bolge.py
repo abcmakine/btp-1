@@ -1,0 +1,120 @@
+"""İP-1: tasarım uzayının uygun (geçerli) bölgesinin haritalanması ve GA için çeşitli başlangıç nüfusu.
+
+1) tara: tüm genlerde Latin hiperküp (profil genleri rastgele), her tasarım GA çözünürlüğünde değerlendirilir ve
+   GA veri seti biçiminde kaydedilir (03_cikti/ga/<ad>.csv, nesil = 0).
+2) analiz: geçerli oranı; her kısıtın tek başına ve birlikte eleme oranı; her gen için aralık boyunca geçerli oranı
+   (gen başına 8 dilim) -> hangi genlerin uygunluğu belirlediği; geçerli tasarımların 3B örnekleri.
+3) cesitli_baslangic: geçerli tasarımlardan, sürekli genler uzayında birbirinden en uzak olanları seçen en uzak nokta
+   örneklemesi (maximin); geçerli sayısı yetmezse ihlali en küçük olanlarla tamamlanır.
+Kullanım: py -3.12 uygun_bolge.py --n 1200 --isci 6 [--ad tarama1] ; py -3.12 uygun_bolge.py --analiz --ad tarama1
+"""
+import argparse
+import os
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import qmc
+
+import ga
+import ga_izle as gi
+
+KISITLAR = [("CG", "ulaşılamayan CG / SM"), ("iç hacim", "iç hacim"), ("C_nβ", "yön kararlılığı"),
+            ("işletme", "stall payı / elevon"), ("seyirde elevon", "seyir elevonu"), ("AR >", "ek yüzey AR"),
+            ("veteri <", "ek yüzey veteri"), ("geometri", "geometri"), ("C_lβ", "C_lβ")]
+
+
+def tara(n, isci, ad, tohum=11):
+    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    if os.path.exists(yol):
+        os.remove(yol)
+    rng = np.random.default_rng(tohum)
+    X = qmc.scale(qmc.LatinHypercube(d=len(ga.LO), seed=tohum).random(n), ga.LO, ga.HI)
+    Z = [np.array([rng.integers(0, len(k[1])) for k in ga.KESIKLI]) for _ in range(n)]
+    t0 = time.time()
+    with ProcessPoolExecutor(isci) as ex:
+        for i, (x, z, d) in enumerate(zip(X, Z, ex.map(ga._degerlendir, zip(X, Z), chunksize=4)), 1):
+            ga.kaydet(yol, 0, x, z, d)
+            if i % 100 == 0:
+                print(f"{i}/{n}, {time.time() - t0:.0f} s", flush=True)
+    return yol
+
+
+def _norm(r):
+    return np.array([(r[k] - lo) / (hi - lo) for k, (lo, hi) in ga.SUREKLI])
+
+
+def cesitli_baslangic(ad, N, tohum=1):
+    """En uzak nokta örneklemesiyle N tasarım: önce geçerliler, sonra ihlali en küçükler. (X, Z) dizileri."""
+    R = gi.oku(ad)
+    V = [r for r in R if r["gecerli"]]
+    G = sorted([r for r in R if not r["gecerli"]], key=lambda r: r["ihlal"])
+    havuz = V if len(V) >= N else V + G[:N - len(V)]
+    if len(V) >= N:
+        U = np.array([_norm(r) for r in V])
+        rng = np.random.default_rng(tohum)
+        sec = [int(rng.integers(len(U)))]
+        d = np.linalg.norm(U - U[sec[0]], axis=1)
+        while len(sec) < N:
+            i = int(np.argmax(d)); sec.append(i)
+            d = np.minimum(d, np.linalg.norm(U - U[i], axis=1))
+        havuz = [V[i] for i in sec]
+    X = np.array([[r[k] for k, _ in ga.SUREKLI] for r in havuz])
+    Z = np.array([[ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(4)] for r in havuz])
+    return X, Z
+
+
+def analiz(ad):
+    R = gi.oku(ad)
+    cikti = os.path.join(ga.KLASOR, f"izleme_{ad}"); os.makedirs(cikti, exist_ok=True)
+    n = len(R); V = [r for r in R if r["gecerli"]]
+    oz = {"n": n, "gecerli": len(V)}
+    for anahtar, et in KISITLAR:
+        oz[et] = sum(anahtar in str(r["neden"]) for r in R) / n * 100
+    # genlere göre geçerli oranı
+    adlar = [k for k, _ in ga.SUREKLI]
+    sut = 6; sat = int(np.ceil(len(adlar) / sut))
+    fig, ax = plt.subplots(sat, sut, figsize=(17, 2.3 * sat))
+    for a, (k, (lo, hi)) in zip(ax.flat, ga.SUREKLI):
+        b = np.linspace(lo, hi, 9)
+        oran = [np.mean([r["gecerli"] for r in R if b[i] <= r[k] <= b[i + 1]] or [0]) * 100 for i in range(8)]
+        a.bar(0.5 * (b[:-1] + b[1:]), oran, width=(hi - lo) / 8 * 0.9, color="C2")
+        a.axhline(len(V) / n * 100, color="k", lw=0.8, ls=":")
+        a.set_title(k, fontsize=8); a.tick_params(labelsize=6)
+    for a in list(ax.flat)[len(adlar):]:
+        a.axis("off")
+    fig.suptitle(f"Gen aralığı boyunca geçerli tasarım oranı (%) — {n} örnek, {len(V)} geçerli (noktalı: ortalama)")
+    fig.tight_layout(); fig.savefig(os.path.join(cikti, "gen_uygunluk.png"), dpi=100); plt.close(fig)
+    # elenme nedenleri
+    fig, a = plt.subplots(figsize=(8, 4))
+    et = [e for _, e in KISITLAR]; v = [oz[e] for e in et]
+    a.barh(et, v, color="C3"); a.set_xlabel("elenen tasarımların oranı (%, bir tasarım birden çok nedenle)")
+    a.set_title(f"Uygun bölge taraması: {len(V)}/{n} geçerli (%{len(V)/n*100:.1f})")
+    fig.tight_layout(); fig.savefig(os.path.join(cikti, "elenme.png"), dpi=110); plt.close(fig)
+    # geçerlilerden çeşitli 8 örnek, 3B
+    if len(V) >= 2:
+        import tasarim_3b as t3
+        X, Z = cesitli_baslangic(ad, min(8, len(V)))
+        ref = gi.ref_degerler(R)
+        T = []
+        for x, z in zip(X, Z):
+            r = next(q for q in V if all(abs(q[k] - xv) < 1e-6 for (k, _), xv in zip(ga.SUREKLI, x)))
+            T.append((t3.etiket(r), *t3.satirdan(r), f"C{len(T) % 10}"))
+        t3.ciz(T, os.path.join(cikti, "gecerli_cesitli_3b.png"), "Uygun bölgeden birbirine en uzak geçerli tasarımlar")
+    return oz
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=1200)
+    ap.add_argument("--isci", type=int, default=6)
+    ap.add_argument("--ad", default="tarama1")
+    ap.add_argument("--analiz", action="store_true")
+    a = ap.parse_args()
+    if not a.analiz:
+        tara(a.n, a.isci, a.ad)
+    import json
+    print(json.dumps(analiz(a.ad), indent=1, ensure_ascii=False))

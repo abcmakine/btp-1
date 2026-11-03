@@ -39,14 +39,16 @@ def kanat_yuzeyi(P, K, n_y=45):
         th = np.radians(teta)                                   # burun yukarı pozitif, çeyrek veter çevresinde
         dx, dz = (xs - 0.25) * c, zs * c
         X.append(l + 0.25 * c + dx * np.cos(th) + dz * np.sin(th))
-        Z.append(z - dx * np.sin(th) + dz * np.cos(th))
-        Y.append(np.full_like(xs, y))
+        n_ = -dx * np.sin(th) + dz * np.cos(th)               # kesit normali boyunca (kalınlık), yerel dihedralla döner
+        g = np.radians(float(au.dihedral_aci(P, K, y)))
+        Z.append(z + n_ * np.cos(g))
+        Y.append(y - n_ * np.sin(g))
     return np.array(X), np.array(Y), np.array(Z)
 
 
 def winglet_yuzeyi(P, K, n=12):
     W = K.get("winglet") or {}
-    if W.get("h", 0) <= 0:
+    if W.get("h", 0) < au.H_YOK:
         return None
     s = uk.S_YARI
     le_s, te_s = uk.planform(P, np.array([s]))
@@ -65,15 +67,32 @@ def winglet_yuzeyi(P, K, n=12):
     return np.array(X), np.array(Y), np.array(Z)
 
 
+def kuyruk_yuzeyleri(P, K, n=10):
+    """Dikey kuyruklar (simetri düzleminde): kalınlık y yönünde, NACA 0009."""
+    out = []
+    xp, u, al = _naca00(0.09)
+    xs = np.r_[xp[::-1], xp[1:]]; ts = np.r_[u[::-1], al[1:]]
+    for ad, ((x0, y0, z0, c0), (x1, y1, z1, c1), cift) in au.ek_yuzeyler(P, K).items():
+        if cift:
+            continue
+        X, Y, Z = [], [], []
+        for f in np.linspace(0, 1, n):
+            c = c0 + f * (c1 - c0)
+            X.append(x0 + f * (x1 - x0) + xs * c); Y.append(ts * c); Z.append(np.full_like(xs, z0 + f * (z1 - z0)))
+        out.append((np.array(X), np.array(Y), np.array(Z)))
+    return out
+
+
 def yuzeyler(P, K):
     """Kanat iki yarısıyla tek ızgara (soldan sağa; matplotlib bir yüzeyin içini derinliğe göre sıralar, ayrı
-    yüzeyleri sıralamaz) ve iki winglet."""
+    yüzeyleri sıralamaz), iki winglet ve dikey kuyruklar. Winglet varsa uç kesiktir (avl_ucan_kanat.uc_duzelt)."""
+    P = au.uc_duzelt(P, K)
     X, Y, Z = kanat_yuzeyi(P, K)
     parca = [(np.r_[X[::-1], X[1:]], np.r_[-Y[::-1], Y[1:]], np.r_[Z[::-1], Z[1:]])]
     w = winglet_yuzeyi(P, K)
     if w is not None:
         parca += [w, (w[0], -w[1], w[2])]
-    return parca
+    return parca + kuyruk_yuzeyleri(P, K)
 
 
 GORUNUS = {"üstten": (90, -90), "önden": (0, 90), "eğik": (35, 65)}     # burun +y yönünde
@@ -115,12 +134,19 @@ def satirdan(r):
     P = {k: float(r[k]) for k in uk.ADLAR}
     K = {"profil": [r[k] for k, _ in ga.KESIKLI], "burulma": [0.0] + [float(r[f"burulma{i+1}"]) for i in range(3)],
          "dihedral": [float(r[f"dihedral{i+1}"]) for i in range(3)],
-         "winglet": {k: float(r[f"w_{k}"]) for k in ga.WINGLET_ADLAR}}
+         "winglet": {k: float(r[f"w_{k}"]) for k in ga.WINGLET_ADLAR if f"w_{k}" in r},
+         "kuyruk": {t: {k: float(r[f"{o}_{k}"]) for k in ga.KUYRUK_ADLAR} for o, t in (("u", "ust"), ("a", "alt"))
+                    if f"{o}_h" in r}}
     return P, K
 
 
 def etiket(r):
-    return (f"S {r['S_m2']:.3f} m², AR {r['AR']:.2f}, Λo {r['Lo']:+.0f}°, winglet {r['w_h']:.0f} mm, "
+    if "w_h" in r:                                             # koşu 1: ayrı winglet
+        uc = f"winglet {r['w_h']:.0f} mm"
+    else:
+        uc = f"uç kıvrımı {r['dihedral3']:.0f}°"
+    kuy = (f", kuyruk ↑{r['u_h']:.0f}/↓{r['a_h']:.0f} mm" if "u_h" in r else "")
+    return (f"S {r['S_m2']:.3f} m², AR {r['AR']:.2f}, Λo {r['Lo']:+.0f}°, {uc}{kuy}, "
             f"{r['kutle_g']:.0f} g | {r['t_dk']:.0f} dk, {r['menzil_km']:.0f} km, Vs {r['Vs']:.2f}, Rmin {r['Rmin']:.2f}")
 
 

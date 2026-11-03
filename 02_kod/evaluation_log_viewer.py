@@ -30,7 +30,8 @@ import tasarim_3b as t3
 
 AMACLAR = {"uçuş süresi (dk)": "t_dk", "menzil (km)": "menzil_km", "stall hızı (m/s)": "Vs",
            "dönüş yarıçapı (m)": "Rmin", "kütle (g)": "kutle_g", "alan (m²)": "S_m2", "AR": "AR", "C_nβ": "Cnb",
-           "statik marj": "SM", "(L/D)max": "LDmax", "C_L,max": "CLmax", "ok açısı Λo": "Lo", "winglet h": "w_h"}
+           "statik marj": "SM", "(L/D)max": "LDmax", "C_L,max": "CLmax", "ok açısı Λo": "Lo", "winglet h": "w_h",
+           "uç kıvrımı (°)": "dihedral3", "üst kuyruk h": "u_h", "alt kuyruk h": "a_h", "C_lβ": "Clb"}
 SUTUN = [("satir", "#", 46), ("nesil", "nesil", 46), ("gecerli", "geçerli", 56), ("PI", "PI", 60),
          ("t_dk", "süre", 56), ("menzil_km", "menzil", 60), ("Vs", "V_s", 52), ("Rmin", "R_min", 52),
          ("Cnb", "C_nβ", 58), ("SM", "SM %", 50), ("kutle_g", "kütle", 52), ("neden", "neden", 240)]
@@ -124,6 +125,7 @@ class EvaluationLogViewer(tk.Tk):
         if not ad:
             return
         self.R = gi.oku(ad)
+        self.ref = gi.ref_degerler(self.R)
         for i, r in enumerate(self.R):
             r["satir"] = i
         V = [r for r in self.R if r["gecerli"]]
@@ -231,7 +233,10 @@ class EvaluationLogViewer(tk.Tk):
                "profil: " + " / ".join(str(r[k]) for k, _ in ga.KESIKLI)
                + " | burulma " + " ".join(f"{r[f'burulma{i+1}']:+.1f}" for i in range(3))
                + "° | dihedral " + " ".join(f"{r[f'dihedral{i+1}']:+.1f}" for i in range(3)) + "°",
-               "winglet: " + "  ".join(f"{k} {r['w_' + k]:.3g}" for k in ga.WINGLET_ADLAR)]
+               ("winglet: " + "  ".join(f"{k} {r['w_' + k]:.3g}" for k in ga.WINGLET_ADLAR if "w_" + k in r))
+               if "w_h" in r else
+               ("kuyruk üst: " + "  ".join(f"{k} {r['u_' + k]:.3g}" for k in ga.KUYRUK_ADLAR)
+                + " | alt: " + "  ".join(f"{k} {r['a_' + k]:.3g}" for k in ga.KUYRUK_ADLAR))]
         self.bilgi.delete("1.0", "end"); self.bilgi.insert("1.0", "\n".join(sat))
 
     def amac_ciz(self):

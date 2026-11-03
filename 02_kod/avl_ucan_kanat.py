@@ -36,8 +36,16 @@ HACIM_ORAN = 0.85                  # iç hacim kısıtı: merkez hacmi ve kök k
 UK_DIR = "uk"                      # karışık profil dosyaları (AVL klasörüne göre)
 KESIT_CHUPITO = {"profil": ["naca23018", "mh60", "mh60", "mh60"],  # kök: kalın merkez kesit (merkez_profil_tara)
                  "burulma": [0.0, 0.0, 0.0, 0.0], "dihedral": [0.0, 0.0, 3.0],
-                 "winglet": {"h": 0.0, "egim": 0.0, "ok": 30.0, "lam": 0.6, "toe": 0.0}}
-WINGLET_ARALIK = {"h": (0, 120), "egim": (0, 30), "ok": (0, 45), "lam": (0.3, 1.0), "toe": (-4, 2)}
+                 "winglet": {"h": 0.0, "egim": 0.0, "ok": 30.0, "lam": 0.6, "toe": 0.0, "k": 1.0},
+                 "kuyruk": {"ust": {"h": 114.0, "c": 0.25, "lam": 0.6, "ok": 30.0},   # Chupito'nun kuyrukları
+                            "alt": {"h": 47.0, "c": 0.25, "lam": 0.6, "ok": 30.0}}}
+WINGLET_ARALIK = {"h": (0, 100), "egim": (0, 30), "ok": (0, 45), "lam": (0.3, 1.0), "toe": (-4, 2), "k": (0.6, 1.0)}
+# dikey kuyruklar (merkez kesitin arkasında, y = 0): h yükseklik mm, c kök veteri / c0, lam sivrilme, ok hücum ok açısı
+KUYRUK_ARALIK = {"ust": {"h": (0, 150), "c": (0.1, 0.5), "lam": (0.3, 1.0), "ok": (0, 50)},
+                 "alt": {"h": (0, 60), "c": (0.1, 0.5), "lam": (0.3, 1.0), "ok": (0, 50)}}
+H_YOK = 15.0                       # mm: bundan kısa winglet/kuyruk yok sayılır (yozlaşmış yüzey olmasın)
+AR_EK_MAX = 2.0                    # winglet ve kuyrukların en büyük açıklık oranı (h / ortalama veter)
+VETER_EK_MIN = 40.0                # mm: winglet ve kuyrukların en küçük ortalama veteri (Re ≳ 40 bin)
 CNB_MIN = 0.03                     # yön kararlılığı alt sınırı, 1/rad (geçici; kısıtlar konuşulunca kesinleşecek)
 
 
@@ -93,17 +101,41 @@ def tc(ad):
     return geometri(*oku(os.path.join(VT, ad + ".dat")))["tc"]
 
 
+KIVRIM_RAMPA = 0.5                 # uç paneli dihedralı panelin bu ilk oranında yumuşak artar (kırık köşe olmasın)
+
+
+def dihedral_aci(P, K, y):
+    """Yerel dihedral açısı (derece): kök ve dış kanat panellerinde sabit; uç panelinde (uç kıvrımı) bir önceki
+    panelin açısından uç açısına, panelin ilk KIVRIM_RAMPA oranında doğrusal artar."""
+    yc = kontrol_y(P); G = K["dihedral"]
+    y = np.asarray(y, float)
+    u = np.clip((y - yc[2]) / (KIVRIM_RAMPA * (yc[3] - yc[2])), 0, 1)
+    return np.where(y < yc[1], G[0], np.where(y < yc[2], G[1], G[1] + (G[2] - G[1]) * u))
+
+
+def dihedral_z(P, K, y, n=400):
+    q = np.linspace(0, y, n)
+    return float(np.trapezoid(np.tan(np.radians(dihedral_aci(P, K, q))), q))
+
+
 def kesit_degeri(P, K, y):
     """y'de profil karışımı (ad1, ad2, w), burulma ve dihedral z'si."""
     yc = kontrol_y(P)
     j = int(np.clip(np.searchsorted(yc, y, side="right") - 1, 0, 2))
     w = float((y - yc[j]) / (yc[j + 1] - yc[j]))
     teta = float(np.interp(y, yc, K["burulma"]))
-    z = 0.0
-    for i in range(3):                                            # panel dihedralları birikimli
-        a, b = yc[i], yc[i + 1]
-        z += max(0.0, min(y, b) - a) * np.tan(np.radians(K["dihedral"][i]))
-    return K["profil"][j], K["profil"][j + 1], w, teta, z
+    return K["profil"][j], K["profil"][j + 1], w, teta, dihedral_z(P, K, y)
+
+
+def kivrim_ek_alan(P, K, n=200):
+    """Uç kıvrımının gerçek alanı ile izdüşüm alanı arasındaki fark (iki yarı, m²) ve alan merkezi x (mm)."""
+    yt, s = kontrol_y(P)[2:]
+    y = np.linspace(yt, s, n)
+    le, te = uk.planform(P, y)
+    f = 1 / np.cos(np.radians(np.clip(dihedral_aci(P, K, y), -85, 85))) - 1
+    A = 2 * np.trapezoid((te - le) * f, y) / 1e6
+    x = np.trapezoid((te - le) * f * (le + te) / 2, y) / max(np.trapezoid((te - le) * f, y), 1e-9)
+    return A, x
 
 
 def hacim_kontrol(P, K, n=200):
@@ -153,13 +185,13 @@ def yaz(P, K, ad="ucan_kanat", xcg=None, kutle=0.65, klasor=KLASOR):
             for xi, yi in zip(np.r_[x[::-1], x[1:]], np.r_[u[::-1], al[1:]]):
                 f.write(f"{xi:.6f} {yi:.6f}\n")
         c = te[i] - le[i]
-        gen = ys[i + 1] - y if i + 1 < len(ys) else 5.0
+        gen = (np.hypot(ys[i + 1] - y, kesit_degeri(P, K, ys[i + 1])[4] - z) if i + 1 < len(ys) else 5.0)
         ns = max(1, int(round(gen / SERIT_MM)))
         L += ["SECTION", f"{le[i]/1000:.6f}  {y/1000:.6f}  {z/1000:.6f}  {c/1000:.6f}  {teta:.4f}  {ns}  0.0",
               "AFILE", dosya]
         if e0 - 1e-6 <= y <= e1 + 1e-6:
             L += ["CONTROL", f"elevon  1.0  {ELEVON_MENTESE:.3f}  0.0 0.0 0.0  1.0"]
-    L += winglet_satirlari(P, K)
+    L += ek_satirlari(P, K)
     open(os.path.join(klasor, ad + ".avl"), "w").write("\n".join(L) + "\n")
     m = ["Lunit = 1.0 m", "Munit = 1.0 kg", "Tunit = 1.0 s", "g = 9.81", "rho = 1.225",
          f"{kutle:.3f}  {xcg:.4f}  0.0  0.0  0.006  0.004  0.010"]
@@ -167,21 +199,72 @@ def yaz(P, K, ad="ucan_kanat", xcg=None, kutle=0.65, klasor=KLASOR):
     return {"S_m2": S, "MAC_m": mac, "AR": o["AR"], "Xcg_m": xcg, "istasyon": len(ys)}
 
 
-def winglet_satirlari(P, K):
-    """Uçta winglet yüzeyi (AVL SURFACE). Kök veteri kanat ucunun veterine eşit ve onunla hizalı (winglet uçtan
-    taşmaz); büyük winglet kökü için uçta daha fazla veter (ε) gerekir."""
+def uc_duzelt(P, K):
+    """Winglet varsa kanat ucu yuvarlanmaz, winglet kök veterine kesilir: uçta kalan veter oranı ε, winglet kök
+    veteri (k · uç bölgesi başı veteri) uçtaki doğrusal vetere eşit olacak şekilde ayarlanır."""
     W = K.get("winglet") or {}
-    if W.get("h", 0) <= 0:
-        return []
-    s = uk.S_YARI
-    le_s, te_s = uk.planform(P, np.array([s]))
-    x0, c0, z0 = le_s[0], te_s[0] - le_s[0], kesit_degeri(P, K, s)[4]
-    h, eg = W["h"], np.radians(W["egim"])
-    x1 = x0 + h * np.tan(np.radians(W["ok"]))
-    return ["#", "SURFACE", "Winglet", "8  1.0  8  1.0", "YDUPLICATE", "0.0",
-            "SECTION", f"{x0/1000:.6f}  {s/1000:.6f}  {z0/1000:.6f}  {c0/1000:.6f}  {W['toe']:.3f}", "NACA", "0009",
-            "SECTION", f"{x1/1000:.6f}  {(s + h*np.sin(eg))/1000:.6f}  {(z0 + h*np.cos(eg))/1000:.6f}  "
-            f"{W['lam']*c0/1000:.6f}  {W['toe']:.3f}", "NACA", "0009"]
+    if W.get("h", 0) < H_YOK or "k" not in W:          # "k" yoksa eski (koşu 1) tanımı: yuvarlak uç korunur
+        return P
+    P = dict(P); P["eps"] = 1.0
+    yt = kontrol_y(P)[2]
+    le, te = uk.planform(P, np.array([yt, uk.S_YARI]))
+    ct, c_lin = te[0] - le[0], te[1] - le[1]
+    P["eps"] = float(np.clip(W.get("k", 1.0) * ct / c_lin, 0.2, 1.0))
+    return P
+
+
+def ek_yuzeyler(P, K):
+    """Winglet ve dikey kuyrukların geometrisi: ad -> (kök: x, y, z, c; uç: x, y, z, c; çift mi). mm."""
+    out = {}
+    W = K.get("winglet") or {}
+    if W.get("h", 0) >= H_YOK:
+        s = uk.S_YARI
+        le_s, te_s = uk.planform(P, np.array([s]))
+        x0, c0, z0 = le_s[0], te_s[0] - le_s[0], kesit_degeri(P, K, s)[4]
+        h, eg = W["h"], np.radians(W["egim"])
+        out["Winglet"] = ((x0, s, z0, c0), (x0 + h * np.tan(np.radians(W["ok"])), s + h * np.sin(eg),
+                                            z0 + h * np.cos(eg), W["lam"] * c0), True)
+    for ad, isaret in (("ust", 1), ("alt", -1)):
+        T = (K.get("kuyruk") or {}).get(ad) or {}
+        if T.get("h", 0) >= H_YOK:
+            c0 = T["c"] * P["c0"]
+            x0 = P["c0"] - c0                                    # firar merkez kesit firarıyla hizalı
+            out[ad.capitalize() + "_kuyruk"] = ((x0, 0.0, 0.0, c0), (x0 + T["h"] * np.tan(np.radians(T["ok"])), 0.0,
+                                                isaret * T["h"], T["lam"] * c0), False)
+    return out
+
+
+def ek_ozellik(P, K):
+    """Her ek yüzeyin alanı (m², çiftse iki yüz), alan merkezi x (mm), AR ve ortalama veteri (mm)."""
+    out = {}
+    for ad, ((x0, y0, z0, c0), (x1, y1, z1, c1), cift) in ek_yuzeyler(P, K).items():
+        h = np.hypot(y1 - y0, z1 - z0); cm = 0.5 * (c0 + c1)
+        A = h * cm / 1e6 * (2 if cift else 1)
+        xm = 0.5 * ((x0 + 0.4 * c0) + (x1 + 0.4 * c1))
+        out[ad] = {"alan_m2": A, "x_mm": xm, "AR": h / cm, "veter_mm": cm, "h_mm": h}
+    return out
+
+
+def ek_kisit(P, K):
+    """Winglet/kuyruk gerçekçilik ihlalleri: [(ad, ölçüt, normalize aşım)]."""
+    ih = []
+    for ad, o in ek_ozellik(P, K).items():
+        if o["AR"] > AR_EK_MAX:
+            ih.append((ad, f"{ad} AR > {AR_EK_MAX}", (o["AR"] - AR_EK_MAX) / AR_EK_MAX))
+        if o["veter_mm"] < VETER_EK_MIN:
+            ih.append((ad, f"{ad} veteri < {VETER_EK_MIN:.0f} mm", (VETER_EK_MIN - o["veter_mm"]) / VETER_EK_MIN))
+    return ih
+
+
+def ek_satirlari(P, K):
+    """Winglet ve dikey kuyruklar (AVL SURFACE, NACA 0009)."""
+    L = []
+    for ad, ((x0, y0, z0, c0), (x1, y1, z1, c1), cift) in ek_yuzeyler(P, K).items():
+        toe = (K.get("winglet") or {}).get("toe", 0.0) if ad == "Winglet" else 0.0
+        L += ["#", "SURFACE", ad, "8  1.0  8  1.0"] + (["YDUPLICATE", "0.0"] if cift else [])
+        for x, y, z, c in ((x0, y0, z0, c0), (x1, y1, z1, c1)):
+            L += ["SECTION", f"{x/1000:.6f}  {y/1000:.6f}  {z/1000:.6f}  {c/1000:.6f}  {toe:.3f}", "NACA", "0009"]
+    return L
 
 
 V_SEYIR = 15.3                     # m/s, Chupito seyir hızı (55 km/h)
@@ -195,12 +278,26 @@ def chupito_param():
     return _P_CH
 
 
-def winglet_alani(P, K):
-    W = K.get("winglet") or {}
-    if W.get("h", 0) <= 0:
-        return 0.0
-    le_s, te_s = uk.planform(P, np.array([uk.S_YARI]))
-    return 2 * 0.5 * (1 + W["lam"]) * (te_s[0] - le_s[0]) * W["h"] / 1e6     # iki winglet, m²
+def ek_kutle(P, K):
+    """Kütle modeli için ek yüzeyler: [(alan m², x mm, kanat yapısı mı)]: dikey kuyruklar (ince plaka) ve uç
+    kıvrımının izdüşümde görünmeyen alanı (kanat yapısı)."""
+    ek = [(o["alan_m2"], o["x_mm"], False) for o in ek_ozellik(P, K).values()]
+    A, x = kivrim_ek_alan(P, K)
+    if A > 0:
+        ek.append((A, x, True))
+    return ek
+
+
+_RHO = None
+
+
+def rho_yapi():
+    """Yapı alan yoğunluğu, kuyruklu Chupito'ya (gerçek uçak, 650 g) göre kalibre."""
+    global _RHO
+    if _RHO is None:
+        import kutle
+        _RHO = kutle.alan_yogunlugu(chupito_param(), ek_kutle(chupito_param(), KESIT_CHUPITO))
+    return _RHO
 
 
 def degerlendir(P, K, ad="ucan_kanat"):
@@ -210,7 +307,7 @@ def degerlendir(P, K, ad="ucan_kanat"):
     e0, _ = elevon_y(P)
     le0, te0 = uk.planform(P, np.array([e0]))
     elevon_x = le0[0] + ELEVON_MENTESE * (te0[0] - le0[0]) - 10.0
-    Kt = kutle.kutle_ve_cg(P, K["profil"][0], elevon_x, winglet_alani(P, K), P_ch=chupito_param())
+    Kt = kutle.kutle_ve_cg(P, K["profil"][0], elevon_x, ek_kutle(P, K), rho=rho_yapi())
     S = uk.ozellik(P)["S_m2"]
     cl = 2 * Kt["kutle_g"] / 1000 * 9.81 / (1.225 * V_SEYIR**2 * S)
     b = yaz(P, K, ad, kutle=Kt["kutle_g"] / 1000)
