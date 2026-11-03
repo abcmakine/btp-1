@@ -1,0 +1,19 @@
+100/1200, 71 s
+200/1200, 115 s
+300/1200, 173 s
+400/1200, 248 s
+500/1200, 308 s
+600/1200, 362 s
+700/1200, 441 s
+800/1200, 529 s
+900/1200, 621 s
+1000/1200, 705 s
+1100/1200, 770 s
+1200/1200, 814 s
+Traceback (most recent call last):
+  File "C:\Users\celeb\Desktop\btp1\02_kod\uygun_bolge.py", line 121, in <module>
+    print(json.dumps(analiz(a.ad), indent=1, ensure_ascii=False))
+  File "C:\Users\celeb\AppData\Local\Python\pythoncore-3.12-64\Lib\encodings\cp1254.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u03b2' in position 311: character maps to <undefined>

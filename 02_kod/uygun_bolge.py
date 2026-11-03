@@ -25,7 +25,8 @@ import ucan_kanat_param as uk
 
 KISITLAR = [("CG", "ulaşılamayan CG / SM"), ("iç hacim", "iç hacim"), ("C_nβ", "yön kararlılığı"),
             ("işletme", "stall payı / elevon"), ("seyirde elevon", "seyir elevonu"), ("AR >", "ek yüzey AR"),
-            ("veteri <", "ek yüzey veteri"), ("geometri", "geometri"), ("C_lβ", "C_lβ")]
+            ("veteri <", "ek yüzey veteri"), ("geometri", "geometri"), ("C_lβ", "C_lβ"), ("boy >", "boy ≤ 1.2 Chupito"),
+            ("pervane", "pervane boşluğu")]
 
 
 def tara(n, isci, ad, tohum=11):
@@ -126,7 +127,7 @@ def kisit_haritasi(ad, n_gen=10):
     (dilimler arası en büyük fark) çizilir: hangi gen hangi kısıtı belirliyor."""
     R = gi.oku(ad)
     K = [("CG", "ulaşılamayan CG", "C3"), ("C_nβ", "yön kararlılığı", "C0"), ("iç hacim", "iç hacim", "C2"),
-         ("işletme", "stall payı / elevon", "C1")]
+         ("işletme", "stall payı / elevon", "C1"), ("boy >", "boy ≤ 1.2 Chupito", "C4")]
     etki = {}
     for k, (lo, hi) in ga.SUREKLI:
         b = np.linspace(lo, hi, 9)
