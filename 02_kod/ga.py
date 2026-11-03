@@ -359,10 +359,26 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     return yol
 
 
+EPS_ORAN = 0.5      # ε-kısıt: ε, koşunun bu oranında sıfıra iner (sonrası kesin Deb kuralı)
+
+
+def _eps(V, g, g_son):
+    """ε-kısıt yöntemi (Takahama ve Sakai): ihlali ε'nin altındaki tasarımlar seçimde uygun sayılır ve performansıyla
+    yarışır; ε, 0. nesildeki ihlallerin %20'lik değerinden başlayıp koşunun EPS_ORAN'ında sıfıra iner. Uygun tasarım
+    nadirken rastgele ilk bulunan zayıf uygun atanın nüfusu ele geçirmesini önler; iyi ama sınıra yakın tasarımlar
+    uygun bölgeye doğru evrilebilir. Kayıttaki ihlal değişmez."""
+    if not hasattr(_eps, "e0"):
+        v = V[(V > 0) & np.isfinite(V)]
+        _eps.e0 = float(np.percentile(v, 20)) if len(v) else 0.0
+    tc = max(1.0, EPS_ORAN * g_son)
+    return _eps.e0 * max(0.0, 1 - g / tc) ** 2
+
+
 def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0):
     if True:
         for g in range(g0 + 1, g0 + nesil + 1):
-            rank, cephe = siralama(F, V)
+            e = _eps(V, g, g0 + nesil)
+            rank, cephe = siralama(F, np.where(V <= e, 0.0, V))
             kd = np.zeros(len(F))
             for f in cephe:
                 kd[f] = kalabalik_ortak(F, X, f)
@@ -385,7 +401,7 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
                 kaydet(yol, g, x, z, d)
             XA, ZA, DA = np.r_[X, Xc], np.r_[Z, Zc], D + Dc
             FA = np.r_[F, [amac(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
-            s, _ = sec_hayatta(FA, VA, nufus, XA)
+            s, _ = sec_hayatta(FA, np.where(VA <= e, 0.0, VA), nufus, XA)
             X, Z, D, F, V = XA[s], ZA[s], [DA[i] for i in s], FA[s], VA[s]
             n_gec = int((V == 0).sum())
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)

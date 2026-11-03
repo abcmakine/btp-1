@@ -288,7 +288,7 @@ class EvaluationLogViewer(tk.Tk):
         w = self.SEN[self.senaryo.get()]
         L = self._satirlar()
         for r in L:
-            r["PI"] = gi.pi_hesap(r, self.ref, w) if isinstance(r.get("t_dk"), float) else float("-inf")
+            r["PI"] = gi.pi_hesap(r, self.ref, w) if r["gecerli"] and isinstance(r.get("t_dk"), float) else float("-inf")
         anahtar = anahtar or getattr(self, "_sira", ("PI", True))[0]
         ters = ters if anahtar != "PI" or ters else getattr(self, "_sira", ("PI", True))[1]
         L = sorted(L, key=lambda r: (r.get(anahtar) if isinstance(r.get(anahtar), (int, float)) else -1e9), reverse=ters)
