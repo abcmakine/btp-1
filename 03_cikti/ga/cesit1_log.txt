@@ -1,0 +1,9 @@
+nesil 1/8: geçerli 10/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 306 s
+nesil 2/8: geçerli 29/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 442 s
+nesil 3/8: geçerli 54/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 585 s
+nesil 4/8: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 728 s
+nesil 5/8: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 868 s
+nesil 6/8: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 1011 s
+nesil 7/8: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 1154 s
+nesil 8/8: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 1295 s
+C:\Users\celeb\Desktop\btp1\02_kod\..\03_cikti\ga\cesit1.csv

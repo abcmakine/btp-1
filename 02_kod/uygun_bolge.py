@@ -118,3 +118,73 @@ if __name__ == "__main__":
         tara(a.n, a.isci, a.ad)
     import json
     print(json.dumps(analiz(a.ad), indent=1, ensure_ascii=False))
+
+
+def kisit_haritasi(ad, n_gen=10):
+    """Her ana kısıtın elenme oranı, genin aralığı boyunca (8 dilim); kısıtları en çok etkileyen n_gen gen
+    (dilimler arası en büyük fark) çizilir: hangi gen hangi kısıtı belirliyor."""
+    R = gi.oku(ad)
+    K = [("CG", "ulaşılamayan CG", "C3"), ("C_nβ", "yön kararlılığı", "C0"), ("iç hacim", "iç hacim", "C2"),
+         ("işletme", "stall payı / elevon", "C1")]
+    etki = {}
+    for k, (lo, hi) in ga.SUREKLI:
+        b = np.linspace(lo, hi, 9)
+        egri = {}
+        for an, *_ in K:
+            egri[an] = [np.mean([an in str(r["neden"]) for r in R if b[i] <= r[k] <= b[i + 1]] or [0]) * 100
+                        for i in range(8)]
+        etki[k] = (max(max(v) - min(v) for v in egri.values()), b, egri)
+    sec = sorted(etki, key=lambda k: -etki[k][0])[:n_gen]
+    sut = 5; sat = int(np.ceil(n_gen / sut))
+    fig, ax = plt.subplots(sat, sut, figsize=(17, 3.2 * sat))
+    for a, k in zip(ax.flat, sec):
+        _, b, egri = etki[k]
+        x = 0.5 * (b[:-1] + b[1:])
+        for an, et, renk in K:
+            a.plot(x, egri[an], "o-", color=renk, ms=3, label=et)
+        a.set_title(k, fontsize=9); a.set_ylim(0, 100); a.grid(alpha=0.3); a.tick_params(labelsize=7)
+    ax.flat[0].legend(fontsize=7); ax.flat[0].set_ylabel("elenme oranı (%)")
+    fig.suptitle(f"Kısıtları en çok belirleyen {n_gen} gen: gen değeri boyunca elenme oranı ({len(R)} örnek)")
+    fig.tight_layout()
+    yol = os.path.join(ga.KLASOR, f"izleme_{ad}", "kisit_haritasi.png")
+    fig.savefig(yol, dpi=105); plt.close(fig)
+    return yol, {k: round(etki[k][0], 1) for k in sec}
+
+
+def nesil0_yaz(kaynak, N, ad, tohum=1):
+    """Kaynak veri setlerinin ('+' ile) geçerli tasarımlarından gen uzayında birbirine en uzak N tanesi (maximin),
+    0. nesil olarak ayrı bir veri setine yazılır (değerlendirme sonuçlarıyla birlikte, yeniden hesaplanmadan)."""
+    import csv
+    ham, sayi = [], []
+    for a in kaynak.split("+"):
+        for r in csv.DictReader(open(os.path.join(ga.KLASOR, a + ".csv"), encoding="utf-8")):
+            if r["gecerli"] == "True":
+                ham.append(r)
+    U = np.array([[(float(r[k]) - lo) / (hi - lo) for k, (lo, hi) in ga.SUREKLI] for r in ham])
+    _, ix = np.unique(np.round(U, 6), axis=0, return_index=True)       # aynı tasarım iki kez olmasın
+    ham, U = [ham[i] for i in sorted(ix)], U[sorted(ix)]
+    rng = np.random.default_rng(tohum)
+    sec = [int(rng.integers(len(U)))]
+    d = np.linalg.norm(U - U[sec[0]], axis=1)
+    while len(sec) < min(N, len(U)):
+        i = int(np.argmax(d)); sec.append(i); d = np.minimum(d, np.linalg.norm(U - U[i], axis=1))
+    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    with open(yol, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ga.ANAHTARLAR, extrasaction="ignore")
+        w.writeheader()
+        for i in sec:
+            w.writerow({**ham[i], "nesil": 0})
+    return yol, len(ham), len(sec)
+
+
+def yeniden_degerlendir(ad, isci=6):
+    """Bir veri setindeki tasarımları güncel modelle yeniden değerlendirip aynı adla yazar (nesil korunur)."""
+    R = gi.oku(ad)
+    X = [np.array([r[k] for k, _ in ga.SUREKLI]) for r in R]
+    Z = [np.array([ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(4)]) for r in R]
+    with ProcessPoolExecutor(isci) as ex:
+        D = list(ex.map(ga._degerlendir, zip(X, Z)))
+    yol = os.path.join(ga.KLASOR, ad + ".csv"); os.remove(yol)
+    for r, x, z, d in zip(R, X, Z, D):
+        ga.kaydet(yol, int(r["nesil"]), x, z, d)
+    return sum(bool(d.get("gecerli")) for d in D), len(D)

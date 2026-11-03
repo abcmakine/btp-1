@@ -112,22 +112,22 @@ BALAST_X = 0.03               # balastın yeri (kök veterinin oranı, burunda)
 
 
 def cg_sec(K, xnp_mm, mac_mm, c0=None):
-    """Hedef statik marja en yakın ulaşılabilir CG (batarya konumu). Batarya en öndeyken bile CG hedefin
-    gerisindeyse burna balast eklenir (en fazla BALAST_MAX): önce hedef SM, olmazsa SM_ARALIK alt sınırı denenir.
-    Balast toplam kütleye girer. SM_ARALIK dışında kalıyorsa gerçekleşemez."""
+    """Hedef statik marja en yakın ulaşılabilir CG (batarya konumu). Batarya en öndeyken bile SM, SM_ARALIK alt
+    sınırının altında kalıyorsa burna o sınıra ulaşacak kadar balast eklenir (en fazla BALAST_MAX); balast toplam
+    kütleye girer. SM_ARALIK dışında kalıyorsa gerçekleşemez."""
     if K["cg_aralik"] is None:
         return {"gecerli": False, "neden": "batarya sığmıyor", "balast_g": 0.0}
     lo, hi = K["cg_aralik"]
     m, M0 = K["_m"], K["_M0"]
     hedef = xnp_mm - SM_HEDEF * mac_mm
     balast, xbal = 0.0, BALAST_X * (c0 if c0 else 0.0)
-    if hedef < lo and c0:
-        # batarya en önde (lo) iken: (lo·m + b·xbal) / (m + b) = x_istenen -> b
-        for x_ist in (hedef, xnp_mm - SM_ARALIK[0] * mac_mm):
-            b = m * (lo - x_ist) / max(x_ist - xbal, 1e-6)
-            if 0 < b <= BALAST_MAX:
-                balast = b
-                break
+    x_alt = xnp_mm - SM_ARALIK[0] * mac_mm                  # kabul edilen en düşük statik marjın CG'si
+    if x_alt < lo and c0:
+        # batarya en önde (lo) iken bile SM alt sınırın altında: alt sınıra ulaşacak kadar balast (gerçek uçakta da
+        # burun ağırlığı yalnız gerektiği kadar konur; %5–8 arası balastsız kabul edilir, Chupito %5.4 ile uçar)
+        b = m * (lo - x_alt) / max(x_alt - xbal, 1e-6)
+        if 0 < b <= BALAST_MAX:
+            balast = b
         if balast:
             lo_b = (lo * m + balast * xbal) / (m + balast)
             x = max(lo_b, min(hedef, lo_b))

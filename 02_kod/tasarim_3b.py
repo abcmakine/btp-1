@@ -148,8 +148,9 @@ def etiket(r):
     else:
         uc = f"uç kıvrımı {r['dihedral3']:.0f}°"
     kuy = (f", kuyruk ↑{r['u_h']:.0f}/↓{r['a_h']:.0f} mm" if "u_h" in r else "")
-    return (f"S {r['S_m2']:.3f} m², AR {r['AR']:.2f}, Λo {r['Lo']:+.0f}°, {uc}{kuy}, "
-            f"{r['kutle_g']:.0f} g | {r['t_dk']:.0f} dk, {r['menzil_km']:.0f} km, Vs {r['Vs']:.2f}, Rmin {r['Rmin']:.2f}")
+    f = lambda k, n: f"{r[k]:.{n}f}" if isinstance(r.get(k), float) else "–"
+    return (f"S {f('S_m2', 3)} m², AR {f('AR', 2)}, Λo {r['Lo']:+.0f}°, {uc}{kuy}, "
+            f"{f('kutle_g', 0)} g | {f('t_dk', 0)} dk, {f('menzil_km', 0)} km, Vs {f('Vs', 2)}, Rmin {f('Rmin', 2)}")
 
 
 if __name__ == "__main__":
