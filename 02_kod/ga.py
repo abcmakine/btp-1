@@ -30,6 +30,7 @@ TARAMA = os.path.join(KOK, "03_cikti", "profil_tarama")
 BURULMA_ARALIK = [(-3, 3), (-6, 2), (-8, 2)]               # kırılma, uç başı, uç (derece; kök 0°)
 DIHEDRAL_ARALIK = [(-2, 4), (-2, 8), (-5, 15)]             # merkez, dış kanat, uç paneli (derece)
 WINGLET_ADLAR = ["h", "egim", "ok", "lam", "toe"]
+IZLE = True                                                # her nesil sonunda ga_izle panolarını güncelle
 GA_NCHORD, GA_SERIT = 6, 10.0                              # GA'da AVL çözünürlüğü (12 × 5 mm'ye göre C_Di ~%3 düşük,
                                                            # kararlılık türevleri aynı; Pareto cephesi sonda 12 × 5 ile yenilenir)
 
@@ -260,6 +261,12 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti"):
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)
                   for j, k in enumerate(["-t", "-R", "Vs", "Rmin"])}
             print(f"nesil {g}/{nesil}: geçerli {n_gec}/{nufus}, en iyiler {en}, {time.time()-t0:.0f} s", flush=True)
+            if IZLE:
+                try:                                       # izleme panoları (03_cikti/ga/izleme_<ad>/), her nesil
+                    import ga_izle
+                    ga_izle.ciz(ad)
+                except Exception as e:
+                    print("izleme hatası:", e, flush=True)
     json.dump({"X": X.tolist(), "Z": Z.tolist(), "F": F.tolist(), "V": V.tolist()},
               open(os.path.join(KLASOR, ad + "_son_nufus.json"), "w"))
     return yol
