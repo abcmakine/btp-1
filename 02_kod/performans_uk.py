@@ -119,6 +119,9 @@ def degerlendir(P, K, ad="uk", klasor=None):
     if not uk.gecerli(P):
         out["neden"].append("geometri")
         return out
+    out["boy_mm"] = au.boy(P, K)
+    if out["boy_mm"] > au.boy_max():
+        out["neden"].append(f"boy > {au.BOY_ORAN} × Chupito")
     hac = au.hacim_kisit(P, K)
     out["hacim_oran"], out["kalinlik_oran"] = hac["hacim_oran"], hac["kalinlik_oran"]
     # kütle, nötr nokta, ulaşılabilir CG

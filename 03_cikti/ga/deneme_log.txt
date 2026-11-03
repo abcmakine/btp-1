@@ -1,4 +1,0 @@
-nesil 1/3: geçerli 0/24, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 30 s
-nesil 2/3: geçerli 0/24, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 55 s
-nesil 3/3: geçerli 2/24, en iyiler {'-t': -96.45363927636778, '-R': -72.46235295980914, 'Vs': 8.254842753146702, 'Rmin': 7.367580053056458}, 94 s
-C:\Users\celeb\Desktop\btp1\02_kod\..\03_cikti\ga\deneme.csv

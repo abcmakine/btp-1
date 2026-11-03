@@ -21,6 +21,7 @@ from scipy.stats import qmc
 
 import ga
 import ga_izle as gi
+import ucan_kanat_param as uk
 
 KISITLAR = [("CG", "ulaşılamayan CG / SM"), ("iç hacim", "iç hacim"), ("C_nβ", "yön kararlılığı"),
             ("işletme", "stall payı / elevon"), ("seyirde elevon", "seyir elevonu"), ("AR >", "ek yüzey AR"),
@@ -190,7 +191,36 @@ def yeniden_degerlendir(ad, isci=6):
     return sum(bool(d.get("gecerli")) for d in D), len(D)
 
 
-def havuz_yenile(kaynak, ad, isci=6):
+def genis_tohum(kaynak, ad, n=240, genler=("c0", "ck", "lam"), isci=6, tohum=5):
+    """Aralığı genişletilen genleri doğrudan tohumlar: kaynaktaki geçerli tasarımlardan rastgele birine, verilen genlerin
+    TÜM (yeni) aralığından LHS ile değer atanır, diğer genler aynen kalır. Küçük adımlı GA araması genişleyen bölgeye
+    ulaşamadığında (cesit2'de ck > 320 hiç denenmedi) yeni bölgeyi temsil etmek için."""
+    rng = np.random.default_rng(tohum)
+    R = [r for a in kaynak.split("+") for r in gi.oku(a) if r["gecerli"]]
+    adlar = [k for k, _ in ga.SUREKLI]
+    j = [adlar.index(g) for g in genler]
+    lo, hi = ga.LO[j], ga.HI[j]
+    X, Z = [], []
+    for u in qmc.LatinHypercube(d=len(genler), seed=tohum).random(4 * n):
+        if len(X) == n:
+            break
+        r = R[int(rng.integers(len(R)))]
+        x = np.clip(np.array([r[k] for k in adlar], float), ga.LO, ga.HI)
+        x[j] = lo + u * (hi - lo)
+        if not uk.gecerli(dict(zip(uk.ADLAR, x[:len(uk.ADLAR)]))):
+            continue
+        X.append(x); Z.append(np.array([ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(len(ga.KESIKLI))]))
+    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    if os.path.exists(yol):
+        os.remove(yol)
+    D = []
+    with ProcessPoolExecutor(isci) as ex:                   # her sonuç geldikçe kayda
+        for x, z, d in zip(X, Z, ex.map(ga._degerlendir, zip(X, Z), chunksize=1)):
+            ga.kaydet(yol, 0, x, z, d); D.append(d)
+    return sum(bool(d.get("gecerli")) for d in D), len(D)
+
+
+def havuz_yenile(kaynak="havuz6", ad="havuz7", isci=6):
     """Kaynak veri setlerindeki geçerli tasarımları güncel modelle yeniden değerlendirir (genler güncel aralıklara
     kırpılır) ve yeni bir veri setine yazar: model değiştiğinde uygun havuzu baştan aramadan tazelemek için."""
     R = [r for a in kaynak.split("+") for r in gi.oku(a) if r["gecerli"]]

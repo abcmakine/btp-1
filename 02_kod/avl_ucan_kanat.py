@@ -293,6 +293,26 @@ def ek_kisit(P, K):
     return ih
 
 
+BOY_ORAN = 1.2                    # uçağın boyu (burun -> en arka nokta: kanat firarı ya da kuyruk firarı) ≤ 1.2 × Chupito
+_BOY_CH = []
+
+
+def boy(P, K):
+    """Uçağın boyu (mm): burundan en arka yapı noktasına (kanat ya da dikey kuyruk firarı; pervane hariç)."""
+    y = np.linspace(0, uk.S_YARI, 600)
+    le, te = uk.planform(P, y)
+    L = te.max()
+    for (x0, _, _, c0), (x1, _, _, c1), _ in ek_yuzeyler(P, K).values():
+        L = max(L, x0 + c0, x1 + c1)
+    return float(L - le.min())
+
+
+def boy_max():
+    if not _BOY_CH:
+        _BOY_CH.append(BOY_ORAN * boy(chupito_param(), KESIT_CHUPITO))
+    return _BOY_CH[0]
+
+
 def kuyruk_profili(K, ad):
     """Ek yüzeyin profili: üst ve alt dikey kuyrukta aynı sabit profil (KUYRUK_PROFIL); gen değil."""
     return KUYRUK_PROFIL

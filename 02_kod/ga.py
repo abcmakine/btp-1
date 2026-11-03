@@ -78,7 +78,8 @@ def ihlal(d):
         return 0.0
     if "t_dk" not in d:                                   # performans hesaplanamadı (geometri, CG, AVL, işletme)
         sm = d.get("SM")
-        return 10.0 if sm is None or not np.isfinite(sm) else 2.0 + abs(sm - 0.08) * 10
+        boy = 5 * max(0.0, (d.get("boy_mm", 0.0) - pu.au.boy_max()) / pu.au.boy_max())
+        return (10.0 if sm is None or not np.isfinite(sm) else 2.0 + abs(sm - 0.08) * 10) + boy
     v = 0.0
     if d.get("Cnb") is not None:
         v += max(0.0, (pu.CNB_MIN - d["Cnb"]) / pu.CNB_MIN)
@@ -86,6 +87,7 @@ def ihlal(d):
     v += max(0.0, (abs(d.get("elevon_seyir", 0)) - pu.ELEVON_MAX) / pu.ELEVON_MAX)
     v += max(0.0, (0.85 - min(d.get("hacim_oran", 1), d.get("kalinlik_oran", 1))) / 0.85)
     v += d.get("ek_ihlal", 0.0)
+    v += 5 * max(0.0, (d.get("boy_mm", 0.0) - pu.au.boy_max()) / pu.au.boy_max())
     return v
 
 
@@ -230,7 +232,7 @@ def kaydet(yol, nesil, x, z, d):
 
 
 ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
-              + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "V_seyir", "Cnb",
+              + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "V_seyir", "boy_mm", "Cnb",
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
                  "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "ek_ihlal", "eps_uc", "balast_g",
                  "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",

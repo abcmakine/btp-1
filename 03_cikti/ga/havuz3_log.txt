@@ -1,2 +1,0 @@
-havuz3 (271, 272)
-('C:\\Users\\celeb\\Desktop\\btp1\\02_kod\\..\\03_cikti\\ga\\nesil0_100.csv', 271, 100)

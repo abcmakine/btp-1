@@ -29,9 +29,11 @@ ACIKLAMA = {
     "ck": "kırılma veteri, mm", "Lo": "dış kanat hücum ok açısı, derece (+ geriye)",
     "lam": "sivrilme, uç bölgesi başı veteri / kırılma veteri", "yt_f": "uç yuvarlamasının başladığı yer (dış kanat oranı)",
     "eps": "uçta kalan veter oranı", "d": "kırılma geçişinin yarı genişliği, mm"}
-# tasarım uzayı (Chupito değerini içerir); açıklık sabit
-ARALIK = {"c0": (300, 560), "yk": (40, 140), "xk": (80, 300), "p": (1.0, 4.0), "ck": (140, 320), "Lo": (-15, 35),
-          "lam": (0.3, 1.0), "yt_f": (0.6, 0.9), "eps": (0.2, 0.6), "d": (3, 45)}
+# tasarım uzayı (Chupito değerini içerir); açıklık sabit (790 mm ≤ Chupito'nun 800 mm'si)
+# kök ve uç veterleri geniş (kullanıcı kararı): kök veteri üstte uçağın boyu kısıtıyla (≤ 1.2 × Chupito) sınırlanır,
+# λ > 1 uç bölgesinde kırılmadan geniş veter (ters sivrilme) demektir
+ARALIK = {"c0": (300, 620), "yk": (40, 140), "xk": (80, 300), "p": (1.0, 4.0), "ck": (140, 420), "Lo": (-15, 35),
+          "lam": (0.3, 1.2), "yt_f": (0.6, 0.9), "eps": (0.2, 0.6), "d": (3, 45)}
 
 
 def planform(P, y):
