@@ -270,14 +270,35 @@ th{{background:#eee}}td:last-child{{text-align:left}}img{{max-width:100%;border:
 <h3>Senaryo başına güncel en iyi</h3>
 <table><tr><th>senaryo</th><th>PI</th><th>Chupito PI</th><th>süre (dk)</th><th>menzil (km)</th><th>V_s</th><th>R_min</th><th>SM %</th>
 <th>C_nβ</th><th>tasarım</th><th>nesil</th></tr>{eniyi}</table>
-<img src="ilerleme.png?{damga}"><img src="planformlar.png?{damga}"><img src="amac_uzayi.png?{damga}">
+<img src="tasarimlar_3b.png?{damga}"><img src="ilerleme.png?{damga}"><img src="planformlar.png?{damga}"><img src="amac_uzayi.png?{damga}">
 <h3>Nesil kaydı (en yeni üstte; en iyiler birikimli)</h3>
 <table><tr>{''.join(f'<th>{b}</th>' for b in bas)}</tr>{satirlar}</table>
 <img src="genler.png?{damga}"></body></html>"""
     open(os.path.join(cikti, "izleme.html"), "w", encoding="utf-8").write(html)
 
 
-def ciz(ad="veri_seti", bitti=False):
+def tasarimlar_3b(R, ref, cikti):
+    """Chupito ve her senaryonun en iyi geçerli tasarımı: üstten, önden ve eğik 3B görünüş."""
+    import performans_uk as pu
+    import tasarim_3b as t3
+    V = [r for r in R if r["gecerli"]]
+    T = [("Chupito karşılığı (wingletsiz)", pu.au.chupito_param(), pu.au.KESIT_CHUPITO, "0.7")]
+    gorulen = {}
+    for sen, w in pu.SENARYO.items():
+        if not V:
+            break
+        b = max(V, key=lambda r: pi_hesap(r, ref, w))
+        anahtar = id(b)
+        if anahtar in gorulen:                            # aynı tasarımı seçen senaryolar tek satırda
+            i = gorulen[anahtar]; T[i] = (T[i][0].replace(":", f" + {sen}:", 1), *T[i][1:])
+            continue
+        gorulen[anahtar] = len(T)
+        T.append((f"{sen}: PI {pi_hesap(b, ref, w):.2f}, nesil {int(b['nesil'])} | {t3.etiket(b)}",
+                  *t3.satirdan(b), f"C{len(T)-1}"))
+    t3.ciz(T, os.path.join(cikti, "tasarimlar_3b.png"), "Senaryo başına en iyi tasarım: üstten, önden, eğik")
+
+
+def ciz(ad="veri_seti", bitti=False, ucb=True):
     cikti = os.path.join(KLASOR, f"izleme_{ad}")
     os.makedirs(cikti, exist_ok=True)
     R = oku(ad)
@@ -291,6 +312,11 @@ def ciz(ad="veri_seti", bitti=False):
         genler(R, cikti)
     except Exception as e:
         print("izleme: genler", e)
+    if ucb:
+        try:
+            tasarimlar_3b(R, ref, cikti)
+        except Exception as e:
+            print("izleme: 3B", e)
     try:
         html_sayfa(R, ref, nesil_kaydi(R, ref, cikti, ad), cikti, ad, bitti)
     except Exception as e:

@@ -264,7 +264,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti"):
             if IZLE:
                 try:                                       # izleme panoları (03_cikti/ga/izleme_<ad>/), her nesil
                     import ga_izle
-                    ga_izle.ciz(ad)
+                    ga_izle.ciz(ad, ucb=False)    # 3B görünüşler ayrı izleyicide (ga_izle --izle)
                 except Exception as e:
                     print("izleme hatası:", e, flush=True)
     json.dump({"X": X.tolist(), "Z": Z.tolist(), "F": F.tolist(), "V": V.tolist()},

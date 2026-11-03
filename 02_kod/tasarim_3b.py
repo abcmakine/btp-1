@@ -1,0 +1,144 @@
+"""İP-1: parametrik uçan kanat tasarımının 3B yüzeyi ve üstten / önden / eğik görünüşleri.
+
+Yüzey AVL modelindeki tanımın aynısıdır: her açıklık istasyonunda iki komşu kontrol profilinin karışımı, veterle
+ölçeklenmiş, burulma açısıyla çeyrek veter çevresinde döndürülmüş ve dihedral yüksekliğine konmuş; uçta winglet
+(NACA 0009, kök veteri kanat ucu veterine eşit, eğim ve ok açısıyla). İki yarı simetriktir.
+Kullanım:
+  py -3.12 tasarim_3b.py                         -> Chupito karşılığı
+  py -3.12 tasarim_3b.py --ad kosu1 --senaryo sure  -> veri setinde bu senaryonun en iyisi
+  py -3.12 tasarim_3b.py --ad kosu1 --satir 512    -> veri setindeki 512. satır
+"""
+import argparse
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+import avl_ucan_kanat as au
+import ucan_kanat_param as uk
+
+
+def _naca00(t, n=41):
+    x = 0.5 * (1 - np.cos(np.linspace(0, np.pi, n)))
+    y = 5 * t * (0.2969 * np.sqrt(x) - 0.126 * x - 0.3516 * x**2 + 0.2843 * x**3 - 0.1036 * x**4)
+    return x, y, -y
+
+
+def kanat_yuzeyi(P, K, n_y=45):
+    """Yarım kanat yüzeyi: (X, Y, Z) ızgaraları, mm; satır = açıklık istasyonu, sütun = profil çevresi."""
+    ys = np.unique(np.r_[np.linspace(0, uk.S_YARI, n_y), au.kontrol_y(P)])
+    le, te = uk.planform(P, ys)
+    X, Y, Z = [], [], []
+    for y, l, t in zip(ys, le, te):
+        a1, a2, w, teta, z = au.kesit_degeri(P, K, y)
+        xp, u, al = au.karisim(a1, a2, w)
+        xs = np.r_[xp[::-1], xp[1:]]; zs = np.r_[u[::-1], al[1:]]
+        c = t - l
+        th = np.radians(teta)                                   # burun yukarı pozitif, çeyrek veter çevresinde
+        dx, dz = (xs - 0.25) * c, zs * c
+        X.append(l + 0.25 * c + dx * np.cos(th) + dz * np.sin(th))
+        Z.append(z - dx * np.sin(th) + dz * np.cos(th))
+        Y.append(np.full_like(xs, y))
+    return np.array(X), np.array(Y), np.array(Z)
+
+
+def winglet_yuzeyi(P, K, n=12):
+    W = K.get("winglet") or {}
+    if W.get("h", 0) <= 0:
+        return None
+    s = uk.S_YARI
+    le_s, te_s = uk.planform(P, np.array([s]))
+    c0, z0 = te_s[0] - le_s[0], au.kesit_degeri(P, K, s)[4]
+    eg, h = np.radians(W["egim"]), W["h"]
+    xp, u, al = _naca00(0.09)
+    xs = np.r_[xp[::-1], xp[1:]]; ts = np.r_[u[::-1], al[1:]]
+    X, Y, Z = [], [], []
+    for f in np.linspace(0, 1, n):
+        c = c0 * (1 + (W["lam"] - 1) * f)
+        x0 = le_s[0] + f * h * np.tan(np.radians(W["ok"]))
+        yb, zb = s + f * h * np.sin(eg), z0 + f * h * np.cos(eg)
+        X.append(x0 + xs * c)
+        Y.append(yb + ts * c * np.cos(eg))                     # kalınlık winglet düzlemine dik
+        Z.append(zb - ts * c * np.sin(eg))
+    return np.array(X), np.array(Y), np.array(Z)
+
+
+def yuzeyler(P, K):
+    """Kanat iki yarısıyla tek ızgara (soldan sağa; matplotlib bir yüzeyin içini derinliğe göre sıralar, ayrı
+    yüzeyleri sıralamaz) ve iki winglet."""
+    X, Y, Z = kanat_yuzeyi(P, K)
+    parca = [(np.r_[X[::-1], X[1:]], np.r_[-Y[::-1], Y[1:]], np.r_[Z[::-1], Z[1:]])]
+    w = winglet_yuzeyi(P, K)
+    if w is not None:
+        parca += [w, (w[0], -w[1], w[2])]
+    return parca
+
+
+GORUNUS = {"üstten": (90, -90), "önden": (0, 90), "eğik": (35, 65)}     # burun +y yönünde
+
+
+def ciz_eksen(ax, parcalar, gorunus, renk="#7fa7cf"):
+    for X, Y, Z in parcalar:
+        # AVL/temiz çerçeve: x geriye, y sağa, z yukarı; çizimde burun yukarı ve önden bakışta pilot gözünden
+        ax.plot_surface(Y, -X, Z, color=renk, linewidth=0, antialiased=True, shade=True, alpha=1.0)
+    tum = np.concatenate([np.c_[Y.ravel(), -X.ravel(), Z.ravel()] for X, Y, Z in parcalar])
+    mn, mx = tum.min(0), tum.max(0)
+    ax.set_box_aspect(mx - mn + 1e-6)
+    ax.set_xlim(mn[0], mx[0]); ax.set_ylim(mn[1], mx[1]); ax.set_zlim(mn[2], mx[2])
+    ax.view_init(*GORUNUS[gorunus]); ax.set_proj_type("ortho")
+    ax.set_axis_off()
+
+
+def ciz(tasarimlar, yol, baslik=""):
+    """tasarimlar: [(etiket, P, K, renk)]; her satır bir tasarım, sütunlar üstten / önden / eğik."""
+    n = len(tasarimlar)
+    fig = plt.figure(figsize=(15, 3.6 * n))
+    for i, (et, P, K, renk) in enumerate(tasarimlar):
+        parca = yuzeyler(P, K)
+        for j, g in enumerate(GORUNUS):
+            ax = fig.add_subplot(n, 3, 3 * i + j + 1, projection="3d")
+            ciz_eksen(ax, parca, g, renk)
+            ax.text2D(0.5, 0.98, g, transform=ax.transAxes, ha="center", fontsize=9, color="0.4")
+            if j == 0:
+                ax.text2D(0.0, 1.08, et, transform=ax.transAxes, ha="left", fontsize=9)
+    fig.suptitle(baslik)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.95, bottom=0.01, wspace=0.02, hspace=0.12)
+    fig.savefig(yol, dpi=110); plt.close(fig)
+    return yol
+
+
+def satirdan(r):
+    """Veri seti satırı -> (P, K)."""
+    import ga
+    P = {k: float(r[k]) for k in uk.ADLAR}
+    K = {"profil": [r[k] for k, _ in ga.KESIKLI], "burulma": [0.0] + [float(r[f"burulma{i+1}"]) for i in range(3)],
+         "dihedral": [float(r[f"dihedral{i+1}"]) for i in range(3)],
+         "winglet": {k: float(r[f"w_{k}"]) for k in ga.WINGLET_ADLAR}}
+    return P, K
+
+
+def etiket(r):
+    return (f"S {r['S_m2']:.3f} m², AR {r['AR']:.2f}, Λo {r['Lo']:+.0f}°, winglet {r['w_h']:.0f} mm, "
+            f"{r['kutle_g']:.0f} g | {r['t_dk']:.0f} dk, {r['menzil_km']:.0f} km, Vs {r['Vs']:.2f}, Rmin {r['Rmin']:.2f}")
+
+
+if __name__ == "__main__":
+    import ga_izle
+    import performans_uk as pu
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ad"); ap.add_argument("--senaryo", choices=list(pu.SENARYO)); ap.add_argument("--satir", type=int)
+    a = ap.parse_args()
+    ch = au.chupito_param()
+    T = [("Chupito karşılığı (wingletsiz)", ch, au.KESIT_CHUPITO, "0.7")]
+    if a.ad:
+        R = ga_izle.oku(a.ad)
+        if a.satir is not None:
+            r = R[a.satir]
+        else:
+            V = [q for q in R if q["gecerli"]]
+            r = max(V, key=lambda q: ga_izle.pi_hesap(q, ga_izle.ref_degerler(), pu.SENARYO[a.senaryo or "sure"]))
+        T.append((etiket(r), *satirdan(r), "#7fa7cf"))
+    yol = os.path.join(ga_izle.KLASOR, f"tasarim_3b_{a.ad or 'chupito'}.png")
+    print(ciz(T, yol))
