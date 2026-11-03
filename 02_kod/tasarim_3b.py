@@ -68,19 +68,29 @@ def winglet_yuzeyi(P, K, n=12):
 
 
 def kuyruk_yuzeyleri(P, K, n=10):
-    """Dikey kuyruklar (simetri düzleminde): kalınlık y yönünde, NACA 0009."""
+    """Dikey kuyruklar (simetri düzleminde): kalınlık y yönünde, NACA 0009; kök gövde yüzeyinin konturunu izler."""
     out = []
     xp, u, al = _naca00(0.09)
     xs = np.r_[xp[::-1], xp[1:]]; ts = np.r_[u[::-1], al[1:]]
     for ad, ((x0, y0, z0, c0), (x1, y1, z1, c1), cift) in au.ek_yuzeyler(P, K).items():
         if cift:
             continue
+        isaret = 1 if z1 > z0 else -1
+        z_kok = isaret * au.govde_yuzeyi(P, K, x0 + xs * c0, isaret)
         X, Y, Z = [], [], []
         for f in np.linspace(0, 1, n):
             c = c0 + f * (c1 - c0)
-            X.append(x0 + f * (x1 - x0) + xs * c); Y.append(ts * c); Z.append(np.full_like(xs, z0 + f * (z1 - z0)))
+            X.append(x0 + f * (x1 - x0) + xs * c); Y.append(ts * c)
+            Z.append((1 - f) * z_kok + f * z1)
         out.append((np.array(X), np.array(Y), np.array(Z)))
     return out
+
+
+def pervane_diski(P, n=24):
+    """İtici pervane diski (yarı saydam çizim için): x = c0 + PERVANE_X, yarıçap PERVANE_R."""
+    r = np.linspace(0, au.PERVANE_R, 2); q = np.linspace(0, 2 * np.pi, n)
+    R_, Q = np.meshgrid(r, q)
+    return (np.full_like(R_, P["c0"] + au.PERVANE_X), R_ * np.cos(Q), R_ * np.sin(Q), {"renk": "0.5", "alfa": 0.25})
 
 
 def yuzeyler(P, K):
@@ -92,7 +102,7 @@ def yuzeyler(P, K):
     w = winglet_yuzeyi(P, K)
     if w is not None:
         parca += [w, (w[0], -w[1], w[2])]
-    return parca + kuyruk_yuzeyleri(P, K)
+    return parca + kuyruk_yuzeyleri(P, K) + [pervane_diski(P)]
 
 
 GORUNUS = {"üstten": (90, -90), "önden": (0, 90), "eğik": (35, 65)}     # burun +y yönünde
@@ -100,10 +110,12 @@ YANDAN = (0, 0)                                                            # sa�
 
 
 def ciz_eksen(ax, parcalar, gorunus, renk="#7fa7cf"):
-    for X, Y, Z in parcalar:
+    for p in parcalar:
+        X, Y, Z = p[:3]; stil = p[3] if len(p) > 3 else {}
         # AVL/temiz çerçeve: x geriye, y sağa, z yukarı; çizimde burun yukarı ve önden bakışta pilot gözünden
-        ax.plot_surface(Y, -X, Z, color=renk, linewidth=0, antialiased=True, shade=True, alpha=1.0)
-    tum = np.concatenate([np.c_[Y.ravel(), -X.ravel(), Z.ravel()] for X, Y, Z in parcalar])
+        ax.plot_surface(Y, -X, Z, color=stil.get("renk", renk), linewidth=0, antialiased=True, shade=not stil,
+                        alpha=stil.get("alfa", 1.0))
+    tum = np.concatenate([np.c_[p[1].ravel(), -p[0].ravel(), p[2].ravel()] for p in parcalar])
     mn, mx = tum.min(0), tum.max(0)
     ax.set_box_aspect(mx - mn + 1e-6)
     ax.set_xlim(mn[0], mx[0]); ax.set_ylim(mn[1], mx[1]); ax.set_zlim(mn[2], mx[2])

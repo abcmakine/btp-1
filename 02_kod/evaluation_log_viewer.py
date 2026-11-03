@@ -212,7 +212,7 @@ class EvaluationLogViewer(tk.Tk):
                 if k == 0:
                     t3.ciz_eksen(ax, parca, g, renk)
                 else:                                         # Chupito: tel kafes, aynı eksenlerde
-                    for X, Y, Z in parca:
+                    for X, Y, Z, *_ in parca:
                         ax.plot_wireframe(Y, -X, Z + (0 if g != "önden" else 0), color=renk, lw=0.4,
                                           rstride=4, cstride=8)
             ax.set_title(g, fontsize=9)

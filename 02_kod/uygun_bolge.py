@@ -188,3 +188,22 @@ def yeniden_degerlendir(ad, isci=6):
     for r, x, z, d in zip(R, X, Z, D):
         ga.kaydet(yol, int(r["nesil"]), x, z, d)
     return sum(bool(d.get("gecerli")) for d in D), len(D)
+
+
+def havuz_yenile(kaynak, ad, isci=6):
+    """Kaynak veri setlerindeki geçerli tasarımları güncel modelle yeniden değerlendirir (genler güncel aralıklara
+    kırpılır) ve yeni bir veri setine yazar: model değiştiğinde uygun havuzu baştan aramadan tazelemek için."""
+    R = [r for a in kaynak.split("+") for r in gi.oku(a) if r["gecerli"]]
+    U = np.array([[r[k] for k, _ in ga.SUREKLI] for r in R])
+    _, ix = np.unique(np.round(U, 6), axis=0, return_index=True)
+    R = [R[i] for i in sorted(ix)]
+    X = [np.clip(np.array([r[k] for k, _ in ga.SUREKLI]), ga.LO, ga.HI) for r in R]
+    Z = [np.array([ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(4)]) for r in R]
+    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    if os.path.exists(yol):
+        os.remove(yol)
+    with ProcessPoolExecutor(isci) as ex:
+        D = list(ex.map(ga._degerlendir, zip(X, Z), chunksize=4))
+    for x, z, d in zip(X, Z, D):
+        ga.kaydet(yol, 0, x, z, d)
+    return sum(bool(d.get("gecerli")) for d in D), len(D)

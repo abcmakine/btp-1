@@ -41,8 +41,12 @@ KESIT_CHUPITO = {"profil": ["naca23018", "mh60", "mh60", "mh60"],  # kök: kalı
                             "alt": {"h": 47.0, "c": 0.25, "lam": 0.6, "ok": 30.0}}}
 WINGLET_ARALIK = {"h": (0, 100), "egim": (0, 30), "ok": (0, 45), "lam": (0.3, 1.0), "toe": (-4, 2), "k": (0.6, 1.0)}
 # dikey kuyruklar (merkez kesitin arkasında, y = 0): h yükseklik mm, c kök veteri / c0, lam sivrilme, ok hücum ok açısı
-KUYRUK_ARALIK = {"ust": {"h": (0, 150), "c": (0.1, 0.5), "lam": (0.3, 1.0), "ok": (0, 50)},
-                 "alt": {"h": (0, 60), "c": (0.1, 0.5), "lam": (0.3, 1.0), "ok": (0, 50)}}
+KUYRUK_ARALIK = {"ust": {"h": (0, 150), "c": (0.1, 0.4), "lam": (0.3, 1.0), "ok": (0, 50)},
+                 "alt": {"h": (0, 60), "c": (0.1, 0.4), "lam": (0.3, 1.0), "ok": (0, 50)}}
+# itici pervane: gövde ucundan sonra motor yuvası (Chupito 24 mm) ve pervane; 7" pervane
+PERVANE_X = 35.0                   # mm: pervane düzlemi, merkez kesit firarının (x = c0) bu kadar gerisinde
+PERVANE_R = 89.0                   # mm: pervane yarıçapı
+PERVANE_PAY = 10.0                 # mm: pervane diskiyle kuyruk arasında radyal ve eksenel en az boşluk
 H_YOK = 15.0                       # mm: bundan kısa winglet/kuyruk yok sayılır (yozlaşmış yüzey olmasın)
 AR_EK_MAX = 2.0                    # winglet ve kuyrukların en büyük açıklık oranı (h / ortalama veter)
 VETER_EK_MIN = 40.0                # mm: winglet ve kuyrukların en küçük ortalama veteri (Re ≳ 40 bin)
@@ -229,9 +233,37 @@ def ek_yuzeyler(P, K):
         if T.get("h", 0) >= H_YOK:
             c0 = T["c"] * P["c0"]
             x0 = P["c0"] - c0                                    # firar merkez kesit firarıyla hizalı
-            out[ad.capitalize() + "_kuyruk"] = ((x0, 0.0, 0.0, c0), (x0 + T["h"] * np.tan(np.radians(T["ok"])), 0.0,
-                                                isaret * T["h"], T["lam"] * c0), False)
+            # kök gövde yüzeyine oturur: kök veteri boyunca gövde yüzeyinin ortalama yüksekliği; h gövde dışındaki
+            # (çalışan) yükseklik. AVL'de gövdenin içinde kalan kuyruk parçası olmaz.
+            z0 = isaret * govde_yuzeyi(P, K, np.linspace(x0, P["c0"], 20), isaret).mean()
+            out[ad.capitalize() + "_kuyruk"] = ((x0, 0.0, z0, c0), (x0 + T["h"] * np.tan(np.radians(T["ok"])), 0.0,
+                                                z0 + isaret * T["h"], T["lam"] * c0), False)
     return out
+
+
+def govde_yuzeyi(P, K, x, isaret=1):
+    """Simetri düzleminde (y = 0) merkez kesitin üst (isaret 1) ya da alt (-1) yüzeyinin |z|'si (mm), x burundan."""
+    xp, u, al = karisim(K["profil"][0], K["profil"][0], 0.0)
+    le, te = uk.planform(P, np.array([0.0]))
+    c = te[0] - le[0]
+    s = np.clip((np.asarray(x) - le[0]) / c, 0, 1)
+    return np.abs(np.interp(s, xp, u if isaret > 0 else al)) * c
+
+
+def pervane_ihlali(P, K):
+    """Kuyruğun pervane diskine yaklaşması: disk yarıçapı + pay içinde kalan kuyruk firarı, pervane düzleminin en az
+    PERVANE_PAY önünde olmalı. Normalize aşım (0: sorun yok)."""
+    x_lim = P["c0"] + PERVANE_X - PERVANE_PAY
+    asim = 0.0
+    for ad, ((x0, y0, z0, c0), (x1, y1, z1, c1), cift) in ek_yuzeyler(P, K).items():
+        if cift:
+            continue
+        f = np.linspace(0, 1, 50)
+        z = z0 + f * (z1 - z0); xte = (x0 + c0) + f * ((x1 + c1) - (x0 + c0))
+        ic = np.abs(z) <= PERVANE_R + PERVANE_PAY
+        if ic.any():
+            asim = max(asim, float((xte[ic] - x_lim).max()))
+    return max(0.0, asim) / PERVANE_PAY
 
 
 def ek_ozellik(P, K):
@@ -253,6 +285,9 @@ def ek_kisit(P, K):
             ih.append((ad, f"{ad} AR > {AR_EK_MAX}", (o["AR"] - AR_EK_MAX) / AR_EK_MAX))
         if o["veter_mm"] < VETER_EK_MIN:
             ih.append((ad, f"{ad} veteri < {VETER_EK_MIN:.0f} mm", (VETER_EK_MIN - o["veter_mm"]) / VETER_EK_MIN))
+    p = pervane_ihlali(P, K)
+    if p > 0:
+        ih.append(("pervane", "kuyruk pervaneye çok yakın", p))
     return ih
 
 
