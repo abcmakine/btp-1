@@ -44,7 +44,7 @@ class EvaluationLogViewer(tk.Tk):
         self.title("EvaluationLogViewer")
         self.geometry("1500x900")
         self.ref = gi.ref_degerler()
-        self.R, self.secili, self.pareto_set = [], None, set()
+        self.R, self.secili, self.pareto_set, self.genel_en_iyi = [], None, set(), None
         self._imza = None                 # (koşu, dosya boyu, değişme zamanı): kayıt değişmediyse yeniden çizilmez
         self._kirli = set()               # yeniden çizilmeyi bekleyen sekmeler (yalnız görünen sekme çizilir)
         self._bekleyen = None             # seçim gecikmesi (ok tuşlarıyla gezerken her satırda 3B çizmemek için)
@@ -69,8 +69,9 @@ class EvaluationLogViewer(tk.Tk):
         self.oto = tk.BooleanVar(value=False)
         ttk.Checkbutton(ust, text="otomatik yenile", variable=self.oto, command=self._oto).pack(side="left", padx=8)
         ttk.Label(ust, text="senaryo").pack(side="left", padx=(16, 2))
-        self.senaryo = ttk.Combobox(ust, values=list(pu.SENARYO), width=8, state="readonly")
-        self.senaryo.set("sure"); self.senaryo.pack(side="left"); self.senaryo.bind("<<ComboboxSelected>>", lambda e: self.tablo())
+        self.SEN = gi.senaryolar()                       # dört görev + genel (dört PI'nın ortalaması)
+        self.senaryo = ttk.Combobox(ust, values=list(self.SEN), width=8, state="readonly")
+        self.senaryo.set("genel"); self.senaryo.pack(side="left"); self.senaryo.bind("<<ComboboxSelected>>", lambda e: self.tablo())
         ttk.Label(ust, text="göster").pack(side="left", padx=(16, 2))
         self.suzgec = ttk.Combobox(ust, values=["tümü", "geçerli", "Pareto"], width=8, state="readonly")
         self.suzgec.set("geçerli"); self.suzgec.pack(side="left"); self.suzgec.bind("<<ComboboxSelected>>", lambda e: self.tablo())
@@ -90,6 +91,7 @@ class EvaluationLogViewer(tk.Tk):
         self.agac.pack(side="left", fill="both", expand=True); kay.pack(side="right", fill="y")
         self.agac.bind("<<TreeviewSelect>>", self._agac_secim)
         self.agac.tag_configure("gecersiz", foreground="#999")
+        self.agac.tag_configure("genel", background="#fff3c4")       # genel en iyi
 
         sag = ttk.Notebook(govde); govde.add(sag, weight=3); self.defter = sag
         sag.bind("<<NotebookTabChanged>>", lambda e: self._ciz_gorunen())
@@ -155,15 +157,20 @@ class EvaluationLogViewer(tk.Tk):
         if V:
             F = np.array([[-r["t_dk"], -r["menzil_km"], r["Vs"], r["Rmin"]] for r in V])
             self.pareto_set = {V[i]["satir"] for i in gi.pareto(F)}
+        self.genel_en_iyi = (max(V, key=lambda r: gi.pi_hesap(r, self.ref, self.SEN["genel"]))["satir"]
+                             if V else None)
         G = sorted({int(r["nesil"]) for r in self.R})
         self.nesil["values"] = ["tümü"] + [str(g) for g in G]
         bitti = os.path.exists(os.path.join(gi.KLASOR, ad + "_son_nufus.json"))
         self.durum.config(text=f"{ad}: {len(self.R)} tasarım, {len(V)} geçerli, Pareto {len(self.pareto_set)}, "
-                               f"son nesil {G[-1] if G else '-'}{'' if bitti else ' (sürüyor)'}")
+                               f"son nesil {G[-1] if G else '-'}{'' if bitti else ' (sürüyor)'}"
+                               + (f" | ★ genel en iyi: satır {self.genel_en_iyi} (PI "
+                                  f"{gi.pi_hesap(self.R[self.genel_en_iyi], self.ref, self.SEN['genel']):.3f})"
+                                  if self.genel_en_iyi is not None else ""))
         self.tablo()
         self._kirli |= {"Amaç uzayı", "İlerleme", "Genler"}
         if self.secili is None and V:
-            self.goster(max(V, key=lambda r: gi.pi_hesap(r, self.ref, pu.SENARYO[self.senaryo.get()]))["satir"])
+            self.goster(max(V, key=lambda r: gi.pi_hesap(r, self.ref, self.SEN[self.senaryo.get()]))["satir"])
         self._ciz_gorunen()
 
     def _ciz_gorunen(self):
@@ -193,7 +200,7 @@ class EvaluationLogViewer(tk.Tk):
         return L
 
     def tablo(self, anahtar=None, ters=False):
-        w = pu.SENARYO[self.senaryo.get()]
+        w = self.SEN[self.senaryo.get()]
         L = self._satirlar()
         for r in L:
             r["PI"] = gi.pi_hesap(r, self.ref, w) if isinstance(r.get("t_dk"), float) else float("-inf")
@@ -205,7 +212,8 @@ class EvaluationLogViewer(tk.Tk):
         self.agac.delete(*self.agac.get_children())
         bic = lambda v, n=2: f"{v:.{n}f}" if isinstance(v, float) and np.isfinite(v) else ""
         for r in L[:3000]:
-            self.agac.insert("", "end", iid=str(r["satir"]), tags=() if r["gecerli"] else ("gecersiz",), values=(
+            et = ("genel",) if r["satir"] == self.genel_en_iyi else (() if r["gecerli"] else ("gecersiz",))
+            self.agac.insert("", "end", iid=str(r["satir"]), tags=et, values=(
                 r["satir"], int(r["nesil"]), "evet" if r["gecerli"] else "hayır", bic(r["PI"], 3), bic(r.get("t_dk"), 1),
                 bic(r.get("menzil_km"), 1), bic(r.get("Vs")), bic(r.get("Rmin")), bic(r.get("Cnb"), 3),
                 bic(r.get("SM", 0) * 100 if isinstance(r.get("SM"), float) else None, 1), bic(r.get("kutle_g"), 0),
@@ -268,16 +276,18 @@ class EvaluationLogViewer(tk.Tk):
                f"süre {bic('t_dk', 1)} dk (Chupito {self.ref['t_dk']:.1f}) | menzil {bic('menzil_km', 1)} km "
                f"({self.ref['menzil_km']:.1f}) | V_s {bic('Vs')} m/s ({self.ref['Vs']:.2f}) | R_min {bic('Rmin')} m "
                f"({self.ref['Rmin']:.2f})",
-               "PI: " + "  ".join(f"{s} {gi.pi_hesap(r, self.ref, w):.3f}" for s, w in pu.SENARYO.items())
+               "PI: " + "  ".join(f"{s} {gi.pi_hesap(r, self.ref, w):.3f}" for s, w in self.SEN.items())
+               + ("   ★ GENEL EN İYİ" if satir == self.genel_en_iyi else "")
                if isinstance(r.get("t_dk"), float) else "PI: –",
                f"kütle {bic('kutle_g', 0)} g | S {bic('S_m2', 3)} m² | AR {bic('AR')} | MAC {bic('MAC_mm', 0)} mm | "
                f"SM {r['SM']*100 if isinstance(r.get('SM'), float) else float('nan'):.1f} % | C_nβ {bic('Cnb', 4)} | "
                f"C_lβ {bic('Clb', 4)} | spiral {bic('spiral')} | elevon {bic('elevon_seyir')}° | (L/D)max {bic('LDmax')} "
                f"| C_L,max {bic('CLmax')}",
-               "planform: " + "  ".join(f"{k} {r[k]:.3g}" for k in ga.uk.ADLAR),
+               "planform: " + "  ".join(f"{k} {r[k]:.3g}" for k in ga.uk.ADLAR + ga.uk.ADLAR_EK),
                "profil: " + " / ".join(str(r.get(k, "–")) for k, _ in ga.KESIKLI)
                + " | burulma " + " ".join(f"{r[f'burulma{i+1}']:+.1f}" for i in range(3))
-               + "° | dihedral " + " ".join(f"{r[f'dihedral{i+1}']:+.1f}" for i in range(3)) + "°",
+               + "° | dihedral " + " ".join(f"{r[f'dihedral{i+1}']:+.1f}" for i in range(3))
+               + f"° (A'da {r.get('dihedral_d2', 0):+.1f}, B'de {r.get('dihedral_d3', 0):+.1f})",
                ("winglet: " + "  ".join(f"{k} {r['w_' + k]:.3g}" for k in ga.WINGLET_ADLAR if "w_" + k in r))
                if "w_h" in r else
                ("kuyruk üst: " + "  ".join(f"{k} {r['u_' + k]:.3g}" for k in ga.KUYRUK_ADLAR)
@@ -303,6 +313,9 @@ class EvaluationLogViewer(tk.Tk):
             ax.scatter([r[kx] for r in Pv], [r[ky] for r in Pv], s=60, facecolor="none", edgecolor="k", lw=1,
                        label="Pareto")
             self.fig_a.colorbar(sv, ax=ax, label="nesil")
+        g = self.genel_en_iyi
+        if g is not None and isinstance(self.R[g].get(kx), float) and isinstance(self.R[g].get(ky), float):
+            ax.plot(self.R[g][kx], self.R[g][ky], "*", ms=18, mfc="#f2c200", mec="k", label="genel en iyi")
         if kx in self.ref and ky in self.ref:
             ax.plot(self.ref[kx], self.ref[ky], "r*", ms=14, label="Chupito")
         if self.secili is not None and isinstance(self.R[self.secili].get(kx), float):

@@ -145,9 +145,10 @@ def ciz(tasarimlar, yol, baslik="", gorunusler=tuple(GORUNUS)):
 def satirdan(r):
     """Veri seti satırı -> (P, K)."""
     import ga
-    P = {k: float(r[k]) for k in uk.ADLAR}
+    P = {k: float(r.get(k, uk.GEN_NOTR.get(k, 0.0))) for k in uk.ADLAR + uk.ADLAR_EK}
     K = {"profil": [r[k] for k, _ in ga.KESIKLI[:4]], "burulma": [0.0] + [float(r[f"burulma{i+1}"]) for i in range(3)],
          "dihedral": [float(r[f"dihedral{i+1}"]) for i in range(3)],
+         "dihedral_fark": [float(r.get("dihedral_d2", 0.0)), float(r.get("dihedral_d3", 0.0))],
          "winglet": {k: float(r[f"w_{k}"]) for k in ga.WINGLET_ADLAR if f"w_{k}" in r},
          "kuyruk": {t: {**{k: float(r[f"{o}_{k}"]) for k in ga.KUYRUK_ADLAR},
                         "profil": r.get(f"profil_{t}_kuyruk") or "naca0009"}

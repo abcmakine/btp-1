@@ -10,8 +10,10 @@ Akış (bir tasarım, ayrı bir çalışma klasöründe; GA işçileri paralel �
   5. işletme bölgesi: kritik oran (en yüklü şerit c_l / c_l,max) ≤ KRITIK_ISLETME ve |elevon| ≤ ELEVON_MAX
      C_L,max: kritik oranın 1'e ulaştığı C_L (kritik kesit yöntemi)
 Senaryo değerleri (EK-2 PI terimlerinin kütle ve alan düzeltilmiş karşılıkları):
-  t   = η E / P_min,  P_min = W^1.5 √(2/(ρS)) / (C_L^1.5/C_D)_max      uçuş süresi, dk       (w1)
-  R   = η E (C_L/C_D)_max / W                                         menzil, km            (w2)
+  elektrik gücü P(V) = D(V)·V / η + P_av   (itki verimi η, sürekli elektronik yükü P_av: FC, GPS, alıcı, kamera+VTX)
+  t   = E / min_V P(V)                                                uçuş süresi, dk       (w1)
+  R   = E · max_V [V / P(V)]                                          menzil, km            (w2)
+        (sabit yük yüzünden en iyi menzil hızı (L/D)max hızının biraz üstündedir; seyir noktası bu hızdır)
   V_s = √(2W / (ρ S C_L,max))                                         stall hızı, m/s       (w3, irtifa)
   R_min = 2 n (W/S) / (ρ g C_L,max √(n²-1)), n = N_YUK                dönüş yarıçapı, m     (w4)
 PI = w1 t/t_ref + w2 R/R_ref + w3 V_s,ref/V_s - w4 R_min/R_min,ref  (ref: Chupito karşılığı)
@@ -37,8 +39,12 @@ ELEVON_MAX = 8.0               # derece, trim elevonu sınırı
 CNB_MIN = au.CNB_MIN           # 1/rad
 N_YUK = 3.0                    # dönüş yük faktörü
 E_BATARYA = kutle.BATARYA["enerji_Wh"] * kutle.BATARYA["kullanilabilir"]   # Wh, 6S1P 21700 Li-ion seyir bataryası
-ETA = 0.5                      # toplam itki verimi (motor, pervane, ESC)
-DCD0 = 0.0015                  # kamera, motor, menteşe aralıkları gibi ek parazit sürükleme
+# Kalibrasyon (gerçek uçuş verisine göre; ideal model süre/menzili ~2–2.5 kat iyimser veriyordu):
+ETA = 0.4                      # toplam itki verimi: ~1 kW'a boyutlu motor + 7" pervane seyirde düşük gazda (0.35–0.45)
+P_AVIONIK = 6.0                # W, sürekli elektronik: FC + GPS + alıcı ~2, kamera + VTX ~3, servolar ~1
+NCRIT = 5.0                    # XFOIL geçiş ölçütü: köpük yüzey, rüzgâr ve pervane akışında erken geçiş (temiz: 9)
+DCD0 = 0.008                   # bileşen parazit sürüklemesi: FPV kamera/burun, anten + GPS, motor yatağı ve pervane
+                               # göbeği, menteşe aralıkları ve servo kolları (küçük İHA'larda toplam C_D0 0.02–0.035)
 SENARYO = {                    # w1 (süre/tırmanma), w2 (menzil), w3 (C_L,max/irtifa), w4 (dönüş)
     "sure": (0.6, 0.2, 0.1, 0.1), "menzil": (0.2, 0.6, 0.1, 0.1),
     "irtifa": (0.4, 0.1, 0.4, 0.1), "donus": (0.1, 0.1, 0.2, 0.6)}
@@ -47,7 +53,7 @@ _POLAR = {}
 
 def polar(ad):
     if ad not in _POLAR:
-        _POLAR[ad] = Polar(ad, RE_VARSAYILAN)
+        _POLAR[ad] = Polar(ad, RE_VARSAYILAN, NCRIT)
     return _POLAR[ad]
 
 
@@ -172,23 +178,26 @@ def degerlendir(P, K, ad="uk", klasor=None):
     cdq = np.polyval(c2, q)
     E, LD = q**1.5 / cdq, q / cdq
     Emax, LDmax = float(E.max()), float(LD.max())
-    P_min = W**1.5 * np.sqrt(2 / (RHO * S)) / Emax
-    t = ETA * E_BATARYA / P_min * 60
-    Rng = ETA * E_BATARYA * 3600 * LDmax / W / 1000
+    Vq = np.sqrt(2 * W / (RHO * S * q))
+    Pel = W * cdq / q * Vq / ETA + P_AVIONIK                 # elektrik gücü, W
+    t = E_BATARYA / Pel.min() * 60
+    i_r = int(np.argmax(Vq / Pel))
+    Rng = E_BATARYA * 3600 * Vq[i_r] / Pel[i_r] / 1000
     Vs = float(np.sqrt(2 * W / (RHO * S * clmax)))
     Rmin = 2 * N_YUK * (W / S) / (RHO * G * clmax * np.sqrt(N_YUK**2 - 1))
     out.update({"t_dk": t, "menzil_km": Rng, "Vs": Vs, "Rmin": Rmin, "CLmax": clmax, "Emax": Emax, "LDmax": LDmax,
-                "CL_Emax": float(q[E.argmax()]), "CL_LDmax": float(q[LD.argmax()]),
+                "CL_Emax": float(q[Pel.argmin()]), "CL_LDmax": float(q[LD.argmax()]),
+                "P_seyir_W": float(Pel[i_r]), "P_min_W": float(Pel.min()),
                 "elevon_aralik": [float(el[islet].min()), float(el[islet].max())]})
-    # seyir noktası = tasarımın kendi en iyi menzil noktası ((L/D)max'taki C_L); hız kanat yükünden çıkar. Sabit bir
+    # seyir noktası = tasarımın kendi en iyi menzil noktası (V / P(V) en büyük); hız kanat yükünden çıkar. Sabit bir
     # seyir hızı (Chupito'nun 650 g'daki 15.3 m/s'i) ağır tasarımları yüksek C_L'de, aşırı elevonla uçurur.
-    cs = float(q[LD.argmax()])
+    cs = float(q[i_r])
     def ara(k):
         v = [r.get(k) for r in R]
         return None if any(x is None for x in v) else float(np.interp(cs, cl, v))
     rs = {"Cnb": ara("Cnb"), "Clb": ara("Clb"), "elevon": float(np.interp(cs, cl, el))}
     out.update({"CL_seyir": cs, "V_seyir": float(np.sqrt(2 * W / (RHO * S * cs))), "Cnb": rs["Cnb"],
-                "Clb": rs["Clb"], "spiral": ara("spiral"), "elevon_seyir": rs["elevon"], "LD_seyir": LDmax,
+                "Clb": rs["Clb"], "spiral": ara("spiral"), "elevon_seyir": rs["elevon"], "LD_seyir": float(LD[i_r]),
                 "e_seyir": None})
     # kısıtlar
     if rs["Cnb"] is None or rs["Cnb"] < CNB_MIN:

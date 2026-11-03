@@ -156,11 +156,7 @@ def nesil0_yaz(kaynak, N, ad, tohum=1):
     """Kaynak veri setlerinin ('+' ile) geçerli tasarımlarından gen uzayında birbirine en uzak N tanesi (maximin),
     0. nesil olarak ayrı bir veri setine yazılır (değerlendirme sonuçlarıyla birlikte, yeniden hesaplanmadan)."""
     import csv
-    ham, sayi = [], []
-    for a in kaynak.split("+"):
-        for r in csv.DictReader(open(os.path.join(ga.KLASOR, a + ".csv"), encoding="utf-8")):
-            if r["gecerli"] == "True":
-                ham.append(r)
+    ham = [r for a in kaynak.split("+") for r in gi.oku(a) if r["gecerli"]]
     U = np.array([[(float(r[k]) - lo) / (hi - lo) for k, (lo, hi) in ga.SUREKLI] for r in ham])
     _, ix = np.unique(np.round(U, 6), axis=0, return_index=True)       # aynı tasarım iki kez olmasın
     ham, U = [ham[i] for i in sorted(ix)], U[sorted(ix)]
@@ -196,7 +192,8 @@ def genis_tohum(kaynak, ad, n=240, genler=("c0", "ck", "lam"), isci=6, tohum=5):
     TÜM (yeni) aralığından LHS ile değer atanır, diğer genler aynen kalır. Küçük adımlı GA araması genişleyen bölgeye
     ulaşamadığında (cesit2'de ck > 320 hiç denenmedi) yeni bölgeyi temsil etmek için."""
     rng = np.random.default_rng(tohum)
-    R = [r for a in kaynak.split("+") for r in gi.oku(a) if r["gecerli"]]
+    R = ([r for a in kaynak.split("+") for r in gi.oku(a) if r["gecerli"]] if isinstance(kaynak, str)
+         else [r for r in kaynak if r["gecerli"]])                # kayıt adı ya da önceden okunmuş satırlar
     adlar = [k for k, _ in ga.SUREKLI]
     j = [adlar.index(g) for g in genler]
     lo, hi = ga.LO[j], ga.HI[j]

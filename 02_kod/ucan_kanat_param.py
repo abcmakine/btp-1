@@ -36,6 +36,24 @@ ARALIK = {"c0": (300, 620), "yk": (40, 140), "xk": (80, 300), "p": (1.0, 4.0), "
           "lam": (0.3, 1.2), "yt_f": (0.6, 0.9), "eps": (0.2, 0.6), "d": (3, 45)}
 
 
+# dış kanatta iki dihedral geçiş noktası (A, B): yalnız önden görünüşü (dihedral) değiştirir, planforma dokunmaz.
+# Yerleri dış kanadın (y_k -> y_t) oranı olarak: A'nın yeri ve A–B aralığı. Dihedral değişimleri ga.py'de.
+ADLAR_EK = ["fa", "fg"]
+ARALIK_EK = {"fa": (0.15, 0.6), "fg": (0.15, 0.6)}
+NOTR = {"fa": 0.35, "fg": 0.30}
+# eski kayıtlarda bulunmayan genlerin nötr değerleri (dihedral değişimi 0: aynı geometri)
+GEN_NOTR = {**NOTR, "dihedral_d2": 0.0, "dihedral_d3": 0.0}
+
+
+def ara_y(P):
+    """A ve B dihedral geçiş noktalarının y'si (mm)."""
+    yk = P["yk"]
+    yt = yk + P["yt_f"] * (S_YARI - yk)
+    fa = float(P.get("fa", NOTR["fa"]))
+    fb = min(fa + float(P.get("fg", NOTR["fg"])), 0.9)
+    return yk + fa * (yt - yk), yk + fb * (yt - yk)
+
+
 def planform(P, y):
     c0, yk, xk, p, ck, Lo, lam, yt_f, eps, d = (P[k] for k in ADLAR)
     s = S_YARI

@@ -37,6 +37,9 @@ def oku(ad):
             except (TypeError, ValueError):
                 pass
         r["gecerli"] = r["gecerli"] in (True, "True", 1.0)
+        for k, v in uk.GEN_NOTR.items():                  # eski kayıtlar: geçiş noktası genleri yok -> nötr (aynı geometri)
+            if r.get(k) in (None, ""):
+                r[k] = v
     return R
 
 
@@ -64,6 +67,14 @@ def ref_degerler(R=None):
         d = pu.degerlendir(pu.au.chupito_param(), pu.au.KESIT_CHUPITO, klasor=os.path.join(pu.KLASOR, "is_ref"))
         json.dump({k: d[k] for k in ("t_dk", "menzil_km", "Vs", "Rmin")}, open(yol, "w"))
     return json.load(open(yol))
+
+
+def senaryolar():
+    """Dört görev senaryosu + 'genel': dört senaryonun PI'larının ortalaması (= ağırlıkların ortalamasıyla PI;
+    süre 0.325, menzil 0.25, irtifa 0.2, dönüş 0.225). Görevler arasında en dengeli tasarımı gösterir."""
+    import performans_uk as pu
+    W = np.array(list(pu.SENARYO.values()))
+    return {**pu.SENARYO, "genel": tuple(W.mean(0))}
 
 
 def pi_hesap(r, ref, w):
@@ -132,13 +143,13 @@ def amac_uzayi(R, ref, cikti):
 def planformlar(R, ref, cikti):
     import performans_uk as pu
     V = [r for r in R if r["gecerli"]]
-    fig, ax = plt.subplots(1, 4, figsize=(17, 5.5))
+    fig, ax = plt.subplots(1, 5, figsize=(21, 5.5))
     y = np.linspace(0, uk.S_YARI, 300)
     ch = pu.au.chupito_param()
     lc, tc = uk.planform(ch, y)
     nmax = max(r["nesil"] for r in R) or 1
     cmap = plt.get_cmap("viridis")
-    for a, (sen, w) in zip(ax, pu.SENARYO.items()):
+    for a, (sen, w) in zip(ax, senaryolar().items()):
         a.fill_between(y, lc, tc, color="0.85", lw=0, label="Chupito")
         if V:
             G = sorted({int(r["nesil"]) for r in V})
@@ -222,7 +233,7 @@ def nesil_kaydi(R, ref, cikti, ad):
             s.update({"t_en_iyi": max(r["t_dk"] for r in V), "menzil_en_iyi": max(r["menzil_km"] for r in V),
                       "Vs_en_iyi": min(r["Vs"] for r in V), "Rmin_en_iyi": min(r["Rmin"] for r in V),
                       "pareto": len(pareto(F))})
-            for sen, w in pu.SENARYO.items():
+            for sen, w in senaryolar().items():
                 b = max(V, key=lambda r: pi_hesap(r, ref, w))
                 s[f"PI_{sen}"] = pi_hesap(b, ref, w)
                 s[f"en_iyi_{sen}"] = _kimlik(b)
@@ -245,16 +256,16 @@ def html_sayfa(R, ref, sat, cikti, ad, bitti=False):
     V = [r for r in R if r["gecerli"]]
     f = lambda v, n=2: f"{v:.{n}f}" if isinstance(v, (int, float)) and v != "" else ("–" if v in ("", None) else v)
     bas = ["nesil", "değerl.", "geçerli %", "ihlal ort.", "süre (dk)", "menzil (km)", "V_s (m/s)", "R_min (m)",
-           "Pareto", "PI süre", "PI menzil", "PI irtifa", "PI dönüş", "geçen (s)"]
+           "Pareto", "PI süre", "PI menzil", "PI irtifa", "PI dönüş", "PI genel", "geçen (s)"]
     satirlar = "".join(
         "<tr>" + "".join(f"<td>{c}</td>" for c in (
             s["nesil"], s["degerlendirme"], f(s["gecerli_yuzde"], 0), f(s["ihlal_ort"]), f(s.get("t_en_iyi", ""), 1),
             f(s.get("menzil_en_iyi", ""), 1), f(s.get("Vs_en_iyi", "")), f(s.get("Rmin_en_iyi", "")),
             s.get("pareto", "–"), f(s.get("PI_sure", "")), f(s.get("PI_menzil", "")), f(s.get("PI_irtifa", "")),
-            f(s.get("PI_donus", "")), f(s["sure_s"], 0))) + "</tr>" for s in reversed(sat))
+            f(s.get("PI_donus", "")), f(s.get("PI_genel", "")), f(s["sure_s"], 0))) + "</tr>" for s in reversed(sat))
     eniyi = ""
     if V:
-        for sen, w in pu.SENARYO.items():
+        for sen, w in senaryolar().items():
             b = max(V, key=lambda r: pi_hesap(r, ref, w))
             eniyi += (f"<tr><td>{sen}</td><td>{pi_hesap(b, ref, w):.3f}</td><td>{pi_hesap(ref, ref, w):.3f}</td>"
                       f"<td>{b['t_dk']:.1f}</td>"
@@ -290,7 +301,7 @@ def tasarimlar_3b(R, ref, cikti):
     V = [r for r in R if r["gecerli"]]
     T = [("Chupito karşılığı (wingletsiz)", pu.au.chupito_param(), pu.au.KESIT_CHUPITO, "0.7")]
     gorulen = {}
-    for sen, w in pu.SENARYO.items():
+    for sen, w in senaryolar().items():
         if not V:
             break
         b = max(V, key=lambda r: pi_hesap(r, ref, w))

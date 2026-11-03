@@ -4,7 +4,7 @@ Planform dışı değişkenler 4 kontrol istasyonunda tanımlanır: kök (y = 0)
   profil   : her kontrol istasyonunda bir profil adı (coord_seligFmt); aradaki istasyonlarda iki komşu profilin
              koordinatları y'ye göre doğrusal karıştırılır (AVL'ye karışık profil dosyası verilir)
   burulma  : kontrol istasyonlarında açı (kök 0° referans), arada doğrusal (AVL Ainc)
-  dihedral : 3 panel (kök–kırılma, kırılma–uç başı, uç başı–uç), panel boyunca sabit açı (AVL Zle)
+  dihedral : merkez, dış kanadın 3 paneli (kırılma–A–B–uç başı; A ve B'de ±20° değişebilir) ve uç kıvrımı
 İç hacim: merkez gövdenin (0..yk) profil kesit alanlarından hacmi ve kökteki en büyük kalınlık; Chupito gövdesinden
 türetilen gereksinimlerle karşılaştırılır (hacim_kontrol).
 Elevon: dış kanatta, kırılmadan sonra ve uç bölgesinden önce; menteşe veterin ELEVON_MENTESE oranında.
@@ -66,12 +66,74 @@ def elevon_y(P):
     return yk + max(pay, P["d"]), yt - pay
 
 
-def istasyonlar(P, n=KESIT_SAYISI):
+def istasyonlar(P, K=None, n=KESIT_SAYISI):
+    """AVL kesitlerinin y'leri. AVL iki kesit arasını doğrusal birleştirir; girdap şeritleri kesitlerden bağımsızdır
+    (SERIT_MM). Kesitlerin tek işi geometriyi tarif etmektir, bu yüzden KESIT_YONTEM = 'uyarlamali' iken kesitler
+    geometrinin gerektirdiği yere konur (kesit_uyarlamali); 'kosinus' eski dağılımdır."""
+    if KESIT_YONTEM == "uyarlamali" and K is not None:
+        return kesit_uyarlamali(P, K)[0]
+    return _istasyonlar_kosinus(P, n)
+
+
+KESIT_YONTEM = "uyarlamali"        # "uyarlamali" (varsayılan; 200 tasarımla sınandı: kesit_testi.py) ya da "kosinus" (eski)
+KESIT_TOL_MM = 1.0                 # uyarlamalı: kesitler arası doğrusal ara değerin gerçek geometriden en büyük sapması
+KESIT_MIN_MM = 4.0                 # uyarlamalı: iki kesit arası en küçük aralık
+KESIT_MAX = 60
+
+
+def zorunlu_kesitler(P):
+    """Geometrinin ya da modelin kırıldığı her yer kesittir: kök, kırılma ve Hermite geçişinin iki ucu, A ve B
+    (dihedral geçişleri), elevonun iki ucu (AVL'de kumanda yüzeyi kesitte başlar/biter), uç bölgesi başı, uç
+    kıvrımı rampasının sonu, uç. Profil karışımı ve burulma kontrol istasyonları (0, y_k, y_t, s) arasında
+    doğrusal olduğundan bunlar ek kesit gerektirmez."""
+    _, yk, yt, s = kontrol_y(P)
+    d = min(P["d"], 0.9 * yk, 0.9 * (yt - yk))
+    ya, yb = uk.ara_y(P)
+    e0, e1 = elevon_y(P)
+    yr = yt + KIVRIM_RAMPA * (s - yt)
+    return np.array(sorted({0.0, yk - d, yk, yk + d, ya, yb, e0, e1, yt, yr, s}))
+
+
+def kesit_uyarlamali(P, K, tol=None, n=2001):
+    """Zorunlu kesitlerden başlayıp, kesitler arası doğrusal ara değerin hücum kenarı, firar kenarı ve dihedral
+    yüksekliği (z) bakımından gerçek geometriden en çok saptığı yere kesit ekler; en büyük sapma tol mm'nin altına
+    inene kadar. -> (kesit y'leri, en büyük sapma mm)."""
+    tol = KESIT_TOL_MM if tol is None else tol
+    g = np.linspace(0, uk.S_YARI, n)
+    le, te = uk.planform(P, g)
+    z = np.r_[0, np.cumsum(np.tan(np.radians(0.5 * (dihedral_aci(P, K, g[1:]) + dihedral_aci(P, K, g[:-1]))))
+                           * np.diff(g))]
+    ys = list(zorunlu_kesitler(P))
+    while True:
+        Y = np.array(ys)
+        hata = np.max([np.abs(f - np.interp(g, Y, np.interp(Y, g, f))) for f in (le, te, z)], axis=0)
+        # yalnız kesit eklenebilecek noktalar (komşu kesite en az KESIT_MIN_MM); yuvarlak ucun son milimetrelerinde
+        # hücum kenarı dikleşir, oradaki küçük şerit sapması kesit eklenerek giderilemez ve alanı ihmal edilebilir
+        aday = np.where(np.min(np.abs(g[:, None] - Y[None, :]), axis=1) >= KESIT_MIN_MM, hata, 0.0)
+        i = int(np.argmax(aday))
+        if aday[i] <= tol or len(ys) >= KESIT_MAX:
+            return Y, float(aday.max())
+        ys.append(float(g[i])); ys.sort()
+
+
+def kesit_hatasi(P, K, ys, n=2001):
+    """Verilen kesitlerle doğrusal ara değerin gerçek geometriden en büyük sapması (mm): hücum, firar, z."""
+    g = np.linspace(0, uk.S_YARI, n)
+    le, te = uk.planform(P, g)
+    z = np.r_[0, np.cumsum(np.tan(np.radians(0.5 * (dihedral_aci(P, K, g[1:]) + dihedral_aci(P, K, g[:-1]))))
+                           * np.diff(g))]
+    Y = np.asarray(ys)
+    return {k: float(np.max(np.abs(f - np.interp(g, Y, np.interp(Y, g, f))))) for k, f in (("hucum", le), ("firar", te),
+                                                                                              ("z", z))}
+
+
+def _istasyonlar_kosinus(P, n=KESIT_SAYISI):
     y0, yk, yt, s = kontrol_y(P)
     e0, e1 = elevon_y(P)
     d = min(P["d"], 0.9 * yk)
     merkez = [0.0, yk / 3, 2 * yk / 3, yk - d]                    # merkez gövde ve geçiş başı
-    sab = np.array(sorted({yk, yk + d, e0, e1, yt, s}))
+    ya, yb = uk.ara_y(P)                                          # dış kanat geçiş noktaları da kesit olur
+    sab = np.array(sorted({yk, yk + d, e0, e1, yt, s, ya, yb}))
     sab = sab[sab >= yk]
     u = (sab - yk) / (s - yk)
     th = np.arcsin(np.clip(u, 0, 1))                              # yarım kosinüs: uçta sık
@@ -110,13 +172,28 @@ def tc(ad):
 KIVRIM_RAMPA = 0.5                 # uç paneli dihedralı panelin bu ilk oranında yumuşak artar (kırık köşe olmasın)
 
 
+PANEL_DIHEDRAL = (-20.0, 20.0)     # dış kanat panellerinin dihedralı bu aralıkta tutulur (simetrik)
+
+
+def panel_dihedral(K):
+    """Dış kanadın üç panelinin dihedralı: ilk panel gen, sonrakiler bir öncekinden ΔΓ (dihedral_fark) kadar farklı."""
+    G = K["dihedral"]; dG = K.get("dihedral_fark") or (0.0, 0.0)
+    p1 = G[1]
+    p2 = float(np.clip(p1 + dG[0], *PANEL_DIHEDRAL))
+    p3 = float(np.clip(p2 + dG[1], *PANEL_DIHEDRAL))
+    return p1, p2, p3
+
+
 def dihedral_aci(P, K, y):
-    """Yerel dihedral açısı (derece): kök ve dış kanat panellerinde sabit; uç panelinde (uç kıvrımı) bir önceki
+    """Yerel dihedral açısı (derece): merkezde ve dış kanadın üç panelinde sabit; uç panelinde (uç kıvrımı) son
     panelin açısından uç açısına, panelin ilk KIVRIM_RAMPA oranında doğrusal artar."""
     yc = kontrol_y(P); G = K["dihedral"]
+    ya, yb = uk.ara_y(P)
+    p1, p2, p3 = panel_dihedral(K)
     y = np.asarray(y, float)
     u = np.clip((y - yc[2]) / (KIVRIM_RAMPA * (yc[3] - yc[2])), 0, 1)
-    return np.where(y < yc[1], G[0], np.where(y < yc[2], G[1], G[1] + (G[2] - G[1]) * u))
+    return np.where(y < yc[1], G[0], np.where(y < ya, p1, np.where(y < yb, p2, np.where(y < yc[2], p3,
+                    p3 + (G[2] - p3) * u))))
 
 
 def dihedral_z(P, K, y, n=400):
@@ -174,7 +251,7 @@ def yaz(P, K, ad="ucan_kanat", xcg=None, kutle=0.65, klasor=KLASOR):
     os.makedirs(os.path.join(klasor, UK_DIR), exist_ok=True)
     o = uk.ozellik(P)
     S, mac, b = o["S_m2"], o["MAC_mm"] / 1000, 2 * uk.S_YARI / 1000
-    ys = istasyonlar(P)
+    ys = istasyonlar(P, K)
     le, te = uk.planform(P, ys)
     e0, e1 = elevon_y(P)
     if xcg is None:                                               # ilk tahmin: MAC'in %25'i

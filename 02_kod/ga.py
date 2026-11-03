@@ -28,7 +28,9 @@ from montaj import KOK
 KLASOR = os.path.join(KOK, "03_cikti", "ga")
 TARAMA = os.path.join(KOK, "03_cikti", "profil_tarama")
 BURULMA_ARALIK = [(-3, 3), (-6, 2), (-8, 2)]               # kırılma, uç başı, uç (derece; kök 0°)
-DIHEDRAL_ARALIK = [(-2, 4), (-2, 8), (-5, 60)]             # merkez, dış kanat, uç paneli = uç kıvrımı (derece)
+DIHEDRAL_ARALIK = [(-3, 3), (-15, 15), (-5, 60)]            # merkez, dış kanadın ilk paneli, uç kıvrımı (derece);
+# merkez ve paneller sıfıra göre simetrik: pozitif ve negatif dihedral eş olasılıklı (kullanıcı kararı)
+DIHEDRAL_FARK_ARALIK = [(-20, 20), (-20, 20)]                # A ve B'de bir önceki panele göre değişim (martı vb.)
 WINGLET_ADLAR = ["h", "egim", "ok", "lam", "toe", "k"]
 KUYRUK_ADLAR = ["h", "c", "lam", "ok"]                     # üst (u_) ve alt (a_) dikey kuyruk
 MUTASYON_K = 2.0                                           # gen başına mutasyon olasılığı = MUTASYON_K / n
@@ -46,6 +48,8 @@ def kutuphane():
 MERKEZ, KANAT = kutuphane()
 SUREKLI = ([(k, uk.ARALIK[k]) for k in uk.ADLAR] + [(f"burulma{i+1}", a) for i, a in enumerate(BURULMA_ARALIK)]
            + [(f"dihedral{i+1}", a) for i, a in enumerate(DIHEDRAL_ARALIK)]
+           + [(k, uk.ARALIK_EK[k]) for k in uk.ADLAR_EK]
+           + [(f"dihedral_d{i+2}", a) for i, a in enumerate(DIHEDRAL_FARK_ARALIK)]
            + [(f"{o}_{k}", pu.au.KUYRUK_ARALIK[t][k]) for o, t in (("u", "ust"), ("a", "alt")) for k in KUYRUK_ADLAR])
 KESIKLI = [("profil_kok", MERKEZ), ("profil_kirilma", KANAT), ("profil_ucbas", KANAT), ("profil_uc", KANAT)]
 LO = np.array([a[0] for _, a in SUREKLI], float)
@@ -55,10 +59,11 @@ HI = np.array([a[1] for _, a in SUREKLI], float)
 def coz(x, z):
     """Gen vektörü -> (planform P, kesit K)."""
     v = dict(zip([k for k, _ in SUREKLI], x))
-    P = {k: float(v[k]) for k in uk.ADLAR}
+    P = {k: float(v[k]) for k in uk.ADLAR + uk.ADLAR_EK}
     K = {"profil": [KESIKLI[i][1][int(z[i])] for i in range(4)],
          "burulma": [0.0] + [float(v[f"burulma{i+1}"]) for i in range(3)],
          "dihedral": [float(v[f"dihedral{i+1}"]) for i in range(3)],
+         "dihedral_fark": [float(v["dihedral_d2"]), float(v["dihedral_d3"])],
          "winglet": {"h": 0.0},                       # ayrı winglet yok: uç kıvrımı (uç paneli dihedralı) ile
          "kuyruk": {t: {k: float(v[f"{o}_{k}"]) for k in KUYRUK_ADLAR} for o, t in (("u", "ust"), ("a", "alt"))}}
     return P, K
@@ -66,8 +71,11 @@ def coz(x, z):
 
 def chupito_genleri():
     ch = pu.au.chupito_param()
-    x = np.array([ch[k] for k in uk.ADLAR] + [0, 0, 0] + [0, 0, 3]
-                 + [114, 0.25, 0.6, 30] + [47, 0.25, 0.6, 30], float)     # Chupito: üst ~114 mm, alt ~47 mm kuyruk
+    v = {**{k: ch[k] for k in uk.ADLAR}, **uk.GEN_NOTR,           # dış kanat tek düz panel (geçiş noktaları nötr)
+         "burulma1": 0, "burulma2": 0, "burulma3": 0, "dihedral1": 0, "dihedral2": 0, "dihedral3": 3,
+         **{f"u_{k}": a for k, a in zip(KUYRUK_ADLAR, (114, 0.25, 0.6, 30))},     # Chupito: üst ~114 mm,
+         **{f"a_{k}": a for k, a in zip(KUYRUK_ADLAR, (47, 0.25, 0.6, 30))}}      # alt ~47 mm kuyruk
+    x = np.array([v[k] for k, _ in SUREKLI], float)
     z = np.array([MERKEZ.index("naca23018"), KANAT.index("mh60"), KANAT.index("mh60"), KANAT.index("mh60")])
     return np.clip(x, LO, HI), z
 
@@ -271,7 +279,7 @@ def kaydet(yol, nesil, x, z, d):
 
 
 ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
-              + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "V_seyir", "boy_mm", "Cnb",
+              + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "V_seyir", "P_seyir_W", "boy_mm", "Cnb",
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
                  "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "ek_ihlal", "eps_uc", "balast_g",
                  "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",
