@@ -32,7 +32,7 @@ AMACLAR = {"uçuş süresi (dk)": "t_dk", "menzil (km)": "menzil_km", "stall hı
            "dönüş yarıçapı (m)": "Rmin", "kütle (g)": "kutle_g", "alan (m²)": "S_m2", "AR": "AR", "C_nβ": "Cnb",
            "statik marj": "SM", "(L/D)max": "LDmax", "C_L,max": "CLmax", "ok açısı Λo": "Lo", "winglet h": "w_h",
            "uç kıvrımı (°)": "dihedral3", "üst kuyruk h": "u_h", "alt kuyruk h": "a_h", "C_lβ": "Clb"}
-SUTUN = [("satir", "#", 46), ("nesil", "nesil", 46), ("gecerli", "geçerli", 56), ("PI", "PI", 60),
+SUTUN = [("satir", "#", 46), ("nesil", "nesil", 46), ("gecerli", "geçerli", 56), ("ihlal", "ihlal", 56), ("PI", "PI", 60),
          ("t_dk", "süre", 56), ("menzil_km", "menzil", 60), ("Vs", "V_s", 52), ("Rmin", "R_min", 52),
          ("Cnb", "C_nβ", 58), ("SM", "SM %", 50), ("kutle_g", "kütle", 52), ("neden", "neden", 240)]
 YENILEME_MS = 30000
@@ -127,7 +127,7 @@ class EvaluationLogViewer(tk.Tk):
         self.senaryo.set("genel"); self.senaryo.pack(side="left"); self.senaryo.bind("<<ComboboxSelected>>", lambda e: self.tablo())
         ttk.Label(ust, text="göster").pack(side="left", padx=(16, 2))
         self.suzgec = ttk.Combobox(ust, values=["tümü", "geçerli", "Pareto"], width=8, state="readonly")
-        self.suzgec.set("geçerli"); self.suzgec.pack(side="left"); self.suzgec.bind("<<ComboboxSelected>>", lambda e: self.tablo())
+        self.suzgec.set("tümü"); self.suzgec.pack(side="left"); self.suzgec.bind("<<ComboboxSelected>>", lambda e: self.tablo())
         ttk.Label(ust, text="nesil").pack(side="left", padx=(16, 2))
         self.nesil = ttk.Combobox(ust, values=["tümü"], width=6, state="readonly")
         self.nesil.set("tümü"); self.nesil.pack(side="left"); self.nesil.bind("<<ComboboxSelected>>", lambda e: self.tablo())
@@ -182,7 +182,8 @@ class EvaluationLogViewer(tk.Tk):
         NS = [("nesil", "nesil", 46), ("n", "değerl.", 56), ("gec", "geçerli %", 66), ("t", "süre en iyi", 76),
               ("R", "menzil en iyi", 82), ("Vs", "V_s en iyi", 70), ("Rm", "R_min en iyi", 76),
               ("pi", "genel PI en iyi", 92), ("dpi", "Δ genel PI", 76), ("pim", "genel PI medyan", 96),
-              ("par", "Pareto", 56), ("yay", "gen yayılımı", 80)]
+              ("imin", "ihlal en küçük", 86), ("imed", "ihlal medyan", 80), ("par", "Pareto", 56),
+              ("yay", "gen yayılımı", 80)]
         self.nesil_tab = ttk.Treeview(alt_n, columns=[k for k, _, _ in NS], show="headings", height=8)
         for k, et, w in NS:
             self.nesil_tab.heading(k, text=et); self.nesil_tab.column(k, width=w, anchor="e")
@@ -298,7 +299,7 @@ class EvaluationLogViewer(tk.Tk):
         for r in L[:3000]:
             et = ("genel",) if r["satir"] == self.genel_en_iyi else (() if r["gecerli"] else ("gecersiz",))
             self.agac.insert("", "end", iid=str(r["satir"]), tags=et, values=(
-                r["satir"], int(r["nesil"]), "evet" if r["gecerli"] else "hayır", bic(r["PI"], 3), bic(r.get("t_dk"), 1),
+                r["satir"], int(r["nesil"]), "evet" if r["gecerli"] else "hayır", bic(r.get("ihlal"), 2), bic(r["PI"], 3), bic(r.get("t_dk"), 1),
                 bic(r.get("menzil_km"), 1), bic(r.get("Vs")), bic(r.get("Rmin")), bic(r.get("Cnb"), 3),
                 bic(r.get("SM", 0) * 100 if isinstance(r.get("SM"), float) else None, 1), bic(r.get("kutle_g"), 0),
                 r.get("neden", "")))
@@ -437,6 +438,11 @@ class EvaluationLogViewer(tk.Tk):
             Vg = [r for r in bu if r["gecerli"] and isinstance(r.get("t_dk"), float)]
             Vb = [r for r in self.R if int(r["nesil"]) <= g and r["gecerli"] and isinstance(r.get("t_dk"), float)]
             s = {"nesil": g, "n": len(bu), "gec": 100 * len(Vg) / max(len(bu), 1)}
+            ih = [r["ihlal"] for r in bu if isinstance(r.get("ihlal"), float)]
+            if ih:
+                s["imin"], s["imed"] = float(min(ih)), float(np.median(ih))
+            U = np.array([[(r[k] - lo) / (hi - lo) for k, (lo, hi) in ga.SUREKLI] for r in bu])
+            s["yay"] = float(U.std(0).mean()) if len(U) > 1 else np.nan      # neslin tümünde (geçersizler dahil)
             if Vb:
                 s.update({"t": max(r["t_dk"] for r in Vb), "R": max(r["menzil_km"] for r in Vb),
                           "Vs": min(r["Vs"] for r in Vb), "Rm": min(r["Rmin"] for r in Vb),
@@ -447,8 +453,6 @@ class EvaluationLogViewer(tk.Tk):
                 s["pim"] = float(np.median([gi.pi_hesap(r, self.ref, wg) for r in Vg]))
                 Fp = np.array([[-r["t_dk"], -r["menzil_km"], r["Vs"], r["Rmin"]] for r in Vb])
                 s["par"] = len(gi.pareto(Fp))
-                U = np.array([[(r[k] - lo) / (hi - lo) for k, (lo, hi) in ga.SUREKLI] for r in Vg])
-                s["yay"] = float(U.std(0).mean()) if len(U) > 1 else np.nan
             sat.append(s)
         ax = self.fig_n.subplots(2, 3)
         ref = self.ref
@@ -467,8 +471,11 @@ class EvaluationLogViewer(tk.Tk):
         a.legend(fontsize=7)
         a = ax.flat[5]
         a.plot(G, [s["gec"] for s in sat], "o-", label="geçerli %")
-        a2 = a.twinx(); a2.plot(G, [s.get("yay", np.nan) for s in sat], "s--", color="C2", label="gen yayılımı")
-        a.set_ylim(0, 105); a2.set_ylim(0, 0.35); a.set_title("geçerli oranı ve gen yayılımı", fontsize=9)
+        a2 = a.twinx()
+        a2.plot(G, [s.get("imed", np.nan) for s in sat], "s--", color="C3", label="ihlal medyanı")
+        a2.plot(G, [s.get("imin", np.nan) for s in sat], "^:", color="C1", label="en küçük ihlal")
+        a2.set_yscale("symlog", linthresh=0.1)
+        a.set_ylim(0, 105); a.set_title("geçerli oranı ve kısıt ihlali", fontsize=9)
         a.legend(loc="lower left", fontsize=7); a2.legend(loc="lower right", fontsize=7)
         for a in ax.flat:
             a.grid(alpha=0.3); a.set_xlabel("nesil", fontsize=8); a.tick_params(labelsize=7)
@@ -484,7 +491,8 @@ class EvaluationLogViewer(tk.Tk):
             tag = ("artti",) if np.isfinite(d) and d > 1e-6 else (("ayni",) if np.isfinite(d) else ())
             T.insert("", 0, values=(s["nesil"], s["n"], f(s["gec"], 0), f(s.get("t"), 1), f(s.get("R"), 1),
                                     f(s.get("Vs"), 2), f(s.get("Rm"), 2), f(s.get("pi"), 3), f(d, 3),
-                                    f(s.get("pim"), 3), s.get("par", ""), f(s.get("yay"), 3)), tags=tag)
+                                    f(s.get("pim"), 3), f(s.get("imin"), 2), f(s.get("imed"), 2), s.get("par", ""),
+                                    f(s.get("yay"), 3)), tags=tag)
 
     def amac_ciz(self):
         self.fig_a.clear()
