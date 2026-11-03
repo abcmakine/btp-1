@@ -286,20 +286,56 @@ ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
                  "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm"])
 
 
-def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="performans"):
+def _durum_yaz(ad, g, X, Z, F, V, rng, ayar):
+    """Nesil sonu kontrol noktası: kaldığı yerden devam (--devam) için nüfus, rastgele üreteç durumu ve ayarlar."""
+    yol = os.path.join(KLASOR, ad + "_durum.json")
+    json.dump({"nesil": g, "X": np.asarray(X).tolist(), "Z": np.asarray(Z).tolist(), "F": np.asarray(F).tolist(),
+               "V": np.asarray(V).tolist(), "rng": rng.bit_generator.state, "ayar": ayar}, open(yol + ".tmp", "w"))
+    os.replace(yol + ".tmp", yol)
+
+
+def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="performans", devam=False,
+             nesil0=None):
     """baslangic: uygun bölge taramasının adı ('+' ile birden çok); verilirse 0. nesil oradaki geçerli tasarımlardan
     gen uzayında birbirine en uzak olanlardır ve göçmenler de o havuzdan gelir; verilmezse Latin hiperküp.
+    nesil0: hazır bir 0. nesil kaydı (ör. nesil0_100); verilirse 0. nesil doğrudan o kayıttaki tasarımlardır.
     mod = 'cesitlilik': uygunluk araması; geçerli tasarımların amaçları eşit sayılır, aralarında seçimi yalnız gen
-    uzayındaki uzaklık belirler (uygun bölgenin farklı köşelerine yayılmış geçerli tasarımlar); geçersizler ihlale göre."""
+    uzayındaki uzaklık belirler (uygun bölgenin farklı köşelerine yayılmış geçerli tasarımlar); geçersizler ihlale göre.
+    devam: <ad>_durum.json'daki son nesilden 'nesil' kadar daha ilerler (kayıt silinmez; ayarlar, ör. mutasyon ve
+    göç oranı, aradaki yorumdan sonra değiştirilebilir). Her nesil sonunda kontrol noktası yazılır."""
     amac = (lambda d: np.zeros(4) if ihlal(d) == 0 else np.full(4, np.inf)) if mod == "cesitlilik" else amaclar
     os.makedirs(KLASOR, exist_ok=True)
     yol = os.path.join(KLASOR, ad + ".csv")
+    ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0,
+            "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN}
+    rng = np.random.default_rng(tohum)
+    goc_havuz = None
+    if devam:
+        S = json.load(open(os.path.join(KLASOR, ad + "_durum.json")))
+        g0 = int(S["nesil"]); X, Z = np.array(S["X"]), np.array(S["Z"]).astype(int)
+        F, V = np.array(S["F"], float), np.array(S["V"], float)
+        rng.bit_generator.state = S["rng"]
+        baslangic = baslangic or S["ayar"].get("baslangic")
+        if baslangic:
+            import uygun_bolge
+            goc_havuz = uygun_bolge.cesitli_baslangic(baslangic, 10**6, tohum)
+        D = [None] * len(X)
+        t0 = time.time()
+        with ProcessPoolExecutor(isci) as ex:
+            X, Z, F, V = _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0)
+        return yol
     if os.path.exists(yol):
         os.remove(yol)
-    rng = np.random.default_rng(tohum)
     x0, z0 = chupito_genleri()
-    goc_havuz = None
-    if baslangic:
+    if nesil0:
+        import ga_izle
+        R0 = ga_izle.oku(nesil0)
+        X = [np.clip(np.array([r[k] for k, _ in SUREKLI], float), LO, HI) for r in R0][:nufus]
+        Z = [np.array([KESIKLI[i][1].index(r[KESIKLI[i][0]]) for i in range(len(KESIKLI))]) for r in R0][:nufus]
+        if baslangic:
+            import uygun_bolge
+            goc_havuz = uygun_bolge.cesitli_baslangic(baslangic, 10**6, tohum)
+    elif baslangic:
         import uygun_bolge
         Xb, Zb = uygun_bolge.cesitli_baslangic(baslangic, nufus - 1, tohum)
         X, Z = [x0] + list(Xb), [z0] + list(Zb)
@@ -315,7 +351,15 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
             kaydet(yol, 0, x, z, d)
         X, Z = np.array(X), np.array(Z)
         F = np.array([amac(d) for d in D]); V = np.array([ihlal(d) for d in D])
-        for g in range(1, nesil + 1):
+        _durum_yaz(ad, 0, X, Z, F, V, rng, ayar)
+        print(f"nesil 0: geçerli {int((V == 0).sum())}/{len(V)}, {time.time()-t0:.0f} s", flush=True)
+        X, Z, F, V = _nesiller(ex, 0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0)
+    return yol
+
+
+def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0):
+    if True:
+        for g in range(g0 + 1, g0 + nesil + 1):
             rank, cephe = siralama(F, V)
             kd = np.zeros(len(F))
             for f in cephe:
@@ -344,7 +388,8 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
             n_gec = int((V == 0).sum())
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)
                   for j, k in enumerate(["-t", "-R", "Vs", "Rmin"])}
-            print(f"nesil {g}/{nesil}: geçerli {n_gec}/{nufus}, en iyiler {en}, {time.time()-t0:.0f} s", flush=True)
+            _durum_yaz(ad, g, X, Z, F, V, rng, ayar)
+            print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, en iyiler {en}, {time.time()-t0:.0f} s", flush=True)
             if IZLE:
                 try:                                       # izleme panoları (03_cikti/ga/izleme_<ad>/), her nesil
                     import ga_izle
@@ -353,7 +398,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
                     print("izleme hatası:", e, flush=True)
     json.dump({"X": X.tolist(), "Z": Z.tolist(), "F": F.tolist(), "V": V.tolist()},
               open(os.path.join(KLASOR, ad + "_son_nufus.json"), "w"))
-    return yol
+    return X, Z, F, V
 
 
 if __name__ == "__main__":
@@ -365,5 +410,13 @@ if __name__ == "__main__":
     ap.add_argument("--ad", default="veri_seti")
     ap.add_argument("--baslangic", help="uygun bölge taramasının adı (ör. tarama1 ya da tarama1+cesit1)")
     ap.add_argument("--mod", default="performans", choices=["performans", "cesitlilik"])
+    ap.add_argument("--nesil0", help="hazır 0. nesil kaydı (ör. nesil0_100)")
+    ap.add_argument("--devam", action="store_true", help="<ad>_durum.json'dan --nesil kadar daha ilerle")
+    ap.add_argument("--mutasyon", type=float, help="gen başına mutasyon olasılığı = MUTASYON_K / n (varsayılan 2)")
+    ap.add_argument("--goc", type=float, help="her nesilde göçmen oranı (varsayılan 0.10)")
     a = ap.parse_args()
-    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod))
+    if a.mutasyon is not None:
+        MUTASYON_K = a.mutasyon
+    if a.goc is not None:
+        GOC_ORAN = a.goc
+    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0))

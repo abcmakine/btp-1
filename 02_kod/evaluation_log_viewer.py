@@ -38,6 +38,59 @@ SUTUN = [("satir", "#", 46), ("nesil", "nesil", 46), ("gecerli", "geçerli", 56)
 YENILEME_MS = 30000
 
 
+# tasarım özellikleri tablosu: (anahtar ya da hesap, etiket, birim, ondalık, yön: +1 büyük iyi, -1 küçük iyi, 0 nötr)
+def _panel(r):
+    p1 = r.get("dihedral2", 0.0)
+    p2 = float(np.clip(p1 + r.get("dihedral_d2", 0.0), *pu.au.PANEL_DIHEDRAL))
+    p3 = float(np.clip(p2 + r.get("dihedral_d3", 0.0), *pu.au.PANEL_DIHEDRAL))
+    return p1, p2, p3
+
+
+OZELLIK = [
+    ("Performans", [
+        ("t_dk", "uçuş süresi", "dk", 1, +1), ("menzil_km", "menzil", "km", 1, +1), ("Vs", "stall hızı V_s", "m/s", 2, -1),
+        ("Rmin", "dönüş yarıçapı R_min", "m", 2, -1), (lambda r: r.get("V_seyir", np.nan) * 3.6, "seyir hızı", "km/h", 0, 0),
+        ("P_seyir_W", "seyir gücü", "W", 1, -1), (lambda r: 91.8 / r["menzil_km"] if r.get("menzil_km") else np.nan,
+                                                  "tüketim", "Wh/km", 2, -1),
+        ("LDmax", "(L/D)max", "", 2, +1), ("CLmax", "C_L,max", "", 3, +1)]),
+    ("Kütle ve denge", [
+        ("kutle_g", "kalkış kütlesi", "g", 0, -1), (lambda r: r["kutle_g"] / (r["S_m2"] * 100) if r.get("S_m2") else np.nan,
+                                                     "kanat yükü", "g/dm²", 1, -1),
+        (lambda r: r.get("SM", np.nan) * 100, "statik marj", "%", 1, 0), ("Xnp_mm", "nötr nokta (burundan)", "mm", 0, 0),
+        ("boy_mm", "boy", "mm", 0, 0)]),
+    ("Seyir ve kararlılık", [
+        ("CL_seyir", "seyir C_L", "", 3, 0), ("elevon_seyir", "seyir elevonu", "°", 2, 0), ("Cnb", "C_nβ", "1/rad", 4, +1),
+        ("Clb", "C_lβ", "1/rad", 4, 0), ("spiral", "spiral ölçütü (izlenir)", "", 2, 0)]),
+    ("Geometri", [
+        ("S_m2", "alan S", "m²", 4, 0), ("AR", "açıklık oranı", "", 2, 0), ("MAC_mm", "ortalama aerodinamik veter", "mm", 0, 0),
+        ("c0", "kök veteri c_0", "mm", 0, 0), ("yk", "merkez gövde yarı genişliği y_k", "mm", 0, 0),
+        ("xk", "burun uzunluğu x_k", "mm", 0, 0), ("ck", "kırılma veteri c_k", "mm", 0, 0),
+        ("Lo", "dış kanat ok açısı Λ_o", "°", 1, 0), ("lam", "sivrilme λ", "", 2, 0),
+        ("dihedral1", "dihedral: merkez", "°", 1, 0), (lambda r: _panel(r)[0], "dihedral: kırılma–A", "°", 1, 0),
+        (lambda r: _panel(r)[1], "dihedral: A–B", "°", 1, 0), (lambda r: _panel(r)[2], "dihedral: B–uç başı", "°", 1, 0),
+        ("dihedral3", "uç kıvrımı", "°", 0, 0), ("burulma3", "uç burulması", "°", 1, 0),
+        ("u_h", "üst kuyruk yüksekliği", "mm", 0, 0), ("a_h", "alt kuyruk yüksekliği", "mm", 0, 0)]),
+]
+KISIT = [   # (etiket, değer, eşik metni, sağlanıyor mu)
+    ("statik marj %5–15", lambda r: r.get("SM", np.nan) * 100, "5–15 %", lambda v: 5 - 1e-6 <= v <= 15 + 1e-6),
+    ("|seyir elevonu| ≤ 8°", lambda r: abs(r.get("elevon_seyir", np.nan)), "≤ 8°", lambda v: v <= 8),
+    ("C_nβ ≥ 0.03", lambda r: r.get("Cnb", np.nan), "≥ 0.03", lambda v: v >= 0.03),
+    ("C_lβ < 0", lambda r: r.get("Clb", np.nan), "< 0", lambda v: v < 0),
+    ("iç hacim ≥ %85", lambda r: 100 * min(r.get("hacim_oran", np.nan), r.get("kalinlik_oran", np.nan)), "≥ 85 %",
+     lambda v: v >= 85),
+    ("boy ≤ 1.2 × Chupito", lambda r: r.get("boy_mm", np.nan), "≤ 608 mm", lambda v: v <= pu.au.boy_max() + 1e-6),
+    ("kuyruk biçimi / pervane", lambda r: r.get("ek_ihlal", 0.0), "ihlal 0", lambda v: v <= 0),
+]
+
+
+def _deger(r, k):
+    try:
+        v = k(r) if callable(k) else r.get(k)
+        return float(v) if isinstance(v, (int, float)) and v is not None else np.nan
+    except Exception:
+        return np.nan
+
+
 class EvaluationLogViewer(tk.Tk):
     def __init__(self, ad=None, canli=False):
         super().__init__()
@@ -96,7 +149,7 @@ class EvaluationLogViewer(tk.Tk):
         sag = ttk.Notebook(govde); govde.add(sag, weight=3); self.defter = sag
         sag.bind("<<NotebookTabChanged>>", lambda e: self._ciz_gorunen())
         self.sekme = {}
-        for ad in ("Tasarım", "Amaç uzayı", "İlerleme", "Genler"):
+        for ad in ("Tasarım", "Amaç uzayı", "Nesil gelişimi", "İlerleme", "Genler"):
             f = ttk.Frame(sag); sag.add(f, text=ad); self.sekme[ad] = f
         # tasarım sekmesi
         f = self.sekme["Tasarım"]
@@ -104,9 +157,40 @@ class EvaluationLogViewer(tk.Tk):
         self.karsilastir = tk.BooleanVar(value=True)
         ttk.Checkbutton(ust2, text="Chupito ile karşılaştır", variable=self.karsilastir,
                         command=lambda: self.goster(self.secili)).pack(side="left")
-        self.bilgi = tk.Text(f, height=9, font=("Consolas", 9), wrap="word"); self.bilgi.pack(fill="x")
-        self.fig_t = Figure(figsize=(9, 6)); self.can_t = FigureCanvasTkAgg(self.fig_t, f)
+        self.bilgi = tk.Text(f, height=3, font=("Consolas", 9), wrap="word"); self.bilgi.pack(fill="x")
+        bol = ttk.PanedWindow(f, orient="horizontal"); bol.pack(fill="both", expand=True)
+        sol_t = ttk.Frame(bol); bol.add(sol_t, weight=2)
+        self.ozellik = ttk.Treeview(sol_t, columns=("deger", "chupito", "fark"), show="tree headings")
+        for k, et, w in (("#0", "büyüklük", 210), ("deger", "tasarım", 90), ("chupito", "Chupito", 80),
+                         ("fark", "fark", 80)):
+            self.ozellik.heading(k, text=et); self.ozellik.column(k, width=w, anchor="w" if k == "#0" else "e")
+        ky = ttk.Scrollbar(sol_t, orient="vertical", command=self.ozellik.yview)
+        self.ozellik.configure(yscrollcommand=ky.set)
+        self.ozellik.pack(side="left", fill="both", expand=True); ky.pack(side="right", fill="y")
+        for et, renk in (("iyi", "#1d7a33"), ("kotu", "#b3261e"), ("grup", "#000")):
+            self.ozellik.tag_configure(et, foreground=renk)
+        self.ozellik.tag_configure("grup", font=("Segoe UI", 9, "bold"))
+        sag_t = ttk.Frame(bol); bol.add(sag_t, weight=3)
+        self.fig_t = Figure(figsize=(7, 6)); self.can_t = FigureCanvasTkAgg(self.fig_t, sag_t)
         self.can_t.get_tk_widget().pack(fill="both", expand=True)
+        # nesil gelişimi: grafik + nesil tablosu
+        f = self.sekme["Nesil gelişimi"]
+        bol2 = ttk.PanedWindow(f, orient="vertical"); bol2.pack(fill="both", expand=True)
+        ust_n = ttk.Frame(bol2); bol2.add(ust_n, weight=3)
+        self.fig_n = Figure(figsize=(9, 5)); self.can_n = FigureCanvasTkAgg(self.fig_n, ust_n)
+        self.can_n.get_tk_widget().pack(fill="both", expand=True)
+        alt_n = ttk.Frame(bol2); bol2.add(alt_n, weight=2)
+        NS = [("nesil", "nesil", 46), ("n", "değerl.", 56), ("gec", "geçerli %", 66), ("t", "süre en iyi", 76),
+              ("R", "menzil en iyi", 82), ("Vs", "V_s en iyi", 70), ("Rm", "R_min en iyi", 76),
+              ("pi", "genel PI en iyi", 92), ("dpi", "Δ genel PI", 76), ("pim", "genel PI medyan", 96),
+              ("par", "Pareto", 56), ("yay", "gen yayılımı", 80)]
+        self.nesil_tab = ttk.Treeview(alt_n, columns=[k for k, _, _ in NS], show="headings", height=8)
+        for k, et, w in NS:
+            self.nesil_tab.heading(k, text=et); self.nesil_tab.column(k, width=w, anchor="e")
+        kn = ttk.Scrollbar(alt_n, orient="vertical", command=self.nesil_tab.yview)
+        self.nesil_tab.configure(yscrollcommand=kn.set)
+        self.nesil_tab.pack(side="left", fill="both", expand=True); kn.pack(side="right", fill="y")
+        self.nesil_tab.tag_configure("artti", foreground="#1d7a33"); self.nesil_tab.tag_configure("ayni", foreground="#777")
         # amaç uzayı
         f = self.sekme["Amaç uzayı"]
         ust3 = ttk.Frame(f); ust3.pack(fill="x")
@@ -168,7 +252,7 @@ class EvaluationLogViewer(tk.Tk):
                                   f"{gi.pi_hesap(self.R[self.genel_en_iyi], self.ref, self.SEN['genel']):.3f})"
                                   if self.genel_en_iyi is not None else ""))
         self.tablo()
-        self._kirli |= {"Amaç uzayı", "İlerleme", "Genler"}
+        self._kirli |= {"Amaç uzayı", "İlerleme", "Genler", "Nesil gelişimi"}
         if self.secili is None and V:
             self.goster(max(V, key=lambda r: gi.pi_hesap(r, self.ref, self.SEN[self.senaryo.get()]))["satir"])
         self._ciz_gorunen()
@@ -178,7 +262,8 @@ class EvaluationLogViewer(tk.Tk):
         ad = self.defter.tab(self.defter.select(), "text")
         if ad in self._kirli and self.R:
             self._kirli.discard(ad)
-            {"Amaç uzayı": self.amac_ciz, "İlerleme": self.ilerleme_ciz, "Genler": self.genler_ciz}[ad]()
+            {"Amaç uzayı": self.amac_ciz, "İlerleme": self.ilerleme_ciz, "Genler": self.genler_ciz,
+             "Nesil gelişimi": self.gelisim_ciz}[ad]()
 
     def _oto(self):
         if self.oto.get():
@@ -292,10 +377,116 @@ class EvaluationLogViewer(tk.Tk):
                if "w_h" in r else
                ("kuyruk üst: " + "  ".join(f"{k} {r['u_' + k]:.3g}" for k in ga.KUYRUK_ADLAR)
                 + " | alt: " + "  ".join(f"{k} {r['a_' + k]:.3g}" for k in ga.KUYRUK_ADLAR))]
-        self.bilgi.delete("1.0", "end"); self.bilgi.insert("1.0", "\n".join(sat))
+        self.bilgi.delete("1.0", "end"); self.bilgi.insert("1.0", "\n".join(sat[:3]))
+        self.ozellik_doldur(r)
         if self.agac.exists(str(satir)) and self.agac.selection() != (str(satir),):
             self._sessiz = True; self.agac.selection_set(str(satir)); self.agac.see(str(satir))
             self.after_idle(lambda: setattr(self, "_sessiz", False))
+
+    def _chupito(self):
+        """Chupito karşılığının tam kaydı (aynı model ve çözünürlükte; önbellekten)."""
+        if not hasattr(self, "_ch_kayit"):
+            try:
+                x, z = ga.chupito_genleri()
+                self._ch_kayit = {**dict(zip([k for k, _ in ga.SUREKLI], x)), **ga._degerlendir((x, z))}
+            except Exception:
+                self._ch_kayit = {}
+        return self._ch_kayit
+
+    def ozellik_doldur(self, r):
+        T = self.ozellik; T.delete(*T.get_children())
+        ch = self._chupito()
+        bic = lambda v, n: "–" if not np.isfinite(v) else f"{v:.{n}f}"
+        for grup, satirlar in OZELLIK:
+            g = T.insert("", "end", text=grup, open=True, tags=("grup",))
+            for k, et, br, n, yon in satirlar:
+                v, c = _deger(r, k), _deger(ch, k)
+                fark, tag = "", ()
+                if np.isfinite(v) and np.isfinite(c):
+                    if yon and abs(c) > 1e-9:
+                        fark = f"{(v - c) / abs(c) * 100:+.1f} %"
+                        tag = ("iyi",) if (v - c) * yon > 1e-9 else (("kotu",) if (v - c) * yon < -1e-9 else ())
+                    elif not yon:
+                        fark = f"{v - c:+.{n}f}"
+                T.insert(g, "end", text=f"{et} ({br})" if br else et, values=(bic(v, n), bic(c, n), fark), tags=tag)
+        g = T.insert("", "end", text="PI (Chupito = referans)", open=True, tags=("grup",))
+        for s, w in self.SEN.items():
+            if isinstance(r.get("t_dk"), float):
+                v = gi.pi_hesap(r, self.ref, w); c = gi.pi_hesap(self.ref, self.ref, w)
+                T.insert(g, "end", text=s, values=(f"{v:.3f}", f"{c:.3f}", f"{v - c:+.3f}"),
+                         tags=("iyi",) if v > c else ("kotu",))
+        g = T.insert("", "end", text="Kısıtlar", open=True, tags=("grup",))
+        for et, k, esik, ok in KISIT:
+            v = _deger(r, k)
+            durum = "–" if not np.isfinite(v) else ("✓" if ok(v) else "✗")
+            T.insert(g, "end", text=et, values=(bic(v, 3 if abs(v) < 1 else 1) if np.isfinite(v) else "–", esik, durum),
+                     tags=("iyi",) if durum == "✓" else (("kotu",) if durum == "✗" else ()))
+        g = T.insert("", "end", text="Profiller", open=False, tags=("grup",))
+        for k, _ in ga.KESIKLI:
+            T.insert(g, "end", text=k, values=(str(r.get(k, "–")), str(ch.get(k, "")), ""))
+
+    def gelisim_ciz(self):
+        """Nesilden nesile iyileşme: birikimli en iyi ve nesil medyanı (Chupito'ya göre), genel PI, geçerli oranı,
+        gen yayılımı; altta nesil tablosu."""
+        self.fig_n.clear(); T = self.nesil_tab; T.delete(*T.get_children())
+        G = sorted({int(r["nesil"]) for r in self.R})
+        if not G:
+            self.can_n.draw_idle(); return
+        wg = self.SEN["genel"]
+        sat, en_pi = [], -np.inf
+        for g in G:
+            bu = [r for r in self.R if int(r["nesil"]) == g]
+            Vg = [r for r in bu if r["gecerli"] and isinstance(r.get("t_dk"), float)]
+            Vb = [r for r in self.R if int(r["nesil"]) <= g and r["gecerli"] and isinstance(r.get("t_dk"), float)]
+            s = {"nesil": g, "n": len(bu), "gec": 100 * len(Vg) / max(len(bu), 1)}
+            if Vb:
+                s.update({"t": max(r["t_dk"] for r in Vb), "R": max(r["menzil_km"] for r in Vb),
+                          "Vs": min(r["Vs"] for r in Vb), "Rm": min(r["Rmin"] for r in Vb),
+                          "pi": max(gi.pi_hesap(r, self.ref, wg) for r in Vb)})
+            if Vg:
+                for k, a in (("t_m", "t_dk"), ("R_m", "menzil_km"), ("Vs_m", "Vs"), ("Rm_m", "Rmin")):
+                    s[k] = float(np.median([r[a] for r in Vg]))
+                s["pim"] = float(np.median([gi.pi_hesap(r, self.ref, wg) for r in Vg]))
+                Fp = np.array([[-r["t_dk"], -r["menzil_km"], r["Vs"], r["Rmin"]] for r in Vb])
+                s["par"] = len(gi.pareto(Fp))
+                U = np.array([[(r[k] - lo) / (hi - lo) for k, (lo, hi) in ga.SUREKLI] for r in Vg])
+                s["yay"] = float(U.std(0).mean()) if len(U) > 1 else np.nan
+            sat.append(s)
+        ax = self.fig_n.subplots(2, 3)
+        ref = self.ref
+        for a, (k, km, et, yon) in zip(ax.flat, (("t", "t_m", "uçuş süresi", 1), ("R", "R_m", "menzil", 1),
+                                                 ("Vs", "Vs_m", "stall hızı (küçük iyi)", -1),
+                                                 ("Rm", "Rm_m", "dönüş yarıçapı (küçük iyi)", -1))):
+            rk = {"t": "t_dk", "R": "menzil_km", "Vs": "Vs", "Rm": "Rmin"}[k]
+            a.plot(G, [s.get(k, np.nan) / ref[rk] for s in sat], "o-", label="birikimli en iyi")
+            a.plot(G, [s.get(km, np.nan) / ref[rk] for s in sat], "s--", alpha=0.7, label="nesil medyanı")
+            a.axhline(1, color="k", lw=0.8, ls=":"); a.set_title(f"{et} / Chupito", fontsize=9)
+        ax[0, 0].legend(fontsize=7)
+        a = ax.flat[4]
+        a.plot(G, [s.get("pi", np.nan) for s in sat], "o-", color="C3", label="en iyi")
+        a.plot(G, [s.get("pim", np.nan) for s in sat], "s--", color="C3", alpha=0.6, label="medyan")
+        a.axhline(gi.pi_hesap(ref, ref, wg), color="k", lw=0.8, ls=":"); a.set_title("genel PI", fontsize=9)
+        a.legend(fontsize=7)
+        a = ax.flat[5]
+        a.plot(G, [s["gec"] for s in sat], "o-", label="geçerli %")
+        a2 = a.twinx(); a2.plot(G, [s.get("yay", np.nan) for s in sat], "s--", color="C2", label="gen yayılımı")
+        a.set_ylim(0, 105); a2.set_ylim(0, 0.35); a.set_title("geçerli oranı ve gen yayılımı", fontsize=9)
+        a.legend(loc="lower left", fontsize=7); a2.legend(loc="lower right", fontsize=7)
+        for a in ax.flat:
+            a.grid(alpha=0.3); a.set_xlabel("nesil", fontsize=8); a.tick_params(labelsize=7)
+        self.fig_n.subplots_adjust(left=0.06, right=0.95, bottom=0.1, top=0.93, wspace=0.35, hspace=0.45)
+        self.can_n.draw_idle()
+        f = lambda v, n: "" if v is None or not np.isfinite(v) else f"{v:.{n}f}"
+        onceki = None
+        for s in reversed(sat):
+            pass
+        for s in sat:
+            d = (s.get("pi", np.nan) - onceki) if onceki is not None and np.isfinite(s.get("pi", np.nan)) else np.nan
+            onceki = s.get("pi", onceki)
+            tag = ("artti",) if np.isfinite(d) and d > 1e-6 else (("ayni",) if np.isfinite(d) else ())
+            T.insert("", 0, values=(s["nesil"], s["n"], f(s["gec"], 0), f(s.get("t"), 1), f(s.get("R"), 1),
+                                    f(s.get("Vs"), 2), f(s.get("Rm"), 2), f(s.get("pi"), 3), f(d, 3),
+                                    f(s.get("pim"), 3), s.get("par", ""), f(s.get("yay"), 3)), tags=tag)
 
     def amac_ciz(self):
         self.fig_a.clear()
