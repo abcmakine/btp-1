@@ -47,8 +47,7 @@ MERKEZ, KANAT = kutuphane()
 SUREKLI = ([(k, uk.ARALIK[k]) for k in uk.ADLAR] + [(f"burulma{i+1}", a) for i, a in enumerate(BURULMA_ARALIK)]
            + [(f"dihedral{i+1}", a) for i, a in enumerate(DIHEDRAL_ARALIK)]
            + [(f"{o}_{k}", pu.au.KUYRUK_ARALIK[t][k]) for o, t in (("u", "ust"), ("a", "alt")) for k in KUYRUK_ADLAR])
-KESIKLI = [("profil_kok", MERKEZ), ("profil_kirilma", KANAT), ("profil_ucbas", KANAT), ("profil_uc", KANAT),
-           ("profil_ust_kuyruk", pu.au.KUYRUK_PROFILLER), ("profil_alt_kuyruk", pu.au.KUYRUK_PROFILLER)]
+KESIKLI = [("profil_kok", MERKEZ), ("profil_kirilma", KANAT), ("profil_ucbas", KANAT), ("profil_uc", KANAT)]
 LO = np.array([a[0] for _, a in SUREKLI], float)
 HI = np.array([a[1] for _, a in SUREKLI], float)
 
@@ -61,9 +60,7 @@ def coz(x, z):
          "burulma": [0.0] + [float(v[f"burulma{i+1}"]) for i in range(3)],
          "dihedral": [float(v[f"dihedral{i+1}"]) for i in range(3)],
          "winglet": {"h": 0.0},                       # ayrı winglet yok: uç kıvrımı (uç paneli dihedralı) ile
-         "kuyruk": {t: {**{k: float(v[f"{o}_{k}"]) for k in KUYRUK_ADLAR},
-                        "profil": KESIKLI[4 + j][1][int(z[4 + j])] if len(z) > 4 else "naca0009"}
-                    for j, (o, t) in enumerate((("u", "ust"), ("a", "alt")))}}
+         "kuyruk": {t: {k: float(v[f"{o}_{k}"]) for k in KUYRUK_ADLAR} for o, t in (("u", "ust"), ("a", "alt"))}}
     return P, K
 
 
@@ -71,8 +68,7 @@ def chupito_genleri():
     ch = pu.au.chupito_param()
     x = np.array([ch[k] for k in uk.ADLAR] + [0, 0, 0] + [0, 0, 3]
                  + [114, 0.25, 0.6, 30] + [47, 0.25, 0.6, 30], float)     # Chupito: üst ~114 mm, alt ~47 mm kuyruk
-    z = np.array([MERKEZ.index("naca23018"), KANAT.index("mh60"), KANAT.index("mh60"), KANAT.index("mh60"),
-                  pu.au.KUYRUK_PROFILLER.index("naca0009"), pu.au.KUYRUK_PROFILLER.index("naca0012")])
+    z = np.array([MERKEZ.index("naca23018"), KANAT.index("mh60"), KANAT.index("mh60"), KANAT.index("mh60")])
     return np.clip(x, LO, HI), z
 
 

@@ -190,7 +190,7 @@ def yeniden_degerlendir(ad, isci=6):
     return sum(bool(d.get("gecerli")) for d in D), len(D)
 
 
-def havuz_yenile(kaynak, ad, isci=6, rastgele_kuyruk_profili=False, tohum=3):
+def havuz_yenile(kaynak, ad, isci=6):
     """Kaynak veri setlerindeki geçerli tasarımları güncel modelle yeniden değerlendirir (genler güncel aralıklara
     kırpılır) ve yeni bir veri setine yazar: model değiştiğinde uygun havuzu baştan aramadan tazelemek için."""
     R = [r for a in kaynak.split("+") for r in gi.oku(a) if r["gecerli"]]
@@ -198,11 +198,7 @@ def havuz_yenile(kaynak, ad, isci=6, rastgele_kuyruk_profili=False, tohum=3):
     _, ix = np.unique(np.round(U, 6), axis=0, return_index=True)
     R = [R[i] for i in sorted(ix)]
     X = [np.clip(np.array([r[k] for k, _ in ga.SUREKLI]), ga.LO, ga.HI) for r in R]
-    Z = [np.array([ga.KESIKLI[i][1].index(r.get(ga.KESIKLI[i][0]) or "naca0009") for i in range(len(ga.KESIKLI))]) for r in R]
-    if rastgele_kuyruk_profili:                             # yeni eklenen kuyruk profili genleri havuzda temsil edilsin
-        rng = np.random.default_rng(tohum)
-        for z in Z:
-            z[4:] = rng.integers(0, len(ga.KESIKLI[4][1]), len(z) - 4)
+    Z = [np.array([ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(len(ga.KESIKLI))]) for r in R]
     yol = os.path.join(ga.KLASOR, ad + ".csv")
     if os.path.exists(yol):
         os.remove(yol)

@@ -558,3 +558,11 @@ btp1/
   - Bu yüzden 0. nesil iki aşamada kurulur: (1) düzgün tarama (uygunluk haritası: hangi gen hangi kısıtı belirliyor; rapor için), (2) çeşitlilik modunda uygunluk araması (geçerliler arasında yalnız gen uzayındaki uzaklık seçer; geçersizler ihlale göre) → uygun bölgenin farklı köşelerine yayılmış çok sayıda geçerli tasarım. 0. nesil bu havuzdan maximin (gen uzayında birbirine en uzak) seçilir.
   - Asıl GA'da çeşitlilik korunur: kalabalık mesafesi amaç + gen uzayında, %10 göçmen, mutasyon 2/n.
 - Kullanıcı isteği: önce yalnız 0. nesli 100 üyeyle üret, EvaluationLogViewer ile aç (asıl GA sonra).
+
+### 2026-11-03 (gece): Seyir odaklı kütle, tek kuyruk profili
+- Kullanıcı düzeltmesi (kuyruk): "0009 ya da 0012'den biri işimizi görür" demişti; üst 0009 / alt 0012 ya da gen DEĞİL. Karar: iki kuyrukta da NACA 0009 (Re 40–80 bin'de c_d0 0012'den ~%30 düşük; kuyruk kaldırma için değil kararlılık için, 0012'nin yüksek c_l,max'ı gereksiz). Kuyruk profili genleri kaldırıldı → 28 gen.
+- Kullanıcı düzeltmesi (kütle): Chupito'nun "~650 g uçuş ağırlığı" BOŞ (bataryasız) kütle kabul edilir; benzer gövdeler buna uyuyor (ZOHD Dart XL EV 1000 mm: boş 706 g, en çok 1350 g; AtomRC Dolphin 845 mm: 4S ~300 g batarya / 4S1P 21700 Li-ion ile ~42 dk). Seyir odaklı = büyük batarya, ağır uçak:
+  - Batarya: 4S1P 21700 Li-ion (4 × 4500 mAh), 295 g, 64.8 Wh (%85 kullanılabilir = 55 Wh), 2×2 paket 75×43×43 mm (Chupito yuvası 50×50×150 mm'ye sığar; 270 g sınırı bilerek aşılır).
+  - Yapı yoğunluğu bataryasız 650 g'a kalibre: 3198 g/m² (eskisi 2011).
+  - Kuyruklu Chupito (yeni referans, GA çözünürlüğü): 945 g, kanat yükü 62 g/dm², SM %8 balastsız, seyir elevonu −6.5°, t 182 dk, R 169 km, V_s 10.9 m/s, R_min 12.8 m.
+- Havuz (havuz2+havuz3) yeni modelle yeniden değerlendirildi → havuz4; 0. nesil buradan yeniden seçilecek.

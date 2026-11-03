@@ -4,7 +4,7 @@ CG tasarıma dayatılmaz; bileşenlerin yerinden hesaplanır. Ayarlanabilen tek 
 gövdenin içinde sığdığı bölgede (yükseklik ve genişlik yeterli) ileri-geri kaydırılabilir. Bu, tasarımın
 ulaşabileceği CG aralığını verir; istenen statik marj bu aralıkta değilse tasarım gerçekleşemez.
 
-Kütle (Chupito sınıfı tipik değerler; toplam 650 g Chupito'ya uydurulur):
+Kütle (Chupito sınıfı tipik değerler; Chupito'nun BATARYASIZ 650 g'ına uydurulur, batarya ayrı ve seyir odaklı):
   sabit bileşenler (konum kuralı x: burundan geriye):
     kamera + verici   burunda                         motor + pervane   kök firarının arkasında (itici)
     ESC               kök veterinin %80'inde          alıcı + kablolama kök veterinin %35'inde
@@ -23,10 +23,13 @@ from profil_tara import VT, oku
 
 SABIT = {                     # g
     "kamera_verici": 25.0, "motor_pervane": 63.0, "esc": 25.0, "alici_kablo": 28.0, "servo": 18.0,
-    "batarya": 180.0,         # 3S 2200 mAh LiPo
 }
-BATARYA = {"boy": 105.0, "en": 35.0, "yukseklik": 25.0, "pay": 5.0}     # mm
-KUTLE_CHUPITO = 650.0          # g
+# Seyir (dayanıklılık) bataryası: 4S1P 21700 Li-ion (4 × 4500 mAh hücre, ~70 g/hücre + kablo/kılıf), 2×2 paket.
+# LiPo'ya göre ~1.5 kat enerji yoğunluğu; AtomRC Dolphin gibi seyir kanatlarının kullandığı paket. Chupito'nun
+# resmi batarya yuvası (50×50×150 mm, ≤ 270 g) bunu sığdırır; kütle sınırı biraz aşılır (bilerek: seyir yükü).
+BATARYA = {"boy": 75.0, "en": 43.0, "yukseklik": 43.0, "pay": 5.0,       # mm
+           "kutle": 295.0, "enerji_Wh": 14.4 * 4.5, "kullanilabilir": 0.85}
+KUTLE_CHUPITO = 650.0          # g, BATARYASIZ (boş) uçuşa hazır kütle: yapı + elektronik
 MOTOR_ARKA = 15.0              # mm, motor+pervane CG'si kök firarının arkasında
 RHO_EK = 300.0                 # g/m²: %9 kalın profilli hafif köpük kuyruk (EPP ~30 kg/m³ × 0.68·t + kaplama/takviye);
                                # kalınlık çarpanıyla ölçeklenir (0012 için 4/3); kanattan çok hafif (kiriş, servo, kablo yok)
@@ -78,7 +81,7 @@ def _alan_merkezi(P, n=2000):
 
 
 def alan_yogunlugu(P_ch, ek_ch=()):
-    """Yapının alan yoğunluğu (g/m²): Chupito'nun 650 g'ından sabit bileşenler çıkarılır, kalan Chupito'nun kanat
+    """Yapının alan yoğunluğu (g/m²): Chupito'nun bataryasız 650 g'ından sabit bileşenler çıkarılır, kalan Chupito'nun kanat
     alanına ve (varsa) dikey kuyruk/winglet alanlarına bölünür."""
     S, _ = _alan_merkezi(P_ch)
     ince = sum(e[0] * (e[3] if len(e) > 3 else 1.0) for e in ek_ch if not (len(e) > 2 and e[2]))
@@ -100,11 +103,11 @@ def kutle_ve_cg(P, kok_profil, elevon_x, ek=(), P_ch=None, rho=None):
         m_e = (rho if len(e) > 2 and e[2] else RHO_EK * (e[3] if len(e) > 3 else 1.0)) * e[0]
         parca.append((m_e, e[1])); m_yapi += m_e
     m0 = sum(m for m, _ in parca); M0 = sum(m * x for m, x in parca)
-    m = m0 + SABIT["batarya"]
+    m = m0 + BATARYA["kutle"]
     yuva = batarya_yuvasi(P, kok_profil)
     if yuva is None:
         return {"kutle_g": m, "yuva": None, "cg_aralik": None}
-    cg = [(M0 + SABIT["batarya"] * xb) / m for xb in yuva]
+    cg = [(M0 + BATARYA["kutle"] * xb) / m for xb in yuva]
     return {"kutle_g": m, "m_yapi_g": m_yapi, "yuva": yuva, "cg_aralik": cg, "_M0": M0, "_m": m}
 
 
@@ -133,13 +136,13 @@ def cg_sec(K, xnp_mm, mac_mm, c0=None):
             lo_b = (lo * m + balast * xbal) / (m + balast)
             x = max(lo_b, min(hedef, lo_b))
             sm = (xnp_mm - x) / mac_mm
-            xb = (x * (m + balast) - M0 - balast * xbal) / SABIT["batarya"]
+            xb = (x * (m + balast) - M0 - balast * xbal) / BATARYA["kutle"]
             ok = SM_ARALIK[0] - 1e-9 <= sm <= SM_ARALIK[1] + 1e-9
             return {"gecerli": ok, "x_cg_mm": x, "SM": sm, "batarya_x_mm": xb, "balast_g": balast,
                     "neden": "" if ok else "CG çok geride (SM düşük)"}
     x = float(np.clip(hedef, lo, hi))
     sm = (xnp_mm - x) / mac_mm
     ok = SM_ARALIK[0] - 1e-9 <= sm <= SM_ARALIK[1] + 1e-9
-    xb = (x * m - M0) / SABIT["batarya"]
+    xb = (x * m - M0) / BATARYA["kutle"]
     return {"gecerli": ok, "x_cg_mm": x, "SM": sm, "batarya_x_mm": xb, "balast_g": 0.0,
             "neden": "" if ok else ("CG çok geride (SM düşük)" if sm < SM_ARALIK[0] else "CG çok önde (SM yüksek)")}
