@@ -1,0 +1,9 @@
+nesil 0: geçerli 100/100, 185 s
+nesil 1/6: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 360 s
+nesil 2/6: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 525 s
+nesil 3/6: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 702 s
+nesil 4/6: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 858 s
+nesil 5/6: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 1024 s
+nesil 6/6: geçerli 100/100, en iyiler {'-t': 0.0, '-R': 0.0, 'Vs': 0.0, 'Rmin': 0.0}, 1202 s
+cesit3 bitti 1206 s
+nesil0 ('C:\\Users\\celeb\\Desktop\\btp1\\02_kod\\..\\03_cikti\\ga\\nesil0_100.csv', 648, 100) 1206 s
