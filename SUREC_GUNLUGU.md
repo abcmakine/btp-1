@@ -580,3 +580,6 @@ btp1/
 - cesit2 (çeşitlilik araması, havuz6'dan, 100 × 6): 565/700 geçerli ama yeni bölgeye ulaşamadı (ck ≤ 311). genis1: geçerli tasarımlara c0, ck, λ yeni aralıklardan LHS → 27/240 geçerli (111 CG çok geride, 70 boy, 63 C_nβ): geniş dış kanat CG'yi ve nötr noktayı geri atıyor; uzun kök uygulanabilir.
 - 0. nesil: havuz6 + cesit2 + genis1 (673 geçerli) → maximin 100 (yayılım 0.24): c0 369–606, boy ≤ 606, kütle 1052–1443 g; c0 > 560: 10, ck > 320: 1, λ > 1: 2 üye.
 - Eski koşular kaldırıldı (kullanıcı): cesit1, kosu1 (+doğrulama), tarama1, eski referans chupito_ref.json ve izleme klasörleri; git geçmişinde. Kalan: havuz6, cesit2, genis1 (0. neslin kaynakları), nesil0_100.
+- Değerlendirme önbelleği (ga._degerlendir): 03_cikti/ga/onbellek/<model imzası>/…; imza = model dosyalarının içeriği + coz + GA çözünürlüğü; git dışı.
+- ga1 (100 × 6 nesil, nesil0_100'den, performans modu): 594/700 geçerli; en iyiler 0. nesil → 6. nesil: t 256 → 285 dk, R 256 → 283 km, V_s 9.93 → 9.54 m/s, R_min 10.65 → 9.83 m (Chupito 235 / 240 / 11.96 / 15.47).
+- Kullanıcı önerisi: dış kanata iki ek geçiş noktası (A, B). Ön izleme gecis_ornekleri.py → 03_cikti/ucan_kanat/gecis_ornekleri.png (martı, ters martı, kırık ok, kuş kanadı, çift sivrilme, sınırsız dalgalı). Henüz modele eklenmedi.

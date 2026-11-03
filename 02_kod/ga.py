@@ -97,15 +97,54 @@ def amaclar(d):
     return np.array([-d["t_dk"], -d["menzil_km"], d["Vs"], d["Rmin"]])
 
 
+# --- değerlendirme önbelleği ---
+# Aynı tasarım (elitler, havuzdan gelen göçmenler, 0. nesil, tekrar eden koşular) yeniden hesaplanmaz. Anahtar: modelin
+# imzası (değerlendirmeyi belirleyen kaynak dosyalar + GA çözünürlüğü) ve yuvarlanmış genler; model değişince imza
+# değişir ve önbellek kendiliğinden geçersizleşir (eski imzaların klasörleri silinebilir).
+ONBELLEK = os.path.join(KLASOR, "onbellek")
+MODEL_DOSYALARI = ["performans_uk.py", "avl_ucan_kanat.py", "kutle.py", "ucan_kanat_param.py", "performans.py",
+                   "avl_calistir.py"]
+_IMZA = []
+
+
+def model_imzasi():
+    if not _IMZA:
+        import hashlib
+        import inspect
+        h = hashlib.sha1()
+        for f in MODEL_DOSYALARI:
+            h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), "rb").read())
+        h.update(inspect.getsource(coz).encode())
+        h.update(f"{GA_NCHORD} {GA_SERIT}".encode())
+        _IMZA.append(h.hexdigest()[:12])
+    return _IMZA[0]
+
+
+def _onbellek_yolu(x, z):
+    import hashlib
+    k = hashlib.sha1((" ".join(f"{v:.5g}" for v in x) + "|" + " ".join(str(int(v)) for v in z)).encode()).hexdigest()
+    return os.path.join(ONBELLEK, model_imzasi(), k[:2], k + ".json")
+
+
 def _degerlendir(arg):
     x, z = arg
+    yol = _onbellek_yolu(x, z)
+    if os.path.exists(yol):
+        try:
+            return json.load(open(yol, encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
     pu.au.NCHORD, pu.au.SERIT_MM = GA_NCHORD, GA_SERIT
     P, K = coz(x, z)
     klasor = os.path.join(pu.KLASOR, f"is_{os.getpid()}")
     try:
         d = pu.degerlendir(P, K, klasor=klasor)
     except Exception as e:                                # tek bir tasarımın hatası GA'yı durdurmasın
-        d = {"gecerli": False, "neden": [f"hata: {e}"]}
+        return {"gecerli": False, "neden": [f"hata: {e}"]}   # hatalar önbelleğe yazılmaz
+    os.makedirs(os.path.dirname(yol), exist_ok=True)
+    gecici = f"{yol}.{os.getpid()}"
+    json.dump(d, open(gecici, "w", encoding="utf-8"), default=float)
+    os.replace(gecici, yol)
     return d
 
 
