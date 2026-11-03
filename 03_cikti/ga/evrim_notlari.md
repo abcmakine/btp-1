@@ -28,3 +28,16 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   çıkmasına yol açıyor; kalabalık mesafesi yalnız aynı cephe içinde çalıştığından çeşitliliği korumaya yetmiyor.
 - Düzeltme (temel_tarama_3): çeşitlilik rezervi. Her nesilde nüfusun %30'u, seçilenlerden gen uzayında en uzak
   tasarımlara ayrılır (uygun olmasalar da); çocukların %30'u rezerv ebeveynlerden üretilir (yoksa turnuvada hep kaybeder).
+
+## temel_tarama_3 — çeşitlilik rezervi %30
+
+- 5. nesil: 15 geçerli, ihlal medyanı 0.27 (rezerv uygunsuz kaşifler taşıdığı için yüksek; beklenen). Nüfusun gen yayılımı
+  0.273 (rezerv çalışıyor; temel_tarama_2'de 0.026), ama geçerlilerin yayılımı 0.019: geçerliler hâlâ ilk uygun atanın
+  ailesi (Λo −11…−15°, Γ1 +14°, kıvrım ~43°, üst kuyruk ~144 mm; en iyi genel PI 0.40). Karar: henüz erken; rezervdeki
+  kaşiflerin kendi uygun bölgelerini bulması birkaç nesil ister ve ε 20. nesle kadar etkin. 10–15. nesilde geçerliler
+  hâlâ tek aileyse ikinci düzeltme: uygunluğa nişleme (geçerliler arasında gen uzayı kümelerine kontenjan).
+- 10. nesil — DURDURULDU: 45 geçerli, nüfus yayılımı 0.243 ama geçerlilerin yayılımı 0.031; hepsi hâlâ ilk atanın ailesi
+  (Λo −6…−14°, Γ1 13–15° sınırda, kıvrım 40–48°, üst kuyruk 129–148 mm). En iyi genel PI 0.40 → 0.445, yavaş.
+  Neden: rezervdeki kaşifler uygun bölgeye ulaşamadan uygun aile seçimin %70'ini dolduruyor.
+- Düzeltme (temel_tarama_4): temizleme ile nişleme (Pétrowski): sıralı adaylarda gen uzayında σ = 0.6 yarıçaplı her nişte
+  en çok 15 tasarım; fazlası yalnız yer kalırsa alınır. Rezerv (%30) sürüyor.

@@ -230,6 +230,32 @@ REZERV_ORAN = 0.3   # her nesilde nüfusun bu oranı, seçilenlerden gen uzayın
                     # gen yayılımı 0.026'ya çöktü, nüfus ilk bulunan uygun atanın tek ailesine döndü)
 
 
+NIS_SIGMA, NIS_K = 0.6, 15   # temizleme (Pétrowski): gen uzayında (0–1 ölçekli) σ yarıçaplı her nişte en çok K tasarım
+                             # (temel_tarama_3'te rezerv tek başına yetmedi: 10. nesilde geçerlilerin yayılımı 0.031)
+
+
+def temizleme(sira, X, n, sigma=NIS_SIGMA, k=NIS_K):
+    """Sıralı adaylardan (iyiden kötüye) n tane: her niş en çok k üye alır; fazlası temizlenir ve yalnız yer kalırsa
+    sıralarıyla eklenir. Tek bir ailenin nüfusu doldurmasını önler, açılan yerlere başka bölgelerin en iyileri girer."""
+    U = (np.asarray(X) - LO) / (HI - LO)
+    merkez, say, kazanan, temiz = [], [], [], []
+    for i in sira:
+        if merkez:
+            d = np.linalg.norm(U[merkez] - U[i], axis=1); c = int(np.argmin(d))
+            if d[c] < sigma:
+                if say[c] < k:
+                    say[c] += 1; kazanan.append(i)
+                else:
+                    temiz.append(i)
+                if len(kazanan) == n:
+                    break
+                continue
+        merkez.append(i); say.append(1); kazanan.append(i)
+        if len(kazanan) == n:
+            break
+    return np.array((kazanan + temiz)[:n], int)
+
+
 def cesitlilik_rezervi(secilen, X, n):
     """Seçilmeyenler arasından, seçilenlere (ve birbirine) gen uzayında en uzak n tasarım (maximin)."""
     U = (np.asarray(X) - LO) / (HI - LO)
@@ -431,7 +457,8 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             XA, ZA, DA = np.r_[X, Xc], np.r_[Z, Zc], D + Dc
             FA = np.r_[F, [amac(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
             n_rez = int(round(REZERV_ORAN * nufus))
-            s, _ = sec_hayatta(FA, np.where(VA <= e, 0.0, VA), nufus - n_rez, XA)
+            sira, _ = sec_hayatta(FA, np.where(VA <= e, 0.0, VA), len(FA), XA)   # tüm adaylar, iyiden kötüye
+            s = temizleme(list(sira), XA, nufus - n_rez)
             s = np.r_[s, cesitlilik_rezervi(list(s), XA, n_rez)].astype(int)
             X, Z, D, F, V = XA[s], ZA[s], [DA[i] for i in s], FA[s], VA[s]
             n_gec = int((V == 0).sum())
