@@ -49,7 +49,7 @@ def _norm(r):
 
 def cesitli_baslangic(ad, N, tohum=1):
     """En uzak nokta örneklemesiyle N tasarım: önce geçerliler, sonra ihlali en küçükler. (X, Z) dizileri."""
-    R = gi.oku(ad)
+    R = sum((gi.oku(a) for a in ad.split("+")), [])        # birden çok veri seti birleştirilebilir
     V = [r for r in R if r["gecerli"]]
     G = sorted([r for r in R if not r["gecerli"]], key=lambda r: r["ihlal"])
     havuz = V if len(V) >= N else V + G[:N - len(V)]

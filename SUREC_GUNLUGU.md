@@ -544,3 +544,17 @@ btp1/
 2. Küçük GA denemesi (24 birey × 3 nesil); C_nβ ≥ 0.03 ulaşılabilir mi bak; uzun koşu için süre tahminiyle kullanıcıya SOR (onaysız başlatma).
 3. Rapor: 4.3–4.4 ve 4.6'yı (çok Re kararı) yeni seçimle güncelle; 5.3'te spiral satırı "izlenir"; GA sonuçları bölümü.
 4. Eşikler ekip onayı bekliyor: SM %5–15, |elevon| ≤ 8°, C_nβ ≥ 0.03, stall payı 0.9, gen aralıkları.
+
+### 2026-11-03 (akşam): Kuyruk + uç kıvrımı, kütle kalibrasyonu, 0. neslin kurulma yöntemi
+- Koşu 1 (kuyruksuz, ayrı winglet) bulguları: wingletler 30–40 mm veterli ince çubuklar (uç yuvarlak olduğundan kök veteri küçük); dışa eğik winglet açıklığı 790 mm'nin üstüne taşıyordu; GA tek bir geçerli atadan türedi (0. nesilde 48'de 1 geçerli) → tüm sonuçlar aynı aile (gen yayılımı 0.29 → 0.02–0.1).
+- Değişiklikler (kullanıcı kararıyla):
+  - Ayrı winglet kaldırıldı; uç paneli dihedralı −5…60° yumuşak rampalı "uç kıvrımı" (açıklık içinde kalır); dik panelin gerçek alanı kütleye.
+  - Üst ve alt dikey kuyruk ayrı genlerle (h, c, λ, ok; h < 15 mm yok), AR ≤ 2, ortalama veter ≥ 40 mm.
+  - Kütle: kuyruklar ince plaka 300 g/m²; yapı yoğunluğu kuyruklu Chupito'ya kalibre (CG 239.5 mm, kılavuz 237 mm); kuyruklu Chupito modelde geçerli (SM %5.4, C_nβ 0.035) ve yeni referans.
+  - Burun balastı (≤ 40 g): batarya en öndeyken hedef SM'ye ulaşılamıyorsa; kütleye girer (dengesi zor tasarım elenmez, ağırlaşır).
+- 0. nesil neden böyle kuruluyor (KARAR, unutma):
+  - Düzgün rastgele örnekleme (LHS) uygun bölgeye neredeyse hiç düşmüyor (yeni uzayda ilk 348 tasarımda 0 geçerli; başlıca neden ulaşılamayan CG, sonra C_nβ ve iç hacim). Kısıtlar birlikte çok dar bir uygun bölge bırakıyor.
+  - GA'yı rastgele nüfusla başlatınca, Deb kısıt kuralı ilk bulunan geçerli tasarımın soyunun nüfusu ele geçirmesine yol açıyor (koşu 1'de olan) → erken yakınsama, tek tasarım ailesi.
+  - Bu yüzden 0. nesil iki aşamada kurulur: (1) düzgün tarama (uygunluk haritası: hangi gen hangi kısıtı belirliyor; rapor için), (2) çeşitlilik modunda uygunluk araması (geçerliler arasında yalnız gen uzayındaki uzaklık seçer; geçersizler ihlale göre) → uygun bölgenin farklı köşelerine yayılmış çok sayıda geçerli tasarım. 0. nesil bu havuzdan maximin (gen uzayında birbirine en uzak) seçilir.
+  - Asıl GA'da çeşitlilik korunur: kalabalık mesafesi amaç + gen uzayında, %10 göçmen, mutasyon 2/n.
+- Kullanıcı isteği: önce yalnız 0. nesli 100 üyeyle üret, EvaluationLogViewer ile aç (asıl GA sonra).

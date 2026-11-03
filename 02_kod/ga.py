@@ -232,14 +232,17 @@ def kaydet(yol, nesil, x, z, d):
 ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
               + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "Cnb",
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
-                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "ek_ihlal", "eps_uc",
+                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "ek_ihlal", "eps_uc", "balast_g",
                  "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",
                  "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm"])
 
 
-def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None):
-    """baslangic: uygun bölge taramasının adı; verilirse 0. nesil oradaki geçerli tasarımlardan gen uzayında
-    birbirine en uzak olanlardır ve göçmenler de o havuzdan gelir; verilmezse Latin hiperküp."""
+def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="performans"):
+    """baslangic: uygun bölge taramasının adı ('+' ile birden çok); verilirse 0. nesil oradaki geçerli tasarımlardan
+    gen uzayında birbirine en uzak olanlardır ve göçmenler de o havuzdan gelir; verilmezse Latin hiperküp.
+    mod = 'cesitlilik': uygunluk araması; geçerli tasarımların amaçları eşit sayılır, aralarında seçimi yalnız gen
+    uzayındaki uzaklık belirler (uygun bölgenin farklı köşelerine yayılmış geçerli tasarımlar); geçersizler ihlale göre."""
+    amac = (lambda d: np.zeros(4) if ihlal(d) == 0 else np.full(4, np.inf)) if mod == "cesitlilik" else amaclar
     os.makedirs(KLASOR, exist_ok=True)
     yol = os.path.join(KLASOR, ad + ".csv")
     if os.path.exists(yol):
@@ -262,7 +265,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None):
         for x, z, d in zip(X, Z, D):
             kaydet(yol, 0, x, z, d)
         X, Z = np.array(X), np.array(Z)
-        F = np.array([amaclar(d) for d in D]); V = np.array([ihlal(d) for d in D])
+        F = np.array([amac(d) for d in D]); V = np.array([ihlal(d) for d in D])
         for g in range(1, nesil + 1):
             rank, cephe = siralama(F, V)
             kd = np.zeros(len(F))
@@ -286,7 +289,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None):
             for x, z, d in zip(Xc, Zc, Dc):
                 kaydet(yol, g, x, z, d)
             XA, ZA, DA = np.r_[X, Xc], np.r_[Z, Zc], D + Dc
-            FA = np.r_[F, [amaclar(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
+            FA = np.r_[F, [amac(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
             s, _ = sec_hayatta(FA, VA, nufus, XA)
             X, Z, D, F, V = XA[s], ZA[s], [DA[i] for i in s], FA[s], VA[s]
             n_gec = int((V == 0).sum())
@@ -311,6 +314,7 @@ if __name__ == "__main__":
     ap.add_argument("--isci", type=int, default=6)
     ap.add_argument("--tohum", type=int, default=1)
     ap.add_argument("--ad", default="veri_seti")
-    ap.add_argument("--baslangic", help="uygun bölge taramasının adı (ör. tarama1)")
+    ap.add_argument("--baslangic", help="uygun bölge taramasının adı (ör. tarama1 ya da tarama1+cesit1)")
+    ap.add_argument("--mod", default="performans", choices=["performans", "cesitlilik"])
     a = ap.parse_args()
-    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic))
+    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod))

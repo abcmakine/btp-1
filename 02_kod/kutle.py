@@ -107,15 +107,38 @@ def kutle_ve_cg(P, kok_profil, elevon_x, ek=(), P_ch=None, rho=None):
     return {"kutle_g": m, "m_yapi_g": m_yapi, "yuva": yuva, "cg_aralik": cg, "_M0": M0, "_m": m}
 
 
-def cg_sec(K, xnp_mm, mac_mm):
-    """Hedef statik marja en yakın ulaşılabilir CG; SM_ARALIK dışında kalıyorsa gerçekleşemez."""
+BALAST_MAX = 40.0             # g: burun ağırlığı üst sınırı
+BALAST_X = 0.03               # balastın yeri (kök veterinin oranı, burunda)
+
+
+def cg_sec(K, xnp_mm, mac_mm, c0=None):
+    """Hedef statik marja en yakın ulaşılabilir CG (batarya konumu). Batarya en öndeyken bile CG hedefin
+    gerisindeyse burna balast eklenir (en fazla BALAST_MAX): önce hedef SM, olmazsa SM_ARALIK alt sınırı denenir.
+    Balast toplam kütleye girer. SM_ARALIK dışında kalıyorsa gerçekleşemez."""
     if K["cg_aralik"] is None:
-        return {"gecerli": False, "neden": "batarya sığmıyor"}
+        return {"gecerli": False, "neden": "batarya sığmıyor", "balast_g": 0.0}
     lo, hi = K["cg_aralik"]
+    m, M0 = K["_m"], K["_M0"]
     hedef = xnp_mm - SM_HEDEF * mac_mm
+    balast, xbal = 0.0, BALAST_X * (c0 if c0 else 0.0)
+    if hedef < lo and c0:
+        # batarya en önde (lo) iken: (lo·m + b·xbal) / (m + b) = x_istenen -> b
+        for x_ist in (hedef, xnp_mm - SM_ARALIK[0] * mac_mm):
+            b = m * (lo - x_ist) / max(x_ist - xbal, 1e-6)
+            if 0 < b <= BALAST_MAX:
+                balast = b
+                break
+        if balast:
+            lo_b = (lo * m + balast * xbal) / (m + balast)
+            x = max(lo_b, min(hedef, lo_b))
+            sm = (xnp_mm - x) / mac_mm
+            xb = (x * (m + balast) - M0 - balast * xbal) / SABIT["batarya"]
+            ok = SM_ARALIK[0] - 1e-9 <= sm <= SM_ARALIK[1] + 1e-9
+            return {"gecerli": ok, "x_cg_mm": x, "SM": sm, "batarya_x_mm": xb, "balast_g": balast,
+                    "neden": "" if ok else "CG çok geride (SM düşük)"}
     x = float(np.clip(hedef, lo, hi))
     sm = (xnp_mm - x) / mac_mm
     ok = SM_ARALIK[0] - 1e-9 <= sm <= SM_ARALIK[1] + 1e-9
-    xb = (x * K["_m"] - K["_M0"]) / SABIT["batarya"]
-    return {"gecerli": ok, "x_cg_mm": x, "SM": sm, "batarya_x_mm": xb,
+    xb = (x * m - M0) / SABIT["batarya"]
+    return {"gecerli": ok, "x_cg_mm": x, "SM": sm, "batarya_x_mm": xb, "balast_g": 0.0,
             "neden": "" if ok else ("CG çok geride (SM düşük)" if sm < SM_ARALIK[0] else "CG çok önde (SM yüksek)")}

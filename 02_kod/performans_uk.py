@@ -134,9 +134,12 @@ def degerlendir(P, K, ad="uk", klasor=None):
         return out
     _, d0 = oku(os.path.join(klasor, "st_0.txt"))
     xnp = d0("Xnp")
-    cg = kutle.cg_sec(Kt, xnp * 1000, b["MAC_m"] * 1000)
-    out.update({"kutle_g": Kt["kutle_g"], "S_m2": S, "AR": o["AR"], "MAC_mm": o["MAC_mm"], "Xnp_mm": xnp * 1000,
-                "SM": cg.get("SM", np.nan), "CL_seyir": cl_seyir})
+    cg = kutle.cg_sec(Kt, xnp * 1000, b["MAC_m"] * 1000, c0=P["c0"])
+    if cg.get("balast_g", 0) > 0:                           # burun ağırlığı: toplam kütle ve seyir C_L'si artar
+        W += cg["balast_g"] / 1000 * G
+        cl_seyir = 2 * W / (RHO * au.V_SEYIR**2 * S)
+    out.update({"kutle_g": W / G * 1000, "S_m2": S, "AR": o["AR"], "MAC_mm": o["MAC_mm"], "Xnp_mm": xnp * 1000,
+                "SM": cg.get("SM", np.nan), "CL_seyir": cl_seyir, "balast_g": cg.get("balast_g", 0.0)})
     if not cg["gecerli"]:
         out["neden"].append("CG: " + cg["neden"])
         return out

@@ -96,6 +96,7 @@ def yuzeyler(P, K):
 
 
 GORUNUS = {"üstten": (90, -90), "önden": (0, 90), "eğik": (35, 65)}     # burun +y yönünde
+YANDAN = (0, 0)                                                            # sağ yandan, burun sağda
 
 
 def ciz_eksen(ax, parcalar, gorunus, renk="#7fa7cf"):
@@ -106,18 +107,19 @@ def ciz_eksen(ax, parcalar, gorunus, renk="#7fa7cf"):
     mn, mx = tum.min(0), tum.max(0)
     ax.set_box_aspect(mx - mn + 1e-6)
     ax.set_xlim(mn[0], mx[0]); ax.set_ylim(mn[1], mx[1]); ax.set_zlim(mn[2], mx[2])
-    ax.view_init(*GORUNUS[gorunus]); ax.set_proj_type("ortho")
+    ax.view_init(*(YANDAN if gorunus == "yandan" else GORUNUS[gorunus])); ax.set_proj_type("ortho")
     ax.set_axis_off()
 
 
-def ciz(tasarimlar, yol, baslik=""):
-    """tasarimlar: [(etiket, P, K, renk)]; her satır bir tasarım, sütunlar üstten / önden / eğik."""
-    n = len(tasarimlar)
-    fig = plt.figure(figsize=(15, 3.6 * n))
+def ciz(tasarimlar, yol, baslik="", gorunusler=tuple(GORUNUS)):
+    """tasarimlar: [(etiket, P, K, renk)]; her satır bir tasarım, sütunlar görünüşler (üstten / önden / eğik /
+    yandan)."""
+    n = len(tasarimlar); m = len(gorunusler)
+    fig = plt.figure(figsize=(5 * m, 3.6 * n))
     for i, (et, P, K, renk) in enumerate(tasarimlar):
         parca = yuzeyler(P, K)
-        for j, g in enumerate(GORUNUS):
-            ax = fig.add_subplot(n, 3, 3 * i + j + 1, projection="3d")
+        for j, g in enumerate(gorunusler):
+            ax = fig.add_subplot(n, m, m * i + j + 1, projection="3d")
             ciz_eksen(ax, parca, g, renk)
             ax.text2D(0.5, 0.98, g, transform=ax.transAxes, ha="center", fontsize=9, color="0.4")
             if j == 0:
