@@ -157,7 +157,6 @@ class EvaluationLogViewer(tk.Tk):
         self.karsilastir = tk.BooleanVar(value=True)
         ttk.Checkbutton(ust2, text="Chupito ile karşılaştır", variable=self.karsilastir,
                         command=lambda: self.goster(self.secili)).pack(side="left")
-        self.bilgi = tk.Text(f, height=3, font=("Consolas", 9), wrap="word"); self.bilgi.pack(fill="x")
         bol = ttk.PanedWindow(f, orient="horizontal"); bol.pack(fill="both", expand=True)
         sol_t = ttk.Frame(bol); bol.add(sol_t, weight=2)
         self.ozellik = ttk.Treeview(sol_t, columns=("deger", "chupito", "fark"), show="tree headings")
@@ -377,7 +376,6 @@ class EvaluationLogViewer(tk.Tk):
                if "w_h" in r else
                ("kuyruk üst: " + "  ".join(f"{k} {r['u_' + k]:.3g}" for k in ga.KUYRUK_ADLAR)
                 + " | alt: " + "  ".join(f"{k} {r['a_' + k]:.3g}" for k in ga.KUYRUK_ADLAR))]
-        self.bilgi.delete("1.0", "end"); self.bilgi.insert("1.0", "\n".join(sat[:3]))
         self.ozellik_doldur(r)
         if self.agac.exists(str(satir)) and self.agac.selection() != (str(satir),):
             self._sessiz = True; self.agac.selection_set(str(satir)); self.agac.see(str(satir))
