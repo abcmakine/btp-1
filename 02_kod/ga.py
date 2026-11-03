@@ -295,7 +295,7 @@ def _durum_yaz(ad, g, X, Z, F, V, rng, ayar):
 
 
 def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="performans", devam=False,
-             nesil0=None):
+             nesil0=None, chupito=True):
     """baslangic: uygun bölge taramasının adı ('+' ile birden çok); verilirse 0. nesil oradaki geçerli tasarımlardan
     gen uzayında birbirine en uzak olanlardır ve göçmenler de o havuzdan gelir; verilmezse Latin hiperküp.
     nesil0: hazır bir 0. nesil kaydı (ör. nesil0_100); verilirse 0. nesil doğrudan o kayıttaki tasarımlardır.
@@ -306,7 +306,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     amac = (lambda d: np.zeros(4) if ihlal(d) == 0 else np.full(4, np.inf)) if mod == "cesitlilik" else amaclar
     os.makedirs(KLASOR, exist_ok=True)
     yol = os.path.join(KLASOR, ad + ".csv")
-    ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0,
+    ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
@@ -342,8 +342,10 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
         Xh, Zh = uygun_bolge.cesitli_baslangic(baslangic, 10**6, tohum)   # tüm geçerliler (yetmezse en az ihlalliler)
         goc_havuz = (Xh, Zh)
     else:
-        X = [x0] + list(qmc.scale(qmc.LatinHypercube(d=len(LO), seed=tohum).random(nufus - 1), LO, HI))
-        Z = [z0] + [np.array([rng.integers(0, len(k[1])) for k in KESIKLI]) for _ in range(nufus - 1)]
+        # tamamen rastgele başlangıç; chupito=False iken Chupito nüfusa konmaz (tek uygun ata nüfusu ele geçirmesin)
+        n_r = nufus - 1 if chupito else nufus
+        X = ([x0] if chupito else []) + list(qmc.scale(qmc.LatinHypercube(d=len(LO), seed=tohum).random(n_r), LO, HI))
+        Z = ([z0] if chupito else []) + [np.array([rng.integers(0, len(k[1])) for k in KESIKLI]) for _ in range(n_r)]
     t0 = time.time()
     with ProcessPoolExecutor(isci) as ex:
         D = list(ex.map(_degerlendir, zip(X, Z)))
@@ -414,9 +416,11 @@ if __name__ == "__main__":
     ap.add_argument("--devam", action="store_true", help="<ad>_durum.json'dan --nesil kadar daha ilerle")
     ap.add_argument("--mutasyon", type=float, help="gen başına mutasyon olasılığı = MUTASYON_K / n (varsayılan 2)")
     ap.add_argument("--goc", type=float, help="her nesilde göçmen oranı (varsayılan 0.10)")
+    ap.add_argument("--chupitosuz", action="store_true", help="rastgele 0. nesle Chupito konmaz")
     a = ap.parse_args()
     if a.mutasyon is not None:
         MUTASYON_K = a.mutasyon
     if a.goc is not None:
         GOC_ORAN = a.goc
-    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0))
+    print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
+                   not a.chupitosuz))
