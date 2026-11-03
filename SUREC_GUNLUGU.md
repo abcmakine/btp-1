@@ -574,3 +574,5 @@ btp1/
   - havuz5: 272 tasarımın 136'sı geçerli (elenen: 116 seyir elevonu, 17 işletme bölgesi, 3 CG). 0. nesil (nesil0_100) havuz5'ten maximin: 1061–1313 g, t 181–258 dk, R 172–252 km, V_s 10.2–13.7, R_min 11.3–20.3; gen yayılımı 0.25.
   - Havuz değerlendirmesi artık her sonucu geldikçe kayda yazar; EvaluationLogViewer `--canli` (5 s yenileme, kayıt yokken bekler).
   - Açık: motor+pervane 63 g ve ESC 25 g Chupito değerleri; 1.2 kg ve 6S için gözden geçirilmeli. Elevon sınırı (8°) ağır uçakta uygun bölgeyi daraltıyor.
+- Seyir noktası her tasarımın kendi (L/D)max noktası (sabit 15.3 m/s yerine): Chupito karşılığı 19.5 m/s = 70 km/h (üreticinin ~70 km/h seyri), elevon −2.6°. Motor+pervane 70 g, ESC 30 g (6S). Balast kaldırıldı (kullanıcı: denge yalnız bataryayla, ölü ağırlık yok); Chupito SM %5.2.
+- havuz6: 238/272 geçerli (17 CG, 14 işletme bölgesi, 3 C_nβ); 0. nesil havuz6'dan, gen yayılımı 0.26. EvaluationLogViewer donması giderildi (değişmeyen kayıt yeniden çizilmez, yalnız görünen sekme, seçim gecikmesi, seçim korunur).

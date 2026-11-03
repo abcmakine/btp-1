@@ -45,6 +45,10 @@ class EvaluationLogViewer(tk.Tk):
         self.geometry("1500x900")
         self.ref = gi.ref_degerler()
         self.R, self.secili, self.pareto_set = [], None, set()
+        self._imza = None                 # (koşu, dosya boyu, değişme zamanı): kayıt değişmediyse yeniden çizilmez
+        self._kirli = set()               # yeniden çizilmeyi bekleyen sekmeler (yalnız görünen sekme çizilir)
+        self._bekleyen = None             # seçim gecikmesi (ok tuşlarıyla gezerken her satırda 3B çizmemek için)
+        self._sessiz = False              # tablo yeniden kurulurken seçim olayını yok say
         self._arayuz()
         kosular = self._kosular()
         if canli and ad:                                  # kayıt henüz oluşmamış olabilir: dosya gelince dolar
@@ -60,10 +64,10 @@ class EvaluationLogViewer(tk.Tk):
         ust = ttk.Frame(self, padding=4); ust.pack(fill="x")
         ttk.Label(ust, text="koşu").pack(side="left")
         self.kosu = ttk.Combobox(ust, values=self._kosular(), width=18, state="readonly")
-        self.kosu.pack(side="left", padx=4); self.kosu.bind("<<ComboboxSelected>>", lambda e: self.yukle())
-        ttk.Button(ust, text="yenile", command=self.yukle).pack(side="left")
+        self.kosu.pack(side="left", padx=4); self.kosu.bind("<<ComboboxSelected>>", lambda e: self.yukle(zorla=True))
+        ttk.Button(ust, text="yenile", command=lambda: self.yukle(zorla=True)).pack(side="left")
         self.oto = tk.BooleanVar(value=False)
-        ttk.Checkbutton(ust, text="otomatik yenile (30 s)", variable=self.oto, command=self._oto).pack(side="left", padx=8)
+        ttk.Checkbutton(ust, text="otomatik yenile", variable=self.oto, command=self._oto).pack(side="left", padx=8)
         ttk.Label(ust, text="senaryo").pack(side="left", padx=(16, 2))
         self.senaryo = ttk.Combobox(ust, values=list(pu.SENARYO), width=8, state="readonly")
         self.senaryo.set("sure"); self.senaryo.pack(side="left"); self.senaryo.bind("<<ComboboxSelected>>", lambda e: self.tablo())
@@ -87,7 +91,8 @@ class EvaluationLogViewer(tk.Tk):
         self.agac.bind("<<TreeviewSelect>>", self._agac_secim)
         self.agac.tag_configure("gecersiz", foreground="#999")
 
-        sag = ttk.Notebook(govde); govde.add(sag, weight=3)
+        sag = ttk.Notebook(govde); govde.add(sag, weight=3); self.defter = sag
+        sag.bind("<<NotebookTabChanged>>", lambda e: self._ciz_gorunen())
         self.sekme = {}
         for ad in ("Tasarım", "Amaç uzayı", "İlerleme", "Genler"):
             f = ttk.Frame(sag); sag.add(f, text=ad); self.sekme[ad] = f
@@ -124,14 +129,21 @@ class EvaluationLogViewer(tk.Tk):
                       if f.endswith(".csv") and not f.endswith(("_dogrulama.csv",)) and "duman" not in f)
 
     # ---------- veri ----------
-    def yukle(self):
+    def yukle(self, zorla=False):
         ad = self.kosu.get()
         if not ad:
             return
         self.kosu["values"] = self._kosular()
-        if not os.path.exists(os.path.join(gi.KLASOR, ad + ".csv")):
+        yol = os.path.join(gi.KLASOR, ad + ".csv")
+        if not os.path.exists(yol):
             self.durum.config(text=f"{ad}: kayıt bekleniyor…")
             return
+        st = os.stat(yol); imza = (ad, st.st_size, st.st_mtime)
+        if imza == self._imza and not zorla:
+            return
+        if self._imza is None or self._imza[0] != ad:
+            self.secili = None
+        self._imza = imza
         self.R = gi.oku(ad)
         if not self.R:
             return
@@ -148,9 +160,18 @@ class EvaluationLogViewer(tk.Tk):
         bitti = os.path.exists(os.path.join(gi.KLASOR, ad + "_son_nufus.json"))
         self.durum.config(text=f"{ad}: {len(self.R)} tasarım, {len(V)} geçerli, Pareto {len(self.pareto_set)}, "
                                f"son nesil {G[-1] if G else '-'}{'' if bitti else ' (sürüyor)'}")
-        self.tablo(); self.amac_ciz(); self.ilerleme_ciz(); self.genler_ciz()
+        self.tablo()
+        self._kirli |= {"Amaç uzayı", "İlerleme", "Genler"}
         if self.secili is None and V:
             self.goster(max(V, key=lambda r: gi.pi_hesap(r, self.ref, pu.SENARYO[self.senaryo.get()]))["satir"])
+        self._ciz_gorunen()
+
+    def _ciz_gorunen(self):
+        """Yalnız görünen sekmeyi çizer; diğerleri sekme açılınca çizilir (canlı izlemede arayüz kilitlenmesin)."""
+        ad = self.defter.tab(self.defter.select(), "text")
+        if ad in self._kirli and self.R:
+            self._kirli.discard(ad)
+            {"Amaç uzayı": self.amac_ciz, "İlerleme": self.ilerleme_ciz, "Genler": self.genler_ciz}[ad]()
 
     def _oto(self):
         if self.oto.get():
@@ -158,7 +179,7 @@ class EvaluationLogViewer(tk.Tk):
 
     def _oto_tur(self):
         if self.oto.get():
-            self.yukle(); self.after(YENILEME_MS, self._oto_tur)
+            self.yukle(); self.after(YENILEME_MS, self._oto_tur)      # kayıt değişmediyse yukle hemen döner
 
     def _satirlar(self):
         s = self.suzgec.get(); n = self.nesil.get()
@@ -179,6 +200,8 @@ class EvaluationLogViewer(tk.Tk):
         anahtar = anahtar or getattr(self, "_sira", ("PI", True))[0]
         ters = ters if anahtar != "PI" or ters else getattr(self, "_sira", ("PI", True))[1]
         L = sorted(L, key=lambda r: (r.get(anahtar) if isinstance(r.get(anahtar), (int, float)) else -1e9), reverse=ters)
+        ust = self.agac.yview()[0]
+        self._sessiz = True
         self.agac.delete(*self.agac.get_children())
         bic = lambda v, n=2: f"{v:.{n}f}" if isinstance(v, float) and np.isfinite(v) else ""
         for r in L[:3000]:
@@ -187,6 +210,10 @@ class EvaluationLogViewer(tk.Tk):
                 bic(r.get("menzil_km"), 1), bic(r.get("Vs")), bic(r.get("Rmin")), bic(r.get("Cnb"), 3),
                 bic(r.get("SM", 0) * 100 if isinstance(r.get("SM"), float) else None, 1), bic(r.get("kutle_g"), 0),
                 r.get("neden", "")))
+        if self.secili is not None and self.agac.exists(str(self.secili)):
+            self.agac.selection_set(str(self.secili))
+        self.agac.yview_moveto(ust)
+        self.after_idle(lambda: setattr(self, "_sessiz", False))
 
     def _sirala(self, k):
         eski = getattr(self, "_sira", (None, True))
@@ -195,8 +222,11 @@ class EvaluationLogViewer(tk.Tk):
 
     def _agac_secim(self, _):
         s = self.agac.selection()
-        if s:
-            self.goster(int(s[0]))
+        if self._sessiz or not s or int(s[0]) == self.secili:
+            return
+        if self._bekleyen:
+            self.after_cancel(self._bekleyen)
+        self._bekleyen = self.after(250, lambda: self.goster(int(s[0])))
 
     def _nokta_secim(self, e):
         satirlar = getattr(e.artist, "satirlar", None)
@@ -205,20 +235,22 @@ class EvaluationLogViewer(tk.Tk):
 
     # ---------- çizimler ----------
     def goster(self, satir):
+        self._bekleyen = None
         if satir is None or not self.R:
             return
         self.secili = satir
         r = self.R[satir]
         P, K = t3.satirdan(r)
         self.fig_t.clear()
-        T = [(r, P, K, "#2f6fb0")]
+        T = [(t3.yuzeyler(P, K), "#2f6fb0")]                # yüzeyler tasarım başına bir kez
         if self.karsilastir.get():
-            T.append((None, pu.au.chupito_param(), pu.au.KESIT_CHUPITO, "0.75"))
+            if not hasattr(self, "_ch_parca"):
+                self._ch_parca = t3.yuzeyler(pu.au.chupito_param(), pu.au.KESIT_CHUPITO)
+            T.append((self._ch_parca, "0.75"))
         for j, g in enumerate(t3.GORUNUS):
             ax = self.fig_t.add_subplot(2, 2, j + 1 if j < 2 else 3, projection="3d") if j < 2 else \
                 self.fig_t.add_subplot(2, 2, (3, 4), projection="3d")
-            for k, (_, P_, K_, renk) in enumerate(T):
-                parca = t3.yuzeyler(P_, K_)
+            for k, (parca, renk) in enumerate(T):
                 if k == 0:
                     t3.ciz_eksen(ax, parca, g, renk)
                 else:                                         # Chupito: tel kafes, aynı eksenlerde
@@ -226,7 +258,10 @@ class EvaluationLogViewer(tk.Tk):
                         ax.plot_wireframe(Y, -X, Z + (0 if g != "önden" else 0), color=renk, lw=0.4,
                                           rstride=4, cstride=8)
             ax.set_title(g, fontsize=9)
-        self.fig_t.tight_layout(); self.can_t.draw()
+        self.fig_t.subplots_adjust(left=0.02, right=0.98, bottom=0.02, top=0.95, wspace=0.05, hspace=0.1)
+        self.can_t.draw_idle()
+        self._kirli |= {"Amaç uzayı", "Genler"}           # seçili tasarım işareti
+        self._ciz_gorunen()
         bic = lambda k, n=2: f"{r[k]:.{n}f}" if isinstance(r.get(k), float) else "–"
         sat = [f"satır {satir}, nesil {int(r['nesil'])}, {'GEÇERLİ' if r['gecerli'] else 'GEÇERSİZ: ' + str(r['neden'])}"
                + ("  [Pareto]" if satir in self.pareto_set else ""),
@@ -248,6 +283,9 @@ class EvaluationLogViewer(tk.Tk):
                ("kuyruk üst: " + "  ".join(f"{k} {r['u_' + k]:.3g}" for k in ga.KUYRUK_ADLAR)
                 + " | alt: " + "  ".join(f"{k} {r['a_' + k]:.3g}" for k in ga.KUYRUK_ADLAR))]
         self.bilgi.delete("1.0", "end"); self.bilgi.insert("1.0", "\n".join(sat))
+        if self.agac.exists(str(satir)) and self.agac.selection() != (str(satir),):
+            self._sessiz = True; self.agac.selection_set(str(satir)); self.agac.see(str(satir))
+            self.after_idle(lambda: setattr(self, "_sessiz", False))
 
     def amac_ciz(self):
         self.fig_a.clear()
@@ -271,7 +309,7 @@ class EvaluationLogViewer(tk.Tk):
             ax.plot(self.R[self.secili][kx], self.R[self.secili][ky], "o", ms=14, mfc="none", mec="C3", mew=2,
                     label="seçili")
         ax.set_xlabel(self.ex.get()); ax.set_ylabel(self.ey.get()); ax.grid(alpha=0.3); ax.legend(fontsize=8)
-        self.can_a.draw()
+        self.can_a.draw_idle()
 
     def ilerleme_ciz(self):
         self.fig_i.clear()
@@ -293,7 +331,7 @@ class EvaluationLogViewer(tk.Tk):
             a.axhline(1, color="k", lw=0.8, ls=":"); a.set_title("en iyi / Chupito"); a.legend(fontsize=8)
         for a in ax.flat:
             a.grid(alpha=0.3); a.set_xlabel("nesil")
-        self.fig_i.tight_layout(); self.can_i.draw()
+        self.fig_i.tight_layout(); self.can_i.draw_idle()
 
     def genler_ciz(self):
         self.fig_g.clear()
@@ -313,7 +351,8 @@ class EvaluationLogViewer(tk.Tk):
             a.axis("off")
         self.fig_g.suptitle("genler (aralığa göre 0–1; mavi bant nüfusun %10–90'ı, kırmızı çizgi seçili tasarım)",
                             fontsize=9)
-        self.fig_g.tight_layout(); self.can_g.draw()
+        self.fig_g.subplots_adjust(left=0.04, right=0.98, bottom=0.04, top=0.92, wspace=0.3, hspace=0.6)
+        self.can_g.draw_idle()
 
 
 if __name__ == "__main__":

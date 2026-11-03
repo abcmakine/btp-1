@@ -22,7 +22,9 @@ import ucan_kanat_param as uk
 from profil_tara import VT, oku
 
 SABIT = {                     # g
-    "kamera_verici": 25.0, "motor_pervane": 63.0, "esc": 25.0, "alici_kablo": 28.0, "servo": 18.0,
+    "kamera_verici": 25.0, "alici_kablo": 28.0, "servo": 18.0,
+    "motor_pervane": 70.0,    # 6S, ~1.2 kg: 2807/2808 sınıfı ~1300 kV motor + 7" pervane + montaj (itki/ağırlık ≥ 1)
+    "esc": 30.0,              # 6S, 35–40 A, BEC'li
 }
 # Seyir (dayanıklılık) bataryası: 6S1P 21700 Li-ion, 5000 mAh hücre (~70 g/hücre) + kablo/kılıf/konnektör ~20 g.
 # Yassı paket: 2 hücre boyuna (x) × 3 hücre yan yana -> 145 × 65 × 24 mm; uçan kanadın geniş ve alçak merkez
@@ -116,7 +118,7 @@ def kutle_ve_cg(P, kok_profil, elevon_x, ek=(), P_ch=None, rho=None):
     return {"kutle_g": m, "m_yapi_g": m_yapi, "yuva": yuva, "cg_aralik": cg, "_M0": M0, "_m": m}
 
 
-BALAST_MAX = 40.0             # g: burun ağırlığı üst sınırı
+BALAST_MAX = 0.0              # g: ölü ağırlık (burun balastı) YOK (kullanıcı kararı); denge yalnız batarya konumuyla
 BALAST_X = 0.03               # balastın yeri (kök veterinin oranı, burunda)
 
 

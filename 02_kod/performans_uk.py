@@ -152,10 +152,6 @@ def degerlendir(P, K, ad="uk", klasor=None):
     if any(n is None for n in N):
         out["neden"].append("AVL tarama")
         return out
-    i_s = cls.index(round(cl_seyir, 4))
-    rs = R[i_s]
-    out.update({"Cnb": rs["Cnb"], "Clb": rs["Clb"], "spiral": rs["spiral"], "elevon_seyir": rs["elevon"],
-                "LD_seyir": N[i_s]["CL"] / N[i_s]["CD"], "e_seyir": None})
     cl = np.array([n["CL"] for n in N]); cd = np.array([n["CD"] for n in N])
     kr = np.array([n["kritik"] for n in N]); el = np.array([n["elevon"] for n in N])
     # C_L,max: kritik oran 1 (taramanın ötesindeyse son iki noktadan doğrusal uzatma, en fazla 1.5)
@@ -181,6 +177,16 @@ def degerlendir(P, K, ad="uk", klasor=None):
     out.update({"t_dk": t, "menzil_km": Rng, "Vs": Vs, "Rmin": Rmin, "CLmax": clmax, "Emax": Emax, "LDmax": LDmax,
                 "CL_Emax": float(q[E.argmax()]), "CL_LDmax": float(q[LD.argmax()]),
                 "elevon_aralik": [float(el[islet].min()), float(el[islet].max())]})
+    # seyir noktası = tasarımın kendi en iyi menzil noktası ((L/D)max'taki C_L); hız kanat yükünden çıkar. Sabit bir
+    # seyir hızı (Chupito'nun 650 g'daki 15.3 m/s'i) ağır tasarımları yüksek C_L'de, aşırı elevonla uçurur.
+    cs = float(q[LD.argmax()])
+    def ara(k):
+        v = [r.get(k) for r in R]
+        return None if any(x is None for x in v) else float(np.interp(cs, cl, v))
+    rs = {"Cnb": ara("Cnb"), "Clb": ara("Clb"), "elevon": float(np.interp(cs, cl, el))}
+    out.update({"CL_seyir": cs, "V_seyir": float(np.sqrt(2 * W / (RHO * S * cs))), "Cnb": rs["Cnb"],
+                "Clb": rs["Clb"], "spiral": ara("spiral"), "elevon_seyir": rs["elevon"], "LD_seyir": LDmax,
+                "e_seyir": None})
     # kısıtlar
     if rs["Cnb"] is None or rs["Cnb"] < CNB_MIN:
         out["neden"].append(f"C_nβ < {CNB_MIN}")

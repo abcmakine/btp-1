@@ -310,7 +310,8 @@ def ek_satirlari(P, K):
     return L
 
 
-V_SEYIR = 15.3                     # m/s, Chupito seyir hızı (55 km/h)
+V_SEYIR = 15.3                     # m/s, Chupito seyir hızı (55 km/h); yalnız nötr nokta çözümü için başlangıç C_L'si
+                                   # (performans_uk seyri tasarımın kendi (L/D)max noktasında alır)
 _P_CH = None
 
 
