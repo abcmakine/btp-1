@@ -413,7 +413,7 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)
                   for j, k in enumerate(["-t", "-R", "Vs", "Rmin"])}
             _durum_yaz(ad, g, X, Z, F, V, rng, ayar)
-            print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, ε {e:.3f}, ihlal medyanı {np.median(V):.3f}, "
+            print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, eps {e:.3f}, ihlal medyanı {np.median(V):.3f}, "
                   f"en iyiler {en}, {time.time()-t0:.0f} s", flush=True)
             if IZLE:
                 try:                                       # izleme panoları (03_cikti/ga/izleme_<ad>/), her nesil
