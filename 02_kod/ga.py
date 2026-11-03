@@ -329,7 +329,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     x0, z0 = chupito_genleri()
     if nesil0:
         import ga_izle
-        R0 = ga_izle.oku(nesil0)
+        R0 = [r for r in ga_izle.oku(nesil0) if r["gecerli"]]          # yalnız geçerli tasarımlar
         X = [np.clip(np.array([r[k] for k, _ in SUREKLI], float), LO, HI) for r in R0][:nufus]
         Z = [np.array([KESIKLI[i][1].index(r[KESIKLI[i][0]]) for i in range(len(KESIKLI))]) for r in R0][:nufus]
         if baslangic:

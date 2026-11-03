@@ -9,6 +9,7 @@
 Kullanım: py -3.12 uygun_bolge.py --n 1200 --isci 6 [--ad tarama1] ; py -3.12 uygun_bolge.py --analiz --ad tarama1
 """
 import argparse
+from collections import Counter
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -217,6 +218,43 @@ def genis_tohum(kaynak, ad, n=240, genler=("c0", "ck", "lam"), isci=6, tohum=5):
         for x, z, d in zip(X, Z, ex.map(ga._degerlendir, zip(X, Z), chunksize=1)):
             ga.kaydet(yol, 0, x, z, d); D.append(d)
     return sum(bool(d.get("gecerli")) for d in D), len(D)
+
+
+def _on_eleme(xz):
+    """AVL'siz geometrik kısıtlar (planform geçerliliği, boy, iç hacim): bunlara takılan tasarım hiç değerlendirilmez."""
+    P, K = ga.coz(*xz)
+    if not uk.gecerli(P):
+        return "geometri"
+    if pu.au.boy(P, K) > pu.au.boy_max():
+        return "boy"
+    if not pu.au.hacim_kisit(P, K)["saglar"]:
+        return "iç hacim"
+    return ""
+
+
+def rastgele_nesil0(N=100, ad="nesil0_rastgele", isci=6, parti=600, tohum=31, en_cok=40000):
+    """Tamamen rastgele 0. nesil: tüm gen uzayından (sürekli genler LHS, profiller rastgele) parti parti örnekleyip
+    N geçerli tasarım birikene kadar değerlendirir; hiçbir havuz ya da önceki koşu kullanılmaz. Geometrik kısıtlara
+    takılanlar AVL'ye gönderilmeden elenir (sayıları günlüğe yazılır). Değerlendirilen tüm tasarımlar kayda girer."""
+    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    if os.path.exists(yol):
+        os.remove(yol)
+    rng = np.random.default_rng(tohum)
+    gecerli, denenen, elenen, t0 = 0, 0, Counter(), time.time()
+    with ProcessPoolExecutor(isci) as ex:
+        while gecerli < N and denenen < en_cok:
+            X = qmc.scale(qmc.LatinHypercube(d=len(ga.LO), seed=int(rng.integers(1 << 30))).random(parti), ga.LO, ga.HI)
+            Z = [np.array([rng.integers(0, len(k[1])) for k in ga.KESIKLI]) for _ in range(parti)]
+            on = list(ex.map(_on_eleme, zip(X, Z), chunksize=20))
+            denenen += parti
+            elenen.update(o for o in on if o)
+            aday = [(x, z) for x, z, o in zip(X, Z, on) if not o]
+            for (x, z), d in zip(aday, ex.map(ga._degerlendir, aday, chunksize=1)):
+                ga.kaydet(yol, 0, x, z, d)
+                gecerli += bool(d.get("gecerli"))
+            print(f"denenen {denenen}, ön elemede {sum(elenen.values())} {dict(elenen)}, değerlendirilen "
+                  f"{denenen - sum(elenen.values())}, geçerli {gecerli}, {time.time()-t0:.0f} s", flush=True)
+    return gecerli, denenen
 
 
 def clb_kisiti_uygula(ad):
