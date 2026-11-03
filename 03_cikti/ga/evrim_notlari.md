@@ -15,3 +15,16 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   Yani küçük/ince kuyruk ve ince gövdeyle sürükleme kazanıp yön kararlılığından ve hacimden ödün verdi.
 - Düzeltme (temel_tarama_2): ε0 en çok 0.1 (EPS_MAX), ε koşunun %20'sinde sıfır (EPS_ORAN 0.2); ε0 kontrol noktasına
   yazılır, ε ve nüfusun ihlal medyanı her nesil günlüğe basılır.
+
+## temel_tarama_2 — DURDURULDU (5. nesil), erken yakınsama (tek ata)
+
+- Kurulum: ε0 ≤ 0.1, koşunun %20'sinde sıfır; aynı rastgele başlangıç (tohum 21).
+- Olumlu: ε doğru çalıştı. 5. nesilde nüfusun 38'i geçerli, ihlal medyanı 0.009 (temel_tarama_1'de 16. nesilde 0 geçerli).
+- Sorun: nüfus tek aileye çöktü; gen yayılımı 0.026 (düzgün dağılım 0.29). En iyi 10'un hepsi 1. nesilde bulunan ilk
+  uygun atanın soyundan: ileri ok (Λo −5…−14°), martı (+14/−2/+9°), 43° kıvrım, 140–150 mm üst kuyruk. Aile sınırlara
+  dayandı (üst kuyruk 150 mm, ilk panel dihedralı 15°, kırılma burulması 3°): ileri okta C_nβ için kuyruğu en büyüğe
+  zorluyor. Performans Chupito'nun çok gerisinde (en iyi genel PI 0.41, Chupito 0.55).
+- Neden: göçsüz ve rastgele başlangıçta kısıtlı baskınlık (ε ile bile) ilk uygun soyun geri kalan her şeyin üstüne
+  çıkmasına yol açıyor; kalabalık mesafesi yalnız aynı cephe içinde çalıştığından çeşitliliği korumaya yetmiyor.
+- Düzeltme (temel_tarama_3): çeşitlilik rezervi. Her nesilde nüfusun %30'u, seçilenlerden gen uzayında en uzak
+  tasarımlara ayrılır (uygun olmasalar da); çocukların %30'u rezerv ebeveynlerden üretilir (yoksa turnuvada hep kaybeder).

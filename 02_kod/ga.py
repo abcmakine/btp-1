@@ -225,6 +225,25 @@ def sec_hayatta(F, V, N, X=None):
     return np.array(secilen), rank
 
 
+REZERV_ORAN = 0.3   # her nesilde nüfusun bu oranı, seçilenlerden gen uzayında en uzak tasarımlara ayrılır (uygun
+                    # olmasalar da): tek bir uygun atanın nüfusu ele geçirmesini önler (temel_tarama_2'de 5. nesilde
+                    # gen yayılımı 0.026'ya çöktü, nüfus ilk bulunan uygun atanın tek ailesine döndü)
+
+
+def cesitlilik_rezervi(secilen, X, n):
+    """Seçilmeyenler arasından, seçilenlere (ve birbirine) gen uzayında en uzak n tasarım (maximin)."""
+    U = (np.asarray(X) - LO) / (HI - LO)
+    kalan = [i for i in range(len(U)) if i not in set(secilen)]
+    if not kalan or n <= 0:
+        return []
+    d = np.min(np.linalg.norm(U[kalan][:, None, :] - U[list(secilen)][None, :, :], axis=2), axis=1)
+    rez = []
+    for _ in range(min(n, len(kalan))):
+        j = int(np.argmax(d)); rez.append(kalan[j]); d[j] = -1
+        d = np.minimum(d, np.linalg.norm(U[kalan] - U[kalan[j]], axis=1)); d[[kalan.index(r) for r in rez]] = -1
+    return rez
+
+
 def turnuva(rank, kd, rng):
     i, j = rng.integers(0, len(rank), 2)
     if rank[i] != rank[j]:
@@ -390,7 +409,11 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
                 kd[f] = kalabalik_ortak(F, X, f)
             Xc, Zc = [], []
             while len(Xc) < nufus:
-                a, b = turnuva(rank, kd, rng), turnuva(rank, kd, rng)
+                n_r = int(round(REZERV_ORAN * nufus)) if g > 1 else 0   # son n_r üye çeşitlilik rezervi
+                if n_r and rng.random() < REZERV_ORAN:                 # rezerv de ürer (yoksa turnuvada hep kaybeder)
+                    a, b = (int(v) for v in rng.integers(len(X) - n_r, len(X), 2))
+                else:
+                    a, b = turnuva(rank, kd, rng), turnuva(rank, kd, rng)
                 c1, c2 = sbx(X[a], X[b], rng)
                 Xc += [mutasyon(c1, rng), mutasyon(c2, rng)]
                 Zc += [kesikli_cocuk(Z[a], Z[b], rng), kesikli_cocuk(Z[b], Z[a], rng)]
@@ -407,7 +430,9 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
                 kaydet(yol, g, x, z, d)
             XA, ZA, DA = np.r_[X, Xc], np.r_[Z, Zc], D + Dc
             FA = np.r_[F, [amac(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
-            s, _ = sec_hayatta(FA, np.where(VA <= e, 0.0, VA), nufus, XA)
+            n_rez = int(round(REZERV_ORAN * nufus))
+            s, _ = sec_hayatta(FA, np.where(VA <= e, 0.0, VA), nufus - n_rez, XA)
+            s = np.r_[s, cesitlilik_rezervi(list(s), XA, n_rez)].astype(int)
             X, Z, D, F, V = XA[s], ZA[s], [DA[i] for i in s], FA[s], VA[s]
             n_gec = int((V == 0).sum())
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)

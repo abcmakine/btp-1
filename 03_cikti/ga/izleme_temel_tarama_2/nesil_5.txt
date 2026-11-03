@@ -1,0 +1,38 @@
+temel_tarama_2 — nesil 5 (birikimli 46 geçerli), genel PI'ya göre en iyi 10
+Chupito: süre 137.9 dk, menzil 127.2 km, V_s 11.87, R_min 15.24; genel PI 0.550
+
+ #     PI   süre menzil   V_s R_min kütle      S   AR   Λo     Γ1/Γ2/Γ3 kıvr üst k alt k  profiller
+ 1  0.410  124.3  116.3 13.43 19.51  1194  0.159  3.9   -6  +14/ -2/ +8   43   141    34  naca23015/mh46/cal4014l/m6
+ 2  0.402  123.3  116.8 13.55 19.85  1195  0.159  3.9   -7  +14/ -1/+10   43   145    34  naca23015/mh46/cal4014l/m6
+ 3  0.402  123.4  117.0 13.56 19.89  1194  0.159  3.9   -7  +14/ -1/+10   43   145    34  naca23015/mh46/cal4014l/m6
+ 4  0.400  121.8  115.7 13.49 19.68  1195  0.159  3.9   -7  +14/ -2/ +9   43   143    34  naca23015/mh46/cal4014l/vr15
+ 5  0.398  121.9  115.3 13.51 19.75  1194  0.159  3.9   -9  +14/ -2/ +9   43   143    34  naca23018/mh46/cal4014l/oa213
+ 6  0.394  114.8  113.3 13.21 18.88  1194  0.159  3.9   -5  +14/ -2/ +9   43   141    34  naca23015/s5020/rc10n1/vr15
+ 7  0.392  123.9  115.4 13.71 20.32  1190  0.158  4.0  -12  +14/ -2/+11   44   150    33  goe683/mh46/mh60/vr15
+ 8  0.390  123.5  114.4 13.69 20.28  1191  0.158  4.0  -12  +14/ -2/ +9   44   150    33  goe683/mh46/oa212/vr15
+ 9  0.389  126.3  118.8 13.99 21.15  1193  0.158  3.9  -12  +14/ -3/ +7   44   139    34  goe683/mh46/mh60/vr15
+10  0.386  116.8  115.9 13.54 19.83  1192  0.158  3.9  -12  +14/ -3/ +7   44   143    34  naca23015/mh46/mh60/vr15
+
+Baskın özellikler (en iyi 10'un medyanı, geçerli nüfusta yüzdelik; <20 ya da >80 seçilim gösterir):
+  süre dk                en iyi 10:   123.371   nüfus:   102.844   yüzdelik   89 ▲
+  elevon °               en iyi 10:    -3.989   nüfus:    -6.133   yüzdelik   89 ▲
+  seyir W                en iyi 10:    49.870   nüfus:    54.051   yüzdelik   13 ▼
+  menzil km              en iyi 10:   115.791   nüfus:   110.721   yüzdelik   87 ▲
+  (L/D)max               en iyi 10:    11.674   nüfus:    11.119   yüzdelik   87 ▲
+  lam                    en iyi 10:     0.370   nüfus:     0.367   yüzdelik   86 ▲
+  burulma1               en iyi 10:     3.000   nüfus:     2.743   yüzdelik   85 ▲
+  Lo                     en iyi 10:    -8.295   nüfus:   -11.415   yüzdelik   83 ▲
+  seyir km/h             en iyi 10:    62.860   nüfus:    65.691   yüzdelik   20 ▼
+  ck                     en iyi 10:   185.421   nüfus:   185.245   yüzdelik   79 ▲
+  yt_f                   en iyi 10:     0.843   nüfus:     0.855   yüzdelik   23 ▼
+  eps                    en iyi 10:     0.538   nüfus:     0.537   yüzdelik   75 ▲
+  yk                     en iyi 10:   110.401   nüfus:   112.144   yüzdelik   26 ▼
+  kütle g                en iyi 10:  1193.701   nüfus:  1197.507   yüzdelik   26 ▼
+
+Sınıra dayanan genler: burulma1 üst sınırda (3), dihedral2 üst sınırda (15), u_h üst sınırda (150), u_lam üst sınırda (1.0), a_lam üst sınırda (1.0)
+  profil_kok: naca23015 ×6, goe683 ×3, naca23018 ×1
+  profil_kirilma: mh46 ×9, s5020 ×1
+  profil_ucbas: cal4014l ×5, mh60 ×3, rc10n1 ×1, oa212 ×1
+  profil_uc: vr15 ×6, m6 ×3, oa213 ×1
+  yön kararlılığı: üst kuyruk 10/10, uç kıvrımı ≥ 25° 10/10
+  önden biçim: martı ×10
