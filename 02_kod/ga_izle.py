@@ -184,7 +184,100 @@ def genler(R, cikti):
     fig.tight_layout(); fig.savefig(os.path.join(cikti, "genler.png"), dpi=100); plt.close(fig)
 
 
-def ciz(ad="veri_seti"):
+def _sureler(ad):
+    """GA günlüğünden nesil sonu süreleri (s): 'nesil g/N: ..., T s'."""
+    import re
+    yol = os.path.join(KLASOR, ad + "_log.txt")
+    if not os.path.exists(yol):
+        return {}
+    return {int(m.group(1)): float(m.group(2)) for m in
+            re.finditer(r"nesil (\d+)/\d+:.*?, (\d+) s", open(yol, encoding="utf-8", errors="replace").read())}
+
+
+def _kimlik(r):
+    return (f"S {r['S_m2']:.3f} AR {r['AR']:.2f} Λo {r['Lo']:+.0f}° wl {r['w_h']:.0f} mm "
+            f"{r['profil_kok']}/{r['profil_kirilma']}/{r['profil_uc']} {r['kutle_g']:.0f} g")
+
+
+def nesil_kaydi(R, ref, cikti, ad):
+    """Nesil başına tek satır: değerlendirme, geçerlilik, ihlal, birikimli en iyiler, Pareto boyu, senaryo PI'ları."""
+    import performans_uk as pu
+    sure = _sureler(ad)
+    G = sorted({int(r["nesil"]) for r in R})
+    sat = []
+    for g in G:
+        bu = [r for r in R if r["nesil"] == g]
+        V = [r for r in R if r["nesil"] <= g and r["gecerli"]]
+        s = {"nesil": g, "degerlendirme": sum(r["nesil"] <= g for r in R), "gecerli_yuzde": 100 * np.mean(
+             [r["gecerli"] for r in bu]), "ihlal_ort": float(np.mean([r["ihlal"] for r in bu])),
+             "sure_s": sure.get(g, "")}
+        if V:
+            F = np.array([[-r["t_dk"], -r["menzil_km"], r["Vs"], r["Rmin"]] for r in V])
+            s.update({"t_en_iyi": max(r["t_dk"] for r in V), "menzil_en_iyi": max(r["menzil_km"] for r in V),
+                      "Vs_en_iyi": min(r["Vs"] for r in V), "Rmin_en_iyi": min(r["Rmin"] for r in V),
+                      "pareto": len(pareto(F))})
+            for sen, w in pu.SENARYO.items():
+                b = max(V, key=lambda r: pi_hesap(r, ref, w))
+                s[f"PI_{sen}"] = pi_hesap(b, ref, w)
+                s[f"en_iyi_{sen}"] = _kimlik(b)
+        sat.append(s)
+    alanlar = []
+    for s in sat:
+        alanlar += [k for k in s if k not in alanlar]
+    with open(os.path.join(cikti, "nesil_kaydi.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, alanlar)
+        w.writeheader(); w.writerows(sat)
+    return sat
+
+
+def html_sayfa(R, ref, sat, cikti, ad, bitti=False):
+    """Kendini yenileyen izleme sayfası: özet, nesil kaydı, senaryo başına en iyiler, panolar."""
+    import time
+    import performans_uk as pu
+    damga = int(time.time())
+    son = sat[-1] if sat else {}
+    V = [r for r in R if r["gecerli"]]
+    f = lambda v, n=2: f"{v:.{n}f}" if isinstance(v, (int, float)) and v != "" else ("–" if v in ("", None) else v)
+    bas = ["nesil", "değerl.", "geçerli %", "ihlal ort.", "süre (dk)", "menzil (km)", "V_s (m/s)", "R_min (m)",
+           "Pareto", "PI süre", "PI menzil", "PI irtifa", "PI dönüş", "geçen (s)"]
+    satirlar = "".join(
+        "<tr>" + "".join(f"<td>{c}</td>" for c in (
+            s["nesil"], s["degerlendirme"], f(s["gecerli_yuzde"], 0), f(s["ihlal_ort"]), f(s.get("t_en_iyi", ""), 1),
+            f(s.get("menzil_en_iyi", ""), 1), f(s.get("Vs_en_iyi", "")), f(s.get("Rmin_en_iyi", "")),
+            s.get("pareto", "–"), f(s.get("PI_sure", "")), f(s.get("PI_menzil", "")), f(s.get("PI_irtifa", "")),
+            f(s.get("PI_donus", "")), f(s["sure_s"], 0))) + "</tr>" for s in reversed(sat))
+    eniyi = ""
+    if V:
+        for sen, w in pu.SENARYO.items():
+            b = max(V, key=lambda r: pi_hesap(r, ref, w))
+            eniyi += (f"<tr><td>{sen}</td><td>{pi_hesap(b, ref, w):.3f}</td><td>{pi_hesap(ref, ref, w):.3f}</td>"
+                      f"<td>{b['t_dk']:.1f}</td>"
+                      f"<td>{b['menzil_km']:.1f}</td><td>{b['Vs']:.2f}</td><td>{b['Rmin']:.2f}</td>"
+                      f"<td>{b['SM']*100:.1f}</td><td>{b['Cnb']:.3f}</td><td>{_kimlik(b)}</td>"
+                      f"<td>{int(b['nesil'])}</td></tr>")
+    yenile = "" if bitti else '<meta http-equiv="refresh" content="30">'
+    durum = "(bitti)" if bitti else "(sürüyor; sayfa 30 saniyede bir yenilenir)"
+    html = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8">{yenile}
+<title>GA izleme: {ad}</title><style>
+body{{font-family:system-ui,sans-serif;margin:16px;background:#fafafa;color:#222}}
+table{{border-collapse:collapse;font-size:13px;margin:8px 0 20px}}td,th{{border:1px solid #ccc;padding:3px 7px;text-align:right}}
+th{{background:#eee}}td:last-child{{text-align:left}}img{{max-width:100%;border:1px solid #ddd;margin:6px 0;background:#fff}}
+.ozet span{{display:inline-block;margin-right:24px}}</style></head><body>
+<h2>GA izleme: {ad} {durum}</h2>
+<p class="ozet"><span>son güncelleme: {time.strftime('%H:%M:%S')}</span><span>nesil: {son.get('nesil', 0)}</span>
+<span>değerlendirme: {len(R)}</span><span>geçerli: {len(V)}</span>
+<span>Chupito: {ref['t_dk']:.1f} dk, {ref['menzil_km']:.1f} km, V_s {ref['Vs']:.2f} m/s, R_min {ref['Rmin']:.2f} m</span></p>
+<h3>Senaryo başına güncel en iyi</h3>
+<table><tr><th>senaryo</th><th>PI</th><th>Chupito PI</th><th>süre (dk)</th><th>menzil (km)</th><th>V_s</th><th>R_min</th><th>SM %</th>
+<th>C_nβ</th><th>tasarım</th><th>nesil</th></tr>{eniyi}</table>
+<img src="ilerleme.png?{damga}"><img src="planformlar.png?{damga}"><img src="amac_uzayi.png?{damga}">
+<h3>Nesil kaydı (en yeni üstte; en iyiler birikimli)</h3>
+<table><tr>{''.join(f'<th>{b}</th>' for b in bas)}</tr>{satirlar}</table>
+<img src="genler.png?{damga}"></body></html>"""
+    open(os.path.join(cikti, "izleme.html"), "w", encoding="utf-8").write(html)
+
+
+def ciz(ad="veri_seti", bitti=False):
     cikti = os.path.join(KLASOR, f"izleme_{ad}")
     os.makedirs(cikti, exist_ok=True)
     R = oku(ad)
@@ -198,10 +291,32 @@ def ciz(ad="veri_seti"):
         genler(R, cikti)
     except Exception as e:
         print("izleme: genler", e)
+    try:
+        html_sayfa(R, ref, nesil_kaydi(R, ref, cikti, ad), cikti, ad, bitti)
+    except Exception as e:
+        print("izleme: kayıt/sayfa", e)
     return cikti
+
+
+def izle(ad, aralik=60):
+    """GA koşarken veri setini düzenli okuyup kayıt ve sayfayı yeniler; koşu bitince (son nüfus dosyası) durur."""
+    import time
+    son = os.path.join(KLASOR, ad + "_son_nufus.json")
+    while True:
+        bitti = os.path.exists(son)
+        ciz(ad, bitti)
+        print(time.strftime("%H:%M:%S"), "güncellendi", flush=True)
+        if bitti:
+            return
+        time.sleep(aralik)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ad", default="veri_seti")
-    print(ciz(ap.parse_args().ad))
+    ap.add_argument("--izle", action="store_true", help="koşu bitene kadar dakikada bir güncelle")
+    a = ap.parse_args()
+    if a.izle:
+        izle(a.ad)
+    else:
+        print(ciz(a.ad, bitti=os.path.exists(os.path.join(KLASOR, a.ad + "_son_nufus.json"))))
