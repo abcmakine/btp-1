@@ -21,11 +21,12 @@ from scipy.stats import qmc
 
 import ga
 import ga_izle as gi
+import performans_uk as pu
 import ucan_kanat_param as uk
 
 KISITLAR = [("CG", "ulaşılamayan CG / SM"), ("iç hacim", "iç hacim"), ("C_nβ", "yön kararlılığı"),
             ("işletme", "stall payı / elevon"), ("seyirde elevon", "seyir elevonu"), ("AR >", "ek yüzey AR"),
-            ("veteri <", "ek yüzey veteri"), ("geometri", "geometri"), ("C_lβ", "C_lβ"), ("boy >", "boy ≤ 1.2 Chupito"),
+            ("veteri <", "ek yüzey veteri"), ("geometri", "geometri"), ("C_lβ ≥", "C_lβ ≥ 0"), ("aşırı yatış", "C_lβ < −0.15"), ("boy >", "boy ≤ 1.2 Chupito"),
             ("pervane", "pervane boşluğu")]
 
 
@@ -216,6 +217,31 @@ def genis_tohum(kaynak, ad, n=240, genler=("c0", "ck", "lam"), isci=6, tohum=5):
         for x, z, d in zip(X, Z, ex.map(ga._degerlendir, zip(X, Z), chunksize=1)):
             ga.kaydet(yol, 0, x, z, d); D.append(d)
     return sum(bool(d.get("gecerli")) for d in D), len(D)
+
+
+def clb_kisiti_uygula(ad):
+    """Sonradan eklenen C_lβ ≥ CLB_MIN kısıtını mevcut kayda uygular (C_lβ değerleri kayıtta olduğundan sonuç yeniden
+    değerlendirmeyle aynıdır): ihlal edenler geçersiz sayılır, nedeni ve ihlal derecesi eklenir."""
+    import csv
+    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    R = list(csv.DictReader(open(yol, encoding="utf-8")))
+    alan = list(R[0].keys())
+    n = 0
+    for r in R:
+        try:
+            clb = float(r.get("Clb") or "nan")
+        except ValueError:
+            continue
+        if np.isfinite(clb) and clb < pu.CLB_MIN:
+            neden = f"C_lβ < {pu.CLB_MIN} (aşırı yatış kararlılığı)"
+            if neden not in r["neden"]:
+                n += r["gecerli"] == "True"
+                r["gecerli"] = "False"
+                r["neden"] = "; ".join(x for x in (r["neden"], neden) if x)
+                r["ihlal"] = f"{float(r['ihlal'] or 0) + (pu.CLB_MIN - clb) / abs(pu.CLB_MIN):.4f}"
+    with open(yol, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, alan); w.writeheader(); w.writerows(R)
+    return n
 
 
 def havuz_yenile(kaynak="havuz6", ad="havuz7", isci=6):

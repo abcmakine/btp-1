@@ -37,6 +37,8 @@ CL_TARAMA = (0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95)
 KRITIK_ISLETME = 0.9           # işletme noktalarında en yüklü şeridin c_l / c_l,max sınırı (stall payı)
 ELEVON_MAX = 8.0               # derece, trim elevonu sınırı
 CNB_MIN = au.CNB_MIN           # 1/rad
+CLB_MIN = -0.15                # 1/rad: aşırı yatış kararlılığı sınırı (Chupito −0.017'nin ~10 katı); güçlü uç kıvrımı ve
+                               # polihedral C_nβ'yi sağlarken C_lβ'yi aşırı büyütür: yatışta sert, Dutch roll'a yatkın
 N_YUK = 3.0                    # dönüş yük faktörü
 E_BATARYA = kutle.BATARYA["enerji_Wh"] * kutle.BATARYA["kullanilabilir"]   # Wh, 6S1P 21700 Li-ion seyir bataryası
 # Kalibrasyon (gerçek uçuş verisine göre; ideal model süre/menzili ~2–2.5 kat iyimser veriyordu):
@@ -204,6 +206,8 @@ def degerlendir(P, K, ad="uk", klasor=None):
         out["neden"].append(f"C_nβ < {CNB_MIN}")
     if rs["Clb"] is None or rs["Clb"] >= 0:
         out["neden"].append("C_lβ ≥ 0")
+    elif rs["Clb"] < CLB_MIN:
+        out["neden"].append(f"C_lβ < {CLB_MIN} (aşırı yatış kararlılığı)")
     # spiral modu kısıt değil, izlenir: AVL viskoz sapma sönümlemesini (profil sürüklemesinin C_nr katkısı) içermez,
     # kuyruksuz kanatta C_nr'yi küçük bulur ve ölçütü kararsız yöne kaydırır
     if abs(rs["elevon"]) > ELEVON_MAX:

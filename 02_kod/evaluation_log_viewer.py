@@ -75,7 +75,7 @@ KISIT = [   # (etiket, değer, eşik metni, sağlanıyor mu)
     ("statik marj %5–15", lambda r: r.get("SM", np.nan) * 100, "5–15 %", lambda v: 5 - 1e-6 <= v <= 15 + 1e-6),
     ("|seyir elevonu| ≤ 8°", lambda r: abs(r.get("elevon_seyir", np.nan)), "≤ 8°", lambda v: v <= 8),
     ("C_nβ ≥ 0.03", lambda r: r.get("Cnb", np.nan), "≥ 0.03", lambda v: v >= 0.03),
-    ("C_lβ < 0", lambda r: r.get("Clb", np.nan), "< 0", lambda v: v < 0),
+    ("−0.15 ≤ C_lβ < 0", lambda r: r.get("Clb", np.nan), "−0.15…0", lambda v: pu.CLB_MIN <= v < 0),
     ("iç hacim ≥ %85", lambda r: 100 * min(r.get("hacim_oran", np.nan), r.get("kalinlik_oran", np.nan)), "≥ 85 %",
      lambda v: v >= 85),
     ("boy ≤ 1.2 × Chupito", lambda r: r.get("boy_mm", np.nan), "≤ 608 mm", lambda v: v <= pu.au.boy_max() + 1e-6),
