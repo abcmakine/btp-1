@@ -566,3 +566,11 @@ btp1/
   - Yapı yoğunluğu bataryasız 650 g'a kalibre: 3198 g/m² (eskisi 2011).
   - Kuyruklu Chupito (yeni referans, GA çözünürlüğü): 945 g, kanat yükü 62 g/dm², SM %8 balastsız, seyir elevonu −6.5°, t 182 dk, R 169 km, V_s 10.9 m/s, R_min 12.8 m.
 - Havuz (havuz2+havuz3) yeni modelle yeniden değerlendirildi → havuz4; 0. nesil buradan yeniden seçilecek.
+- Kullanıcı kararı (aynı gece): batarya 6S 5 Ah Li-ion; "garanti olsun" diye yapıya ve bağlantılara pay:
+  - Batarya 6S1P 21700 (5000 mAh hücre), 440 g, 108 Wh (%85 kullanılabilir = 91.8 Wh); yassı paket 145×65×24 mm (2 hücre boyuna × 3 yan yana).
+  - Yapı (kanat + kuyruk) Chupito kalibrasyonunun %10 üstü (YAPI_PAY = 1.10 → 3518 g/m²); bağlantılar (yüksek akım kabloları, konnektör, montaj) +30 g, kök veterinin %50'sinde.
+  - Chupito karşılığı: 1169 g, kanat yükü 77 g/dm², SM %5.9 (uzun paket CG'yi daha öne alamıyor), balastsız, elevon −5.7°, t 234 dk, R 238 km, V_s 12.0 m/s, R_min 15.6 m.
+  - Havuz yeniden → havuz5.
+  - havuz5: 272 tasarımın 136'sı geçerli (elenen: 116 seyir elevonu, 17 işletme bölgesi, 3 CG). 0. nesil (nesil0_100) havuz5'ten maximin: 1061–1313 g, t 181–258 dk, R 172–252 km, V_s 10.2–13.7, R_min 11.3–20.3; gen yayılımı 0.25.
+  - Havuz değerlendirmesi artık her sonucu geldikçe kayda yazar; EvaluationLogViewer `--canli` (5 s yenileme, kayıt yokken bekler).
+  - Açık: motor+pervane 63 g ve ESC 25 g Chupito değerleri; 1.2 kg ve 6S için gözden geçirilmeli. Elevon sınırı (8°) ağır uçakta uygun bölgeyi daraltıyor.

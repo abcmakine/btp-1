@@ -8,7 +8,7 @@ Sekmeler:
   İlerleme    : nesil başına geçerli oranı, kısıt ihlali ve birikimli en iyi senaryo değerleri
   Genler      : genlerin nesil başına medyanı ve %10–90 bandı (aralığa göre 0–1)
 Sol panel: koşu seçimi, süzgeçler (nesil, yalnız geçerli / Pareto), senaryo (PI sütunu), tasarım tablosu (sütun
-başlığına tıklayınca sıralanır). Otomatik yenileme açıkken koşan bir GA'nın kaydı 30 s'de bir yeniden okunur.
+başlığına tıklayınca sıralanır). Otomatik yenileme açıkken koşan bir GA'nın kaydı 30 s'de bir (--canli ile 5 s'de bir) yeniden okunur.
 
 Kullanım: py -3.12 evaluation_log_viewer.py [--ad kosu1]
 """
@@ -39,7 +39,7 @@ YENILEME_MS = 30000
 
 
 class EvaluationLogViewer(tk.Tk):
-    def __init__(self, ad=None):
+    def __init__(self, ad=None, canli=False):
         super().__init__()
         self.title("EvaluationLogViewer")
         self.geometry("1500x900")
@@ -47,7 +47,11 @@ class EvaluationLogViewer(tk.Tk):
         self.R, self.secili, self.pareto_set = [], None, set()
         self._arayuz()
         kosular = self._kosular()
-        if kosular:
+        if canli and ad:                                  # kayıt henüz oluşmamış olabilir: dosya gelince dolar
+            global YENILEME_MS
+            YENILEME_MS = 5000
+            self.kosu.set(ad); self.oto.set(True); self.yukle(); self._oto()
+        elif kosular:
             self.kosu.set(ad if ad in kosular else kosular[-1])
             self.yukle()
 
@@ -124,7 +128,13 @@ class EvaluationLogViewer(tk.Tk):
         ad = self.kosu.get()
         if not ad:
             return
+        self.kosu["values"] = self._kosular()
+        if not os.path.exists(os.path.join(gi.KLASOR, ad + ".csv")):
+            self.durum.config(text=f"{ad}: kayıt bekleniyor…")
+            return
         self.R = gi.oku(ad)
+        if not self.R:
+            return
         self.ref = gi.ref_degerler(self.R)
         for i, r in enumerate(self.R):
             r["satir"] = i
@@ -309,9 +319,10 @@ class EvaluationLogViewer(tk.Tk):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ad")
+    ap.add_argument("--canli", action="store_true", help="kayıt yazılırken 5 s'de bir yenile")
     ap.add_argument("--dene", action="store_true", help="arayüzü kurup kapat (test)")
     a = ap.parse_args()
-    app = EvaluationLogViewer(a.ad)
+    app = EvaluationLogViewer(a.ad, a.canli)
     if a.dene:
         app.update(); app.after(1500, app.destroy)
     app.mainloop()

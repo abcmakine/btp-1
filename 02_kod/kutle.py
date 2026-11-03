@@ -24,11 +24,16 @@ from profil_tara import VT, oku
 SABIT = {                     # g
     "kamera_verici": 25.0, "motor_pervane": 63.0, "esc": 25.0, "alici_kablo": 28.0, "servo": 18.0,
 }
-# Seyir (dayanıklılık) bataryası: 4S1P 21700 Li-ion (4 × 4500 mAh hücre, ~70 g/hücre + kablo/kılıf), 2×2 paket.
-# LiPo'ya göre ~1.5 kat enerji yoğunluğu; AtomRC Dolphin gibi seyir kanatlarının kullandığı paket. Chupito'nun
-# resmi batarya yuvası (50×50×150 mm, ≤ 270 g) bunu sığdırır; kütle sınırı biraz aşılır (bilerek: seyir yükü).
-BATARYA = {"boy": 75.0, "en": 43.0, "yukseklik": 43.0, "pay": 5.0,       # mm
-           "kutle": 295.0, "enerji_Wh": 14.4 * 4.5, "kullanilabilir": 0.85}
+# Seyir (dayanıklılık) bataryası: 6S1P 21700 Li-ion, 5000 mAh hücre (~70 g/hücre) + kablo/kılıf/konnektör ~20 g.
+# Yassı paket: 2 hücre boyuna (x) × 3 hücre yan yana -> 145 × 65 × 24 mm; uçan kanadın geniş ve alçak merkez
+# gövdesine uygun. LiPo'ya göre ~1.5 kat enerji yoğunluğu.
+BATARYA = {"boy": 145.0, "en": 65.0, "yukseklik": 24.0, "pay": 5.0,      # mm
+           "kutle": 440.0, "enerji_Wh": 21.6 * 5.0, "kullanilabilir": 0.85}
+# Güvenlik payları (kullanıcı kararı, "garanti olsun"): yapı Chupito kalibrasyonundan %10 ağır (kiriş/takviye,
+# yapıştırıcı, kaplama; ağır bataryayı taşıyan yuva ve iniş darbesi), bağlantılar ayrıca 30 g (yüksek akım kabloları,
+# XT60/XT90, vida/menteşe/montaj parçaları); bağlantı kütlesi merkez gövdede (kök veterinin %50'si).
+YAPI_PAY = 1.10
+BAGLANTI = 30.0                # g
 KUTLE_CHUPITO = 650.0          # g, BATARYASIZ (boş) uçuşa hazır kütle: yapı + elektronik
 MOTOR_ARKA = 15.0              # mm, motor+pervane CG'si kök firarının arkasında
 RHO_EK = 300.0                 # g/m²: %9 kalın profilli hafif köpük kuyruk (EPP ~30 kg/m³ × 0.68·t + kaplama/takviye);
@@ -86,7 +91,7 @@ def alan_yogunlugu(P_ch, ek_ch=()):
     S, _ = _alan_merkezi(P_ch)
     ince = sum(e[0] * (e[3] if len(e) > 3 else 1.0) for e in ek_ch if not (len(e) > 2 and e[2]))
     kanat = sum(e[0] for e in ek_ch if len(e) > 2 and e[2])
-    return (KUTLE_CHUPITO - sum(SABIT.values()) - RHO_EK * ince) / (S + kanat)
+    return YAPI_PAY * (KUTLE_CHUPITO - sum(SABIT.values()) - RHO_EK * ince) / (S + kanat)
 
 
 def kutle_ve_cg(P, kok_profil, elevon_x, ek=(), P_ch=None, rho=None):
@@ -98,9 +103,9 @@ def kutle_ve_cg(P, kok_profil, elevon_x, ek=(), P_ch=None, rho=None):
     c0 = P["c0"]
     parca = [(SABIT["kamera_verici"], 0.06 * c0), (SABIT["motor_pervane"], c0 + MOTOR_ARKA),
              (SABIT["esc"], 0.80 * c0), (SABIT["alici_kablo"], 0.35 * c0), (SABIT["servo"], elevon_x),
-             (m_yapi, x_yapi)]
+             (BAGLANTI, 0.50 * c0), (m_yapi, x_yapi)]
     for e in ek:                                         # (alan, x[, kanat yapısı mı[, kalınlık çarpanı]])
-        m_e = (rho if len(e) > 2 and e[2] else RHO_EK * (e[3] if len(e) > 3 else 1.0)) * e[0]
+        m_e = (rho if len(e) > 2 and e[2] else YAPI_PAY * RHO_EK * (e[3] if len(e) > 3 else 1.0)) * e[0]
         parca.append((m_e, e[1])); m_yapi += m_e
     m0 = sum(m for m, _ in parca); M0 = sum(m * x for m, x in parca)
     m = m0 + BATARYA["kutle"]

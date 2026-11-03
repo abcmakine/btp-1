@@ -202,8 +202,8 @@ def havuz_yenile(kaynak, ad, isci=6):
     yol = os.path.join(ga.KLASOR, ad + ".csv")
     if os.path.exists(yol):
         os.remove(yol)
-    with ProcessPoolExecutor(isci) as ex:
-        D = list(ex.map(ga._degerlendir, zip(X, Z), chunksize=4))
-    for x, z, d in zip(X, Z, D):
-        ga.kaydet(yol, 0, x, z, d)
+    D = []
+    with ProcessPoolExecutor(isci) as ex:                   # her sonuç geldikçe kayda (EvaluationLogViewer canlı izler)
+        for x, z, d in zip(X, Z, ex.map(ga._degerlendir, zip(X, Z), chunksize=1)):
+            ga.kaydet(yol, 0, x, z, d); D.append(d)
     return sum(bool(d.get("gecerli")) for d in D), len(D)
