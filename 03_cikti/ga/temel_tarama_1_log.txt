@@ -1,0 +1,17 @@
+nesil 0: geçerli 0/100, 4 s
+nesil 1/100: geçerli 1/100, en iyiler {'-t': -98.14565282396046, '-R': -108.68475774663213, 'Vs': 13.319007518282742, 'Rmin': 19.18010507195542}, 4 s
+nesil 2/100: geçerli 2/100, en iyiler {'-t': -113.68584700830839, '-R': -112.12875773251483, 'Vs': 13.319007518282742, 'Rmin': 19.18010507195542}, 145 s
+nesil 3/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 284 s
+nesil 4/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 422 s
+nesil 5/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 552 s
+nesil 6/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 673 s
+nesil 7/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 793 s
+nesil 8/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 924 s
+nesil 9/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 1043 s
+nesil 10/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 1157 s
+nesil 11/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 1273 s
+nesil 12/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 1397 s
+nesil 13/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 1517 s
+nesil 14/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 1638 s
+nesil 15/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 1758 s
+nesil 16/100: geçerli 0/100, en iyiler {'-t': None, '-R': None, 'Vs': None, 'Rmin': None}, 1879 s

@@ -316,6 +316,8 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
         F, V = np.array(S["F"], float), np.array(S["V"], float)
         rng.bit_generator.state = S["rng"]
         baslangic = baslangic or S["ayar"].get("baslangic")
+        if "eps0" in S["ayar"]:
+            ayar["eps0"] = S["ayar"]["eps0"]
         if baslangic:
             import uygun_bolge
             goc_havuz = uygun_bolge.cesitli_baslangic(baslangic, 10**6, tohum)
@@ -359,17 +361,19 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     return yol
 
 
-EPS_ORAN = 0.5      # ε-kısıt: ε, koşunun bu oranında sıfıra iner (sonrası kesin Deb kuralı)
+EPS_ORAN = 0.2      # ε-kısıt: ε, koşunun bu oranında sıfıra iner (sonrası kesin Deb kuralı)
+EPS_MAX = 0.1       # ε'nin üst sınırı (normalize ihlal; ~%10 kısıt aşımı). temel_tarama_1'de sınırsız ε (~1) GA'nın
+                    # C_nβ, iç hacim ve kuyruk biçimi kısıtlarını kalıcı olarak gevşetmesine yol açtı (16 nesilde 0 geçerli)
 
 
 def _eps(V, g, g_son):
     """ε-kısıt yöntemi (Takahama ve Sakai): ihlali ε'nin altındaki tasarımlar seçimde uygun sayılır ve performansıyla
-    yarışır; ε, 0. nesildeki ihlallerin %20'lik değerinden başlayıp koşunun EPS_ORAN'ında sıfıra iner. Uygun tasarım
+    yarışır; ε, 0. nesildeki ihlallerin %20'lik değerinden (en çok EPS_MAX) başlayıp koşunun EPS_ORAN'ında sıfıra iner. Uygun tasarım
     nadirken rastgele ilk bulunan zayıf uygun atanın nüfusu ele geçirmesini önler; iyi ama sınıra yakın tasarımlar
     uygun bölgeye doğru evrilebilir. Kayıttaki ihlal değişmez."""
     if not hasattr(_eps, "e0"):
         v = V[(V > 0) & np.isfinite(V)]
-        _eps.e0 = float(np.percentile(v, 20)) if len(v) else 0.0
+        _eps.e0 = min(EPS_MAX, float(np.percentile(v, 20))) if len(v) else 0.0
     tc = max(1.0, EPS_ORAN * g_son)
     return _eps.e0 * max(0.0, 1 - g / tc) ** 2
 
@@ -377,7 +381,9 @@ def _eps(V, g, g_son):
 def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0):
     if True:
         for g in range(g0 + 1, g0 + nesil + 1):
-            e = _eps(V, g, g0 + nesil)
+            if "eps0" in ayar:
+                _eps.e0 = ayar["eps0"]                     # devam: ε programı kontrol noktasından
+            e = _eps(V, g, g0 + nesil); ayar["eps0"] = _eps.e0
             rank, cephe = siralama(F, np.where(V <= e, 0.0, V))
             kd = np.zeros(len(F))
             for f in cephe:
@@ -407,7 +413,8 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)
                   for j, k in enumerate(["-t", "-R", "Vs", "Rmin"])}
             _durum_yaz(ad, g, X, Z, F, V, rng, ayar)
-            print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, en iyiler {en}, {time.time()-t0:.0f} s", flush=True)
+            print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, ε {e:.3f}, ihlal medyanı {np.median(V):.3f}, "
+                  f"en iyiler {en}, {time.time()-t0:.0f} s", flush=True)
             if IZLE:
                 try:                                       # izleme panoları (03_cikti/ga/izleme_<ad>/), her nesil
                     import ga_izle
