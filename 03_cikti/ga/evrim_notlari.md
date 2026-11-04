@@ -121,3 +121,7 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   modül çaprazlaması, SBX/mutasyon η 10, blok mutasyonu %20, temizleme (nişte ≤ 5, σ 0.8), rezerv %30, ε-kısıt
   (ε0 ≤ 0.1, 20. nesilde sıfır), C_lβ ∈ [−0.15, 0), AVL zaman aşımı 30 s. Gen aralıkları değiştirilmedi.
 - Ayrıca izlenecek (kullanıcı): öne oklu tasarımlar (Λo < 0) ne zaman çıkıyor, geçerli oluyor mu, ne zaman tükeniyor.
+- 5. nesil: 17 geçerli (birikimli 17), 13 ayrı niş (σ 0.8), geçerlilerin yayılımı 0.211; ilk geçerli (3. nesil) soyunun
+  payı %12 → tek ataya yığılma yok. Öne ok: 0. nesilde 30, 1–5. nesillerde 15–25 değerlendirildi, hiçbiri geçerli değil;
+  en küçük ihlal 2.0 → 0.35 (3. nesil) → 0.71; nüfusta 13 öne oklu (rezerv ve kalabalık mesafesi tutuyor). En iyiler:
+  142 dk, 137 km, V_s 11.6, R_min 14.5.
