@@ -183,3 +183,9 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Çeşitlilik: en iyi 10 en az 3 ayrı aileden geliyor (S 0.13 / 0.16 / 0.18 kümeleri). Önden biçim anhedral ×4, polihedral ×4. Uç kıvrımı ≥ 25° 8/10 (5. nesilde 0/7): kıvrım + üst kuyruk birlikte seçiliyor.
 - Öne ok: geçerli 182 tasarımın 4'ü (en düşük −15°). En iyi 10'da yok; geri ok seçiliyor.
 - SINIRA DAYANAN GEN: d (kırılma geçişinin yarı genişliği) üst sınırda, 45 mm. Daha yumuşak gövde–kanat geçişi isteniyor. Aralığı genişletme kararı ekibe bırakıldı (açık kararlar listesindeki Λo/yk/yt_f/d2 ile birlikte); koşu durdurulmadı.
+
+### temel_tarama_10 — 15. nesil
+- Geçerli 134/200 (birikimli 478), ε 0.006 (sıfıra iniyor), HV 0.0511 (10. nesil 0.0423), en iyi genel PI 0.598 (Chupito 0.550, %9 üstün). En iyi tasarım 10. neslin liderinin aynı ailesinden (S 0.128, AR 4.9, Λo +15°, 1088 g), V_s 11.8 / R_min 15.1'e indi: düşük hız tarafında Chupito'yu yakaladı, seyirde (147 dk / 136 km) üstün.
+- İki aile öne çıkıyor: (a) küçük, yüksek AR'li ve az oklu tasarımlar (S ≈ 0.13, Λo +15°), seyirde güçlü; (b) orta alanlı, çok oklu tasarımlar (S ≈ 0.16, Λo +35°), düşük hızda ve dönüşte güçlü. Senaryolar cephenin iki ucunu ayrı tutuyor; yığılma yok.
+- Seçilim: C_L,max yüksek (0.97, yüzdelik 98), orta kesit burulması negatif (−5°), dış kanatta pozitif dihedral (+6°), önden biçimde düz ya da polihedral (anhedral elendi).
+- SINIRA DAYANAN GEN: dihedral1 (gövde bölgesi) üst sınırda, +3°. GA yanal kararlılığı (C_lβ) gövdeden de almak istiyor. Λo +35°'te birkaç tasarım var (tt7'deki gibi). d artık sınırda değil. Aralıkları genişletme kararı yine ekibe bırakıldı; koşu sürüyor.
