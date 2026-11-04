@@ -358,7 +358,7 @@ def kaydet(yol, nesil, x, z, d):
 
 
 ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
-              + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "V_seyir", "P_seyir_W", "boy_mm", "Cnb",
+              + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "V_seyir", "P_seyir_W", "RC_max", "gamma_max", "t_1000_s", "E_1000_Wh", "boy_mm", "Cnb",
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
                  "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "ek_ihlal", "eps_uc", "balast_g",
                  "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",

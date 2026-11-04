@@ -131,3 +131,17 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   Λo 9–35° (medyan 18°, temel_tarama_6/7'de ~35°), ilk dış panel dihedralı çoğunlukla anhedral (medyan −11°;
   temel_tarama_6/7'de martı +12…15°), y_k 40–103. Tohuma bağlılık: farklı başlangıç farklı aileye götürüyor — son sonuç
   için birkaç tohum gerekli.
+- 14. nesilde DURDURULDU (kullanıcı: şartları gevşet + tırmanma ekle, 0'dan başla). Son: 67 geçerli, en iyi 150 dk,
+  140 km, V_s 10.8, R_min 12.5; öne oklu hiç geçerli olmadı (öne oklu tasarımların %72'si yalnız/çoğunlukla CG şartına
+  takıldı: öne ok nötr noktayı öne çekiyor, 145 mm'lik batarya ince burna giremiyor, balast yok).
+
+## temel_tarama_9 — gevşetilmiş yerleşim + tırmanma çıktıları, 0'dan (tohum 53)
+
+- Gevşetme (kullanıcı onayı): batarya paketine enine yerleşim seçeneği (75 × 130 mm; aynı 6 hücre, burna daha çok
+  girer; her tasarımda CG aralığını en çok genişleten kullanılır), yuva boşluk payı 5 → 3 mm, statik marj alt sınırı
+  %5 → %4. Balast yasağı ve diğer kısıtlar aynı.
+- Tırmanma (kullanıcı: "sürekli yukarı bakar halde uçtuğu senaryo değerlendirildi mi?" — hayır, yalnız düz seyir ve 3g
+  dönüş vardı): sürdürülebilir tırmanma gücünde (150 W elektrik, η 0.45) en büyük tırmanma hızı ve açısı, 1000 m
+  tırmanma süresi ve enerjisi. Tam gaz (450 W) denendi: Chupito 18 m/s, 90° (dikine) ve tavan 15 km çıktı — küçük açı
+  formülü ve pervane/irtifa modeli olmadığından anlamsız; tavan çıkarıldı. Chupito (150 W): 4.46 m/s, 19°, 1000 m'ye
+  224 s, 9.3 Wh. Şimdilik çıktı (PI'ya ve GA amaçlarına girmedi).

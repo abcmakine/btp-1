@@ -45,6 +45,11 @@ E_BATARYA = kutle.BATARYA["enerji_Wh"] * kutle.BATARYA["kullanilabilir"]   # Wh,
 ETA = 0.4                      # toplam itki verimi: ~1 kW'a boyutlu motor + 7" pervane seyirde düşük gazda (0.35–0.45)
 P_AVIONIK = 6.0                # W, sürekli elektronik: FC + GPS + alıcı ~2, kamera + VTX ~3, servolar ~1
 NCRIT = 5.0                    # XFOIL geçiş ölçütü: köpük yüzey, rüzgâr ve pervane akışında erken geçiş (temiz: 9)
+P_TIRMANMA = 150.0             # W, sürdürülebilir tırmanma elektrik gücü (~1/3 gaz). Tam gazda (~450 W) 1.2 kg'lık kanat
+                               # neredeyse dikine tırmanır ve fark yalnız ağırlıktan gelir; sabit, ılımlı güçte tasarımın
+                               # aerodinamik verimi belirleyici olur (irtifa görevi: verimli tırmanma)
+ETA_TIRMANMA = 0.45            # tırmanma gazında toplam itki verimi (seyirdekinden biraz yüksek yükte)
+H_TIRMANMA = 1000.0            # m, tırmanma süresi ve enerjisi için hedef yükseklik farkı
 DCD0 = 0.008                   # bileşen parazit sürüklemesi: FPV kamera/burun, anten + GPS, motor yatağı ve pervane
                                # göbeği, menteşe aralıkları ve servo kolları (küçük İHA'larda toplam C_D0 0.02–0.035)
 SENARYO = {                    # w1 (süre/tırmanma), w2 (menzil), w3 (C_L,max/irtifa), w4 (dönüş)
@@ -183,6 +188,12 @@ def degerlendir(P, K, ad="uk", klasor=None):
     Vq = np.sqrt(2 * W / (RHO * S * q))
     Pel = W * cdq / q * Vq / ETA + P_AVIONIK                 # elektrik gücü, W
     t = E_BATARYA / Pel.min() * 60
+    # tırmanma: fazla güç / ağırlık (deniz seviyesi); tavan: ρ/ρ0 = σ iken mevcut güç ≈ σ ile, gereken güç 1/√σ ile ölçeklenir
+    Paero = W * cdq / q * Vq
+    RC = (ETA_TIRMANMA * (P_TIRMANMA - P_AVIONIK) - Paero) / W      # fazla güç / ağırlık (küçük açı)
+    i_c = int(np.argmax(RC)); RC_max = float(RC[i_c]); gamma = float(np.degrees(np.arcsin(np.clip(RC_max / Vq[i_c], -1, 1))))
+    t_h = H_TIRMANMA / RC_max if RC_max > 0 else np.inf          # s
+    E_h = P_TIRMANMA * t_h / 3600                                  # Wh
     i_r = int(np.argmax(Vq / Pel))
     Rng = E_BATARYA * 3600 * Vq[i_r] / Pel[i_r] / 1000
     Vs = float(np.sqrt(2 * W / (RHO * S * clmax)))
@@ -190,6 +201,7 @@ def degerlendir(P, K, ad="uk", klasor=None):
     out.update({"t_dk": t, "menzil_km": Rng, "Vs": Vs, "Rmin": Rmin, "CLmax": clmax, "Emax": Emax, "LDmax": LDmax,
                 "CL_Emax": float(q[Pel.argmin()]), "CL_LDmax": float(q[LD.argmax()]),
                 "P_seyir_W": float(Pel[i_r]), "P_min_W": float(Pel.min()),
+                "RC_max": RC_max, "gamma_max": gamma, "t_1000_s": float(t_h), "E_1000_Wh": float(E_h),
                 "elevon_aralik": [float(el[islet].min()), float(el[islet].max())]})
     # seyir noktası = tasarımın kendi en iyi menzil noktası (V / P(V) en büyük); hız kanat yükünden çıkar. Sabit bir
     # seyir hızı (Chupito'nun 650 g'daki 15.3 m/s'i) ağır tasarımları yüksek C_L'de, aşırı elevonla uçurur.

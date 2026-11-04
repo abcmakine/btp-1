@@ -29,8 +29,12 @@ SABIT = {                     # g
 # Seyir (dayanıklılık) bataryası: 6S1P 21700 Li-ion, 5000 mAh hücre (~70 g/hücre) + kablo/kılıf/konnektör ~20 g.
 # Yassı paket: 2 hücre boyuna (x) × 3 hücre yan yana -> 145 × 65 × 24 mm; uçan kanadın geniş ve alçak merkez
 # gövdesine uygun. LiPo'ya göre ~1.5 kat enerji yoğunluğu.
-BATARYA = {"boy": 145.0, "en": 65.0, "yukseklik": 24.0, "pay": 5.0,      # mm
+BATARYA = {"boy": 145.0, "en": 65.0, "yukseklik": 24.0, "pay": 3.0,      # mm
            "kutle": 440.0, "enerji_Wh": 21.6 * 5.0, "kullanilabilir": 0.85}
+# Paket yerleşimleri (aynı 6 hücre): boyuna 2 × 3 (145 × 65) ya da enine 3 × 2 (75 × 130; kısa, burna daha çok girer).
+# Her tasarım için ağırlık merkezini en geniş aralıkta ayarlatan yerleşim kullanılır. Pay 5 → 3 mm (köpük gövdede sıkı
+# yerleşim). Kullanıcı kararı: öne oklu tasarımlar CG yüzünden eleniyordu (temel_tarama_8: öne oklu %72).
+YERLESIMLER = [(145.0, 65.0), (75.0, 130.0)]          # (boy, en) mm
 # Güvenlik payları (kullanıcı kararı, "garanti olsun"): yapı Chupito kalibrasyonundan %10 ağır (kiriş/takviye,
 # yapıştırıcı, kaplama; ağır bataryayı taşıyan yuva ve iniş darbesi), bağlantılar ayrıca 30 g (yüksek akım kabloları,
 # XT60/XT90, vida/menteşe/montaj parçaları); bağlantı kütlesi merkez gövdede (kök veterinin %50'si).
@@ -40,7 +44,7 @@ KUTLE_CHUPITO = 650.0          # g, BATARYASIZ (boş) uçuşa hazır kütle: yap
 MOTOR_ARKA = 15.0              # mm, motor+pervane CG'si kök firarının arkasında
 RHO_EK = 300.0                 # g/m²: %9 kalın profilli hafif köpük kuyruk (EPP ~30 kg/m³ × 0.68·t + kaplama/takviye);
                                # kalınlık çarpanıyla ölçeklenir (0012 için 4/3); kanattan çok hafif (kiriş, servo, kablo yok)
-SM_ARALIK = (0.05, 0.15)       # kabul edilen statik marj aralığı (MAC oranı)
+SM_ARALIK = (0.04, 0.15)       # kabul edilen statik marj aralığı (MAC oranı); alt sınır %5 → %4 (RC uçan kanatlar %3–6)
 SM_HEDEF = 0.08
 
 
@@ -60,13 +64,19 @@ def yari_genislik(P, x, n=1500):
 
 
 def batarya_yuvasi(P, kok_profil):
-    """Batarya merkezinin gidebileceği x aralığı (mm); sığmıyorsa None."""
+    """Batarya merkezinin gidebileceği x aralığı (mm): yerleşimlerden en öne ve en arkaya uzananın birleşimi; hiçbiri
+    sığmıyorsa None."""
+    A = [a for a in (_yuva(P, kok_profil, boy, en) for boy, en in YERLESIMLER) if a]
+    return (min(a[0] for a in A), max(a[1] for a in A)) if A else None
+
+
+def _yuva(P, kok_profil, boy, en):
     c0 = P["c0"]
     xs, t = _kalinlik_dagilimi(kok_profil)
     x = xs * c0
     h_ic = t * c0
     w = 2 * yari_genislik(P, x)
-    b = BATARYA
+    b = {**BATARYA, "boy": boy, "en": en}
     uygun = (h_ic >= b["yukseklik"] + b["pay"]) & (w >= b["en"] + b["pay"])
     if not uygun.any():
         return None

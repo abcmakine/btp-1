@@ -52,7 +52,9 @@ OZELLIK = [
         ("Rmin", "dönüş yarıçapı R_min", "m", 2, -1), (lambda r: r.get("V_seyir", np.nan) * 3.6, "seyir hızı", "km/h", 0, 0),
         ("P_seyir_W", "seyir gücü", "W", 1, -1), (lambda r: 91.8 / r["menzil_km"] if r.get("menzil_km") else np.nan,
                                                   "tüketim", "Wh/km", 2, -1),
-        ("LDmax", "(L/D)max", "", 2, +1), ("CLmax", "C_L,max", "", 3, +1)]),
+        ("LDmax", "(L/D)max", "", 2, +1), ("CLmax", "C_L,max", "", 3, +1),
+        ("RC_max", "en büyük tırmanma hızı", "m/s", 2, +1), ("gamma_max", "tırmanma açısı (RC_max'ta)", "°", 1, +1),
+        ("t_1000_s", "1000 m tırmanma süresi", "s", 0, -1), ("E_1000_Wh", "1000 m tırmanma enerjisi", "Wh", 2, -1)]),
     ("Kütle ve denge", [
         ("kutle_g", "kalkış kütlesi", "g", 0, -1), (lambda r: r["kutle_g"] / (r["S_m2"] * 100) if r.get("S_m2") else np.nan,
                                                      "kanat yükü", "g/dm²", 1, -1),
@@ -72,7 +74,7 @@ OZELLIK = [
         ("u_h", "üst kuyruk yüksekliği", "mm", 0, 0), ("a_h", "alt kuyruk yüksekliği", "mm", 0, 0)]),
 ]
 KISIT = [   # (etiket, değer, eşik metni, sağlanıyor mu)
-    ("statik marj %5–15", lambda r: r.get("SM", np.nan) * 100, "5–15 %", lambda v: 5 - 1e-6 <= v <= 15 + 1e-6),
+    ("statik marj %4–15", lambda r: r.get("SM", np.nan) * 100, "4–15 %", lambda v: 4 - 1e-6 <= v <= 15 + 1e-6),
     ("|seyir elevonu| ≤ 8°", lambda r: abs(r.get("elevon_seyir", np.nan)), "≤ 8°", lambda v: v <= 8),
     ("C_nβ ≥ 0.03", lambda r: r.get("Cnb", np.nan), "≥ 0.03", lambda v: v >= 0.03),
     ("−0.15 ≤ C_lβ < 0", lambda r: r.get("Clb", np.nan), "−0.15…0", lambda v: pu.CLB_MIN <= v < 0),
