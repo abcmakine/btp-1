@@ -612,3 +612,4 @@ btp1/
 - temel_tarama_4 9. nesilde 4.5 saat takıldı: AVL bozuk geometride girdi bekliyor, zaman aşımı 120–240 s. AVL_ZAMAN = 30 s; --devam ile 8. nesilden sürdürüldü.
 - temel_tarama_4 10. nesilde durduruldu (geçerliler tek gövde/dihedral; 3 niş). Düzeltme: iki fazlı evrim (faz A 15 nesil keşif), nişte ≤ 10. temel_tarama_5 başlatıldı.
 - temel_tarama_5 iptal (kullanıcı keşif fazını istemedi). temel_tarama_6: modül çaprazlaması, blok mutasyonu (%10), η 10; faz yok.
+- temel_tarama_6 10. nesil: 54 geçerli, 44 niş, geçerli yayılımı 0.227; modül çaprazlaması tek ata sorununu çözdü. Λo üst sınıra dayanıyor (izlenecek).

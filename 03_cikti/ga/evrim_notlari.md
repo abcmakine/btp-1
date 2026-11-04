@@ -69,3 +69,12 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   dağılımı, üst kuyruk, alt kuyruk); çocuk her bloğu bütün olarak bir ebeveynden alır, blok içinde SBX η 10; polinom
   mutasyon η 10; çocukların %10'unda rastgele bir blok tümden yeniden örneklenir. Rezerv (%30), temizleme (nişte ≤ 10),
   ε-kısıt sürüyor; aynı rastgele başlangıç (tohum 21).
+- 5. nesil: 3 geçerli ama 3 ayrı nişte ve hiçbiri eski ilk ata ailesi değil (o aile y_k ~112, x_k ~277): ikisi dar gövdeli
+  (y_k 54, x_k ~180, c0 570–590, Λo +27°, Γ1 +13°, kıvrım yok; 115 dk, V_s 11.2), biri y_k 86, x_k 258, Λo +34°, Γ1 −6°,
+  kıvrım 60°. İhlal medyanı 0.50 (temel_tarama_4'te 0.46): blok aktarımı daha çok uygunsuz çocuk üretiyor ama arama
+  farklı gövdelere açıldı. Karar: devam; 10. nesilde geçerli sayısı ve niş sayısına bak.
+- 10. nesil — İYİ GİDİYOR: 52 geçerli (birikimli 54), 44 ayrı niş, geçerlilerin gen yayılımı 0.227 (temel_tarama_3–4'te
+  0.03). Gövdeler çeşitli: y_k 50–118 (dar ve geniş), x_k 172–280, c0 479–593; dihedral dağılımı da: Γ1 −14…+15°
+  (anhedral ve martı birlikte), kıvrım −5…60°. En iyi genel PI 0.514 (Chupito 0.55), en iyi süre 144 dk, menzil 138 km
+  (Chupito'yu geçiyor), V_s 10.8, R_min 12.6. Dikkat: Λo çoğunlukla +28…35°, üst sınır 35°'e dayanıyor; geri ok hem CG'yi
+  hem C_nβ'yi kolaylaştırıyor. Sınıra dayanma sürerse aralığın açılması tartışılabilir. Karar: devam.
