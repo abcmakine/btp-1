@@ -216,3 +216,9 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Seyirci aile ilerledikçe AR 5.1–5.3'e ve ok +26–33°'ye kaydı (20. nesilde +15°): yüksek AR'nin uç stall'ını ok + negatif burulma ile dengeliyor. Düşük hızcı aile #5–#6'da duruyor.
 - Önden biçim yeniden çeşitlendi: düz ×5, martı ×2, polihedral ×2, anhedral ×1.
 - SINIRA DAYANANLAR: p = 1.0 (burun biçim üssü alt sınırı: sivri, doğrusal burun). Bu doğal bir sınır (p < 1 içbükey burun verir), genişletilmemeli. yt_f 0.9'a geri döndü.
+
+### temel_tarama_10 — 40. nesil
+- HV 0.0885 (+%4; önceki iki aralıkta +%20 ve +%10), en iyi genel PI 0.653 (35. nesilden beri aynı lider). Yavaşlama başladı; yakınsama penceresi (15 nesil, HV < %0.5, PI < 0.01) sayılmaya başlayabilir.
+- İlk 10 sıkıştı (0.643–0.653): 7 seyirci (S ≈ 0.121, AR 5.1, Λo +26–27°) ve 2 düşük hızcı (S ≈ 0.15, Λo +35°; #2 genel PI'da 0.650'ye çıktı: 146 dk, V_s 10.6).
+- Profil birleşmesi belirginleşti: kök goe683 9/10, kırılma oa213 10/10. Uç profilleri hâlâ 4 farklı.
+- SINIRA DAYANANLAR: yk 40 mm alt sınırda (kuyruk bölgesinin konumu; tt7'de de sınırdaydı) ve yt_f 0.9. Alt kuyruk birkaç tasarımda sıfıra indi (0–2 mm): GA alt kuyruğu gereksiz buluyor.
