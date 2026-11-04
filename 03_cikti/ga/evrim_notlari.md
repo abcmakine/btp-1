@@ -145,3 +145,9 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   tırmanma süresi ve enerjisi. Tam gaz (450 W) denendi: Chupito 18 m/s, 90° (dikine) ve tavan 15 km çıktı — küçük açı
   formülü ve pervane/irtifa modeli olmadığından anlamsız; tavan çıkarıldı. Chupito (150 W): 4.46 m/s, 19°, 1000 m'ye
   224 s, 9.3 Wh. Şimdilik çıktı (PI'ya ve GA amaçlarına girmedi).
+- 5. nesil: 17 geçerli, 15 niş, yayılım 0.221. ÖNE OK: 156 öne oklu değerlendirmeden 2'si GEÇERLİ (gevşetme işe yaradı);
+  öne oklularda CG elenmesi %72 → %59, ikinci neden C_nβ (30). Tırmanma (150 W) geçerlilerde 3.9 m/s medyan, en çok 4.9.
+- 10. nesil: 64 geçerli (birikimli 138), 87 niş, yayılım 0.225 (yığılma yok). En iyi genel PI 0.478 (Chupito 0.55; bu
+  tohumda temel_tarama_8'in 10. neslinden 0.542 daha yavaş). ÖNE OK: birikimli 17 geçerli (5.–10. nesillerde her nesil
+  2–4), nüfusta 22 öne oklu; ama hepsi çok hafif (Λo −5…0°), en iyi öne oklu genel PI 0.428. Öne ok artık yaşayabiliyor
+  ama belirgin öne oka (Chupito −8.7°) gitmedi: daha çok öne ok CG ve C_nβ'yi zorlaştırıyor.
