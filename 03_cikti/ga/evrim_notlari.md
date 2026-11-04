@@ -203,3 +203,9 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Yeni: #4, S 0.116, AR 5.4, Λo +32°, 1045 g: en hafif ve en yüksek AR'li tasarım, menzil 142 km. #6 S 0.154 ile düşük hızcı (V_s 10.9, R_min 12.8) genel PI'da 0.601'e çıktı.
 - Birleşme: kırılma profili oa213 10/10 (20. nesilde 7/10), ucbaş profili s5010 7/10. Kök profilinde 3 aile.
 - SINIRA DAYANAN GENLER: yt_f 0.9 (sürüyor) ve a_h 60 mm (alt kuyruk yüksekliği). Yön kararlılığı için daha büyük alt kuyruk isteniyor.
+
+### temel_tarama_10 — 30. nesil
+- HV 0.0774 (25. nesil 0.0647, +%20, bu en büyük sıçrama), en iyi genel PI 0.632 (+0.022). Durgunluk yok.
+- Lider değişti: düşük hızcı aile (S 0.152, AR 4.1, Λo +35°, 1167 g): V_s 10.4, R_min 11.6, süre 138 dk ve menzil 125 km ile Chupito düzeyinde. Bu aile seyirde de Chupito'yu yakaladı ve genel ortalamada öne geçti. Seyirci aile #2–#4'te (155 dk / 142 km).
+- Uç nokta: #8, S 0.112, AR 5.6, 1032 g: 162 dk / 151 km (Chupito'dan %18 / %19 iyi), V_s 12.7.
+- İlk 10 iki aileye eşit dağılmış (düşük hızcı 4, seyirci 6). Sınıra dayanan gen YOK (yt_f ve a_h sınırdan çekildi). Kırılma profili oa213 9/10.
