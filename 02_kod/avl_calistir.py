@@ -12,6 +12,8 @@ from montaj import KOK
 
 AVL = os.path.join(KOK, "04_araclar", "avl", "avl352.exe")
 KLASOR = os.path.join(KOK, "03_cikti", "avl")
+AVL_ZAMAN = 30     # s: normal bir AVL çağrısı birkaç saniye; bozuk geometride AVL hata istemine düşüp girdi bekler,
+                   # uzun zaman aşımı (120–240 s) bir GA neslini saatlerce bekletti (temel_tarama_4, 9. nesil)
 
 
 def oku(yol):
@@ -31,7 +33,7 @@ def calistir(ad="temiz", cl=0.318, trim=True, klasor=KLASOR):
     if trim:
         k += ["d1 pm 0", "x", "st st_trim.txt", "ft ft_trim.txt"]
     k += ["", "QUIT"]
-    r = subprocess.run([AVL], input="\n".join(k) + "\n", capture_output=True, text=True, cwd=klasor, timeout=120)
+    r = subprocess.run([AVL], input="\n".join(k) + "\n", capture_output=True, text=True, cwd=klasor, timeout=AVL_ZAMAN)
     sonuc = {}
     for etiket in ("serbest", "trim") if trim else ("serbest",):
         p = os.path.join(klasor, f"st_{etiket}.txt")

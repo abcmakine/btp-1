@@ -609,3 +609,4 @@ btp1/
 - Evrim adlandırma (kullanıcı): temel_tarama_1, 2, 3 … Notlar 03_cikti/ga/evrim_notlari.md. temel_tarama_1 (eski ga2) 16. nesilde durduruldu: ε0 ≈ 1 çok gevşek, nüfus kısıtları gevşetti (0 geçerli). Düzeltme: EPS_MAX 0.1, EPS_ORAN 0.2, ε kontrol noktasında. temel_tarama_2 başlatıldı (aynı tohum).
 - temel_tarama_2 5. nesilde durduruldu (ε iyi: 38 geçerli; ama gen yayılımı 0.026, tek ata ailesi). Düzeltme: çeşitlilik rezervi %30 (maximin, rezerv de ürer). temel_tarama_3 başlatıldı.
 - temel_tarama_3 10. nesilde durduruldu (rezerv nüfusu dağınık tuttu ama geçerliler tek aile). Düzeltme: temizleme ile nişleme (σ 0.6, nişte ≤ 15). temel_tarama_4 başlatıldı.
+- temel_tarama_4 9. nesilde 4.5 saat takıldı: AVL bozuk geometride girdi bekliyor, zaman aşımı 120–240 s. AVL_ZAMAN = 30 s; --devam ile 8. nesilden sürdürüldü.

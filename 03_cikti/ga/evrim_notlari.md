@@ -41,3 +41,12 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   Neden: rezervdeki kaşifler uygun bölgeye ulaşamadan uygun aile seçimin %70'ini dolduruyor.
 - Düzeltme (temel_tarama_4): temizleme ile nişleme (Pétrowski): sıralı adaylarda gen uzayında σ = 0.6 yarıçaplı her nişte
   en çok 15 tasarım; fazlası yalnız yer kalırsa alınır. Rezerv (%30) sürüyor.
+
+## temel_tarama_4 — rezerv %30 + temizleme (σ 0.6, nişte ≤ 15)
+
+- 5. nesil: 8 geçerli (birikimli 11), hepsi tek nişte (ilk atanın ailesi, Λo −11…−13°); nişleme bu aileyi sınırladı
+  (temel_tarama_2'de 5. nesilde 38'di), nüfus yayılımı 0.282. Başka niş henüz uygun değil; 10–15. nesle kadar bekle.
+- 9. nesilde ~4.5 saat TAKILDI (altyapı hatası, algoritma değil): bazı tasarımlarda AVL hata istemine düşüp girdi bekliyor,
+  zaman aşımı 120–240 s olduğundan bir nesil en yavaş tasarımı saatlerce bekledi (8. nesle kadar ~110 s/nesil).
+  Düzeltme: AVL zaman aşımı 30 s (AVL_ZAMAN); takılan tasarım hata olarak geçersiz sayılır. Koşu 8. neslin kontrol
+  noktasından --devam ile sürdürüldü (aynı evrim).

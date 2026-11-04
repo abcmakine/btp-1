@@ -28,7 +28,7 @@ import numpy as np
 import avl_ucan_kanat as au
 import kutle
 import ucan_kanat_param as uk
-from avl_calistir import AVL, KLASOR, oku
+from avl_calistir import AVL, AVL_ZAMAN, KLASOR, oku
 from performans import Polar, serit_oku
 from xfoil_polar import RE_VARSAYILAN
 
@@ -68,7 +68,7 @@ def avl_tarama(ad, klasor, cls):
         k += [f"a c {cl:.4f}", "d1 pm 0", "x", f"fs fs_{i}.txt", f"ft ft_{i}.txt", f"st st_{i}.txt"]
     k += ["", "QUIT"]
     try:
-        subprocess.run([AVL], input="\n".join(k) + "\n", capture_output=True, text=True, cwd=klasor, timeout=240)
+        subprocess.run([AVL], input="\n".join(k) + "\n", capture_output=True, text=True, cwd=klasor, timeout=AVL_ZAMAN)
     except subprocess.TimeoutExpired:
         pass
     sonuc = []
