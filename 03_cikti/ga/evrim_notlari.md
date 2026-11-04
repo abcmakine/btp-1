@@ -196,3 +196,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Yeni ve ilginç: dış kanatta A–B arasında +15.6°, B–uçta −12.5° dihedral → kırık "martı" biçimi; uçlarda ise kıvrım 28–38°. İlk 10'da önden biçim çoğunlukla "düz" sınıfında, çünkü sınıflandırıcı ortalamaya bakıyor; kırık dihedral ayrıca incelenmeli.
 - SINIRA DAYANAN GEN: yt_f (kırılma konumu) üst sınırda, 0.9: kırılma uca itiliyor. dihedral1 artık sınırda değil. Öne ok: 4 geçerli tasarım, cephede yok.
 - Değerlendirme: mantıklı; seyirde verimli olan yüksek AR + az ok + düşük kanat yükü sonucu beklenen. Müdahale yok.
+
+### temel_tarama_10 — 25. nesil
+- Geçerli 140/200, HV 0.0647 (20. nesil 0.0581, +%11), en iyi genel PI 0.610 (+0.006). Cephe ilerliyor; genel PI sıralamasının tepesi doyuyor (ilk 10'un hepsi 0.599–0.610).
+- En iyi tasarım: S 0.126, AR 5.0, Λo +16°, 1080 g, 151 dk / 137 km, V_s 11.8, R_min 15.0. Tüm amaçlarda Chupito'dan iyi ya da ona eşit; Chupito'ya baskın.
+- Yeni: #4, S 0.116, AR 5.4, Λo +32°, 1045 g: en hafif ve en yüksek AR'li tasarım, menzil 142 km. #6 S 0.154 ile düşük hızcı (V_s 10.9, R_min 12.8) genel PI'da 0.601'e çıktı.
+- Birleşme: kırılma profili oa213 10/10 (20. nesilde 7/10), ucbaş profili s5010 7/10. Kök profilinde 3 aile.
+- SINIRA DAYANAN GENLER: yt_f 0.9 (sürüyor) ve a_h 60 mm (alt kuyruk yüksekliği). Yön kararlılığı için daha büyük alt kuyruk isteniyor.
