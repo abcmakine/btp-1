@@ -102,3 +102,6 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Aynı evrimin kendi nüfusundan devam (dışarıdan havuz değil), kayıtlar ayrı. Değişen ayarlar: nişte en çok 5 üye
   (10'dan), niş yarıçapı σ 0.8 (0.6'dan), blok mutasyonu %20 (%10'dan). Diğerleri aynı (modül çaprazlaması, η 10,
   rezerv %30, ε = 0).
+- 30. nesil: 70 geçerli (nüfus), nesilde değerlendirilen geçerlilerin yayılımı 0.136 (25.) → 0.161 (28.–30.), niş 26 → 28–31,
+  en iyi 10'un yayılımı 0.10 → 0.136: daha sıkı nişleme çeşitliliği geri getirmeye başladı. En iyi genel PI 0.617–0.618
+  (Chupito 0.550); en iyi süre 170 dk, menzil 165 km, V_s 9.61 m/s, R_min 9.98 m. Karar: devam.
