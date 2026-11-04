@@ -189,3 +189,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - İki aile öne çıkıyor: (a) küçük, yüksek AR'li ve az oklu tasarımlar (S ≈ 0.13, Λo +15°), seyirde güçlü; (b) orta alanlı, çok oklu tasarımlar (S ≈ 0.16, Λo +35°), düşük hızda ve dönüşte güçlü. Senaryolar cephenin iki ucunu ayrı tutuyor; yığılma yok.
 - Seçilim: C_L,max yüksek (0.97, yüzdelik 98), orta kesit burulması negatif (−5°), dış kanatta pozitif dihedral (+6°), önden biçimde düz ya da polihedral (anhedral elendi).
 - SINIRA DAYANAN GEN: dihedral1 (gövde bölgesi) üst sınırda, +3°. GA yanal kararlılığı (C_lβ) gövdeden de almak istiyor. Λo +35°'te birkaç tasarım var (tt7'deki gibi). d artık sınırda değil. Aralıkları genişletme kararı yine ekibe bırakıldı; koşu sürüyor.
+
+### temel_tarama_10 — 20. nesil
+- Geçerli 140/200 (birikimli 828), ε = 0 (kısıtlar artık tam), HV 0.0581, en iyi genel PI 0.604. Artış yavaşladı (15. nesilde 0.598).
+- Genel PI'ya göre en iyi 10'un 9'u seyirci ailesi (S ≈ 0.128, AR ≈ 4.9, Λo +15°, ≈ 1085 g): 150 dk / 140 km, V_s ≈ 12. Bu genel ortalamanın seyir ağırlıklı olmasından geliyor, yığılma değil: arşiv Pareto cephesi 33 tasarım, S 0.116–0.219; son nesilde S 0.117–0.221 (medyan 0.159). Çok oklu düşük hızcı aile (S 0.16, Λo +33°) sürüyor (#9).
+- Yeni ve ilginç: dış kanatta A–B arasında +15.6°, B–uçta −12.5° dihedral → kırık "martı" biçimi; uçlarda ise kıvrım 28–38°. İlk 10'da önden biçim çoğunlukla "düz" sınıfında, çünkü sınıflandırıcı ortalamaya bakıyor; kırık dihedral ayrıca incelenmeli.
+- SINIRA DAYANAN GEN: yt_f (kırılma konumu) üst sınırda, 0.9: kırılma uca itiliyor. dihedral1 artık sınırda değil. Öne ok: 4 geçerli tasarım, cephede yok.
+- Değerlendirme: mantıklı; seyirde verimli olan yüksek AR + az ok + düşük kanat yükü sonucu beklenen. Müdahale yok.
