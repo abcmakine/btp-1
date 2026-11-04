@@ -209,3 +209,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Lider değişti: düşük hızcı aile (S 0.152, AR 4.1, Λo +35°, 1167 g): V_s 10.4, R_min 11.6, süre 138 dk ve menzil 125 km ile Chupito düzeyinde. Bu aile seyirde de Chupito'yu yakaladı ve genel ortalamada öne geçti. Seyirci aile #2–#4'te (155 dk / 142 km).
 - Uç nokta: #8, S 0.112, AR 5.6, 1032 g: 162 dk / 151 km (Chupito'dan %18 / %19 iyi), V_s 12.7.
 - İlk 10 iki aileye eşit dağılmış (düşük hızcı 4, seyirci 6). Sınıra dayanan gen YOK (yt_f ve a_h sınırdan çekildi). Kırılma profili oa213 9/10.
+
+### temel_tarama_10 — 35. nesil
+- HV 0.0850 (+%10), en iyi genel PI 0.653 (+0.021). İlerleme sürüyor.
+- Lider seyirci aileden: S 0.121, AR 5.1, Λo +27°, 1062 g; 161 dk / 149 km, V_s 11.86, R_min 15.2. Dört amacın hepsinde Chupito'dan iyi (süre +%18, menzil +%17). Alt kuyruğu neredeyse yok (2 mm); yön kararlılığını üst kuyruk (133) ve uç kıvrımı (32°) taşıyor.
+- Seyirci aile ilerledikçe AR 5.1–5.3'e ve ok +26–33°'ye kaydı (20. nesilde +15°): yüksek AR'nin uç stall'ını ok + negatif burulma ile dengeliyor. Düşük hızcı aile #5–#6'da duruyor.
+- Önden biçim yeniden çeşitlendi: düz ×5, martı ×2, polihedral ×2, anhedral ×1.
+- SINIRA DAYANANLAR: p = 1.0 (burun biçim üssü alt sınırı: sivri, doğrusal burun). Bu doğal bir sınır (p < 1 içbükey burun verir), genişletilmemeli. yt_f 0.9'a geri döndü.
