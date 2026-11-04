@@ -300,6 +300,39 @@ def mutasyon(x, rng, eta=20.0):
     return x
 
 
+OPERATOR = "sbx"        # "sbx" (eski: gen gen ara değer) ya da "modul" (yapı blokları bütün olarak aktarılır)
+SBX_ETA, MUT_ETA = 15.0, 20.0
+MODUL_MUT = 0.1         # "modul": çocukların bu oranında rastgele bir blok tümden yeniden örneklenir
+# yapı blokları: çocuk her bloğu bütün olarak bir ebeveynden alır (A'nın gövdesi + B'nin kanadı + C'nin dihedralı ...).
+# temel_tarama_1–5'te SBX genleri ebeveynlerin arasına koyuyor, gen alışverişi yapmıyordu: aynı aileden ebeveynler aynı
+# gövdeyi ve dihedralı üretti ("yeterince karma yok").
+MODULLER = {"gövde": ["c0", "yk", "xk", "p", "d"], "dış kanat": ["ck", "Lo", "lam", "yt_f", "eps"],
+            "burulma": ["burulma1", "burulma2", "burulma3"],
+            "dihedral": ["dihedral1", "dihedral2", "dihedral3", "fa", "fg", "dihedral_d2", "dihedral_d3"],
+            "üst kuyruk": ["u_h", "u_c", "u_lam", "u_ok"], "alt kuyruk": ["a_h", "a_c", "a_lam", "a_ok"]}
+_AD = [k for k, _ in SUREKLI]
+_MODUL_IX = [[_AD.index(k) for k in v] for v in MODULLER.values()]
+
+
+def caprazla(a, b, rng):
+    """Çaprazlama: OPERATOR = 'modul' iken her blok bütün olarak ebeveynlerden birinden gelir (iki çocuk tümleyen), sonra
+    blok içinde SBX (η = SBX_ETA); 'sbx' iken eski gen gen SBX."""
+    if OPERATOR != "modul":
+        return sbx(a, b, rng, eta=SBX_ETA)
+    c1, c2 = a.copy(), b.copy()
+    for ix in _MODUL_IX:
+        if rng.random() < 0.5:
+            c1[ix], c2[ix] = b[ix], a[ix]
+    return sbx(c1, c2, rng, eta=SBX_ETA)
+
+
+def blok_mutasyonu(x, rng):
+    if OPERATOR == "modul" and rng.random() < MODUL_MUT:
+        ix = _MODUL_IX[int(rng.integers(len(_MODUL_IX)))]
+        x = x.copy(); x[ix] = LO[ix] + rng.random(len(ix)) * (HI[ix] - LO[ix])
+    return x
+
+
 def kesikli_cocuk(a, b, rng, p=0.1):
     z = np.where(rng.random(len(a)) < 0.5, a, b)
     for i in range(len(z)):
@@ -352,7 +385,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     os.makedirs(KLASOR, exist_ok=True)
     yol = os.path.join(KLASOR, ad + ".csv")
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
-            "faz_a": FAZ_A,
+            "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
@@ -457,8 +490,8 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
                     a, b = (int(v) for v in rng.integers(len(X) - n_r, len(X), 2))
                 else:
                     a, b = turnuva(rank, kd, rng), turnuva(rank, kd, rng)
-                c1, c2 = sbx(X[a], X[b], rng)
-                Xc += [mutasyon(c1, rng), mutasyon(c2, rng)]
+                c1, c2 = caprazla(X[a], X[b], rng)
+                Xc += [blok_mutasyonu(mutasyon(c1, rng, MUT_ETA), rng), blok_mutasyonu(mutasyon(c2, rng, MUT_ETA), rng)]
                 Zc += [kesikli_cocuk(Z[a], Z[b], rng), kesikli_cocuk(Z[b], Z[a], rng)]
             Xc, Zc = np.array(Xc[:nufus]), np.array(Zc[:nufus])
             n_goc = int(round(GOC_ORAN * nufus))               # göçmenler: havuzdan rastgele ya da yeni rastgele tasarım
@@ -510,11 +543,15 @@ if __name__ == "__main__":
     ap.add_argument("--goc", type=float, help="her nesilde göçmen oranı (varsayılan 0.10)")
     ap.add_argument("--chupitosuz", action="store_true", help="rastgele 0. nesle Chupito konmaz")
     ap.add_argument("--faz_a", type=int, default=0, help="ilk N nesil keşif fazı (yalnız gen uzaklığı)")
+    ap.add_argument("--operator", default="sbx", choices=["sbx", "modul"], help="çaprazlama: gen gen SBX ya da yapı blokları")
+    ap.add_argument("--sbx_eta", type=float, default=15.0)
+    ap.add_argument("--mut_eta", type=float, default=20.0)
     a = ap.parse_args()
     if a.mutasyon is not None:
         MUTASYON_K = a.mutasyon
     if a.goc is not None:
         GOC_ORAN = a.goc
     FAZ_A = a.faz_a
+    OPERATOR, SBX_ETA, MUT_ETA = a.operator, a.sbx_eta, a.mut_eta
     print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
                    not a.chupitosuz))
