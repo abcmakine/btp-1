@@ -614,3 +614,4 @@ btp1/
 - temel_tarama_5 iptal (kullanıcı keşif fazını istemedi). temel_tarama_6: modül çaprazlaması, blok mutasyonu (%10), η 10; faz yok.
 - temel_tarama_6 10. nesil: 54 geçerli, 44 niş, geçerli yayılımı 0.227; modül çaprazlaması tek ata sorununu çözdü. Λo üst sınıra dayanıyor (izlenecek).
 - temel_tarama_6 24. nesilde durduruldu (çeşitlilik 15. nesilden sonra azaldı). temel_tarama_7: aynı nüfustan sürdürme, nişte ≤ 5, σ 0.8, blok mutasyonu %20.
+- temel_tarama_7 40. nesilde durduruldu. temel_tarama_8: 0'dan temiz koşu, tohum 37, son ayarlar; öne ok izlenecek.

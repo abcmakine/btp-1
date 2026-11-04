@@ -112,3 +112,12 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   +12…15°, A'da −8°), Λo 35°, y_k 40, AR 5.0, elevon ≈ 0°, seyir ~40 W — bu, optimumun etrafındaki sömürü; nüfusta 26 niş
   sürüyor. DİKKAT: dört gen sınırda — y_k alt (40), Λo üst (35°), y_t üst (0.9), A'daki dihedral değişimi alt (−20°):
   optimum muhtemelen aralık dışında. Öneri: aralıkları gözden geçirip son ayarlarla temiz evrim (temel_tarama_8).
+- 40. nesilde DURDURULDU (kullanıcı: 0'dan temiz koşu). Son durum: en iyi genel PI ~0.645, süre 173 dk, menzil 172 km,
+  V_s 9.19, R_min 9.14; dört gen sınırda.
+
+## temel_tarama_8 — 0'dan temiz koşu (yeni tohum 37), son ayarlar
+
+- Kurulum: 100 × 100, göç yok, Chupito'suz tamamen rastgele 0. nesil (yeni tohum: önceki evrimlerle aynı başlangıç yok),
+  modül çaprazlaması, SBX/mutasyon η 10, blok mutasyonu %20, temizleme (nişte ≤ 5, σ 0.8), rezerv %30, ε-kısıt
+  (ε0 ≤ 0.1, 20. nesilde sıfır), C_lβ ∈ [−0.15, 0), AVL zaman aşımı 30 s. Gen aralıkları değiştirilmedi.
+- Ayrıca izlenecek (kullanıcı): öne oklu tasarımlar (Λo < 0) ne zaman çıkıyor, geçerli oluyor mu, ne zaman tükeniyor.
