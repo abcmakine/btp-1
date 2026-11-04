@@ -169,3 +169,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   üst sınır 100 nesil. PI eşiği modelin ayırt etme belirsizliğinin (süre ~%3, menzil ~%2) altında.
 - Diğer ayarlar temel_tarama_9 ile aynı (gevşetilmiş yerleşim, tırmanma çıktıları, modül çaprazlaması, nişleme, rezerv, ε).
 - temel_tarama_10: 2. nesil kontrol noktasından 8 işçi ve panosuz (--panosuz) sürdürüldü (kullanıcı: bilgisayarı zorlayabilirsin; 4 fiziksel/8 mantıksal çekirdek, 6 işçiyle yük %96). Sonuçlar değişmez.
+
+### temel_tarama_10 — 5. nesil
+- 7 geçerli (2. nesilde 1), ihlal medyanı 2.26 → 0.67, ε 0.056, HV 0.0196. En iyi genel PI 0.512 (Chupito 0.550).
+- 7 geçerli tasarımın hepsi farklı ailelerden: 7 ayrı kök profili, 4 farklı önden biçim (polihedral, ters martı, martı, anhedral), S 0.149–0.212, AR 2.9–4.2. Tek bir kurucu ailesine yığılma yok.
+- Öne oklu bir tasarım şimdiden geçerli: #6, Λo −15°, büyük alanlı (S 0.212, AR 2.9) ve ağır (1376 g); PI'si düşük (0.350). Diğerlerinde ok +12…+31°.
+- Sınıra dayanan gen yok. Yön kararlılığını üst kuyruk sağlıyor (7/7), uç kıvrımı değil.
+- Değerlendirme: mantıklı ilerliyor, müdahale gerekmiyor.
