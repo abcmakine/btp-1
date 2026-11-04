@@ -151,3 +151,8 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   tohumda temel_tarama_8'in 10. neslinden 0.542 daha yavaş). ÖNE OK: birikimli 17 geçerli (5.–10. nesillerde her nesil
   2–4), nüfusta 22 öne oklu; ama hepsi çok hafif (Λo −5…0°), en iyi öne oklu genel PI 0.428. Öne ok artık yaşayabiliyor
   ama belirgin öne oka (Chupito −8.7°) gitmedi: daha çok öne ok CG ve C_nβ'yi zorlaştırıyor.
+- 11. nesil ~20 dk sürdü (bilgisayar uykusu; zaman aşımı yok). Uygulamada bilgisayarı uyanık tutma açıldı (oturum
+  boşta kalınca bırakır); garantili çözüm kullanıcıda (Windows güç ayarı).
+- 15. nesil: birikimli 313 geçerli; en iyi genel PI 0.478 (10.) → 0.555 (Chupito 0.550'yi geçti; temel_tarama_6'da 15.
+  nesilde 0.553). ÖNE OK ilerliyor: 47 geçerli öne oklu, en belirgini Λo −12° (Chupito −8.7°'den fazla), en iyi öne oklu
+  genel PI 0.428 → 0.511. Gevşetme puanı düşürmedi; 10. nesildeki geri kalış tohum/erken dönem farkıydı.
