@@ -234,9 +234,10 @@ NIS_SIGMA, NIS_K = 0.6, 10   # temizleme (Pétrowski): gen uzayında (0–1 öl�
                              # (temel_tarama_3'te rezerv tek başına yetmedi: 10. nesilde geçerlilerin yayılımı 0.031)
 
 
-def temizleme(sira, X, n, sigma=NIS_SIGMA, k=NIS_K):
+def temizleme(sira, X, n, sigma=None, k=None):
     """Sıralı adaylardan (iyiden kötüye) n tane: her niş en çok k üye alır; fazlası temizlenir ve yalnız yer kalırsa
     sıralarıyla eklenir. Tek bir ailenin nüfusu doldurmasını önler, açılan yerlere başka bölgelerin en iyileri girer."""
+    sigma = NIS_SIGMA if sigma is None else sigma; k = NIS_K if k is None else k
     U = (np.asarray(X) - LO) / (HI - LO)
     merkez, say, kazanan, temiz = [], [], [], []
     for i in sira:
@@ -385,7 +386,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     os.makedirs(KLASOR, exist_ok=True)
     yol = os.path.join(KLASOR, ad + ".csv")
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
-            "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT,
+            "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
@@ -546,6 +547,9 @@ if __name__ == "__main__":
     ap.add_argument("--operator", default="sbx", choices=["sbx", "modul"], help="çaprazlama: gen gen SBX ya da yapı blokları")
     ap.add_argument("--sbx_eta", type=float, default=15.0)
     ap.add_argument("--mut_eta", type=float, default=20.0)
+    ap.add_argument("--nis_k", type=int, default=10, help="temizlemede nişte en çok üye")
+    ap.add_argument("--nis_sigma", type=float, default=0.6, help="temizleme niş yarıçapı (0–1 ölçekli gen uzayı)")
+    ap.add_argument("--modul_mut", type=float, default=0.1, help="blok mutasyonu oranı")
     a = ap.parse_args()
     if a.mutasyon is not None:
         MUTASYON_K = a.mutasyon
@@ -553,5 +557,6 @@ if __name__ == "__main__":
         GOC_ORAN = a.goc
     FAZ_A = a.faz_a
     OPERATOR, SBX_ETA, MUT_ETA = a.operator, a.sbx_eta, a.mut_eta
+    NIS_K, NIS_SIGMA, MODUL_MUT = a.nis_k, a.nis_sigma, a.modul_mut
     print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
                    not a.chupitosuz))

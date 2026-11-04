@@ -92,3 +92,13 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   tasarımlar; (L/D)max 14.1–14.6 (Chupito 12.7), seyir 36–38 W. Bedeli stall hızı: V_s 13.9–15.8 m/s, kanat yükü
   ~90–100 g/dm² → genel PI'da öne geçmiyorlar (dönüş ve irtifa terimleri). C_nβ 0.07–0.11, C_lβ −0.04/−0.10, SM %5–8:
   kısıtlar içinde. Sınıra dayanan: y_k alt sınırda (40), Λo üst sınırda (35). Karar: devam.
+- 24. nesilde DURDURULDU (kullanıcı: "hâlâ yeterince karma geometri yok, 15. turdan beri çok benzer"): ölçüm doğruladı —
+  geçerlilerin yayılımı 0.22 (15. nesil) → 0.17 (23.), niş 30–38 → 25–27, en iyi 10'un yayılımı 0.17 → 0.12. Neden:
+  ε 20. nesilde sıfırlandı, seçim performansa döndü; nişte 10 üye en iyi birkaç ailenin nüfusu doldurmasına yetiyor.
+  En iyi genel PI 0.592 (Chupito 0.550).
+
+## temel_tarama_7 — temel_tarama_6'nın 24. nesil nüfusundan sürdürme; daha sıkı nişleme
+
+- Aynı evrimin kendi nüfusundan devam (dışarıdan havuz değil), kayıtlar ayrı. Değişen ayarlar: nişte en çok 5 üye
+  (10'dan), niş yarıçapı σ 0.8 (0.6'dan), blok mutasyonu %20 (%10'dan). Diğerleri aynı (modül çaprazlaması, η 10,
+  rezerv %30, ε = 0).
