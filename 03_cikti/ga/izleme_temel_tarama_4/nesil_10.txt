@@ -1,0 +1,38 @@
+temel_tarama_4 — nesil 10 (birikimli 54 geçerli), genel PI'ya göre en iyi 10
+Chupito: süre 137.9 dk, menzil 127.2 km, V_s 11.87, R_min 15.24; genel PI 0.550
+
+ #     PI   süre menzil   V_s R_min kütle      S   AR   Λo     Γ1/Γ2/Γ3 kıvr üst k alt k  profiller
+ 1  0.520  119.7  107.7 10.93 12.92  1324  0.197  3.2  +34   +5/ -5/ -8   26   140     7  davis_corrected/mh46/s5020/e392
+ 2  0.420  128.5  119.2 13.53 19.79  1182  0.155  4.0  -10  +14/ -1/ +1   47   144    33  goe683/mh46/oa212/m6
+ 3  0.418  134.2  144.9 14.68 23.31  1041  0.115  5.4  +30   +7/-11/-11   51    80    22  goe683/vr13/vr7b/m6
+ 4  0.417  125.4  116.7 13.38 19.35  1181  0.155  4.0  -10  +14/ -1/ -1   43   137    35  goe683/mh46/oa212/s5020
+ 5  0.413  126.7  116.8 13.51 19.73  1202  0.161  3.9  -11  +14/ +2/ +3   43   145    33  goe683/mh46/oa212/s5020
+ 6  0.412  123.9  117.5 13.43 19.50  1197  0.160  3.9  -10  +14/ -1/ +1   43   144    33  goe683/mh46/ag44ct02r/m17
+ 7  0.410  127.2  117.8 13.60 20.00  1200  0.161  3.9  -11  +14/ +1/ +2   43   137    33  goe683/mh46/rc10n1/s5020
+ 8  0.410  101.4  112.5 12.32 16.41  1202  0.161  3.9  -11  +13/ -2/ -2   42   145    33  goe683/oa213/vr7b/ag44ct02r
+ 9  0.408  121.0  119.8 13.46 19.59  1189  0.158  4.0  -11  +14/ -2/ -2   44   137    35  davis_corrected/mh46/s5010/m6
+10  0.407  123.3  114.5 13.38 19.37  1188  0.157  4.0  -10  +14/ -2/ -2   43   137    35  goe683/mh46/oa212/m6
+
+Baskın özellikler (en iyi 10'un medyanı, geçerli nüfusta yüzdelik; <20 ya da >80 seçilim gösterir):
+  u_lam                  en iyi 10:     0.954   nüfus:     0.968   yüzdelik   11 ▼
+  u_ok                   en iyi 10:    13.603   nüfus:    13.940   yüzdelik   13 ▼
+  süre dk                en iyi 10:   124.662   nüfus:   113.922   yüzdelik   87 ▲
+  p                      en iyi 10:     3.722   nüfus:     3.737   yüzdelik   13 ▼
+  (L/D)max               en iyi 10:    11.946   nüfus:    11.494   yüzdelik   87 ▲
+  fg                     en iyi 10:     0.367   nüfus:     0.370   yüzdelik   15 ▼
+  elevon °               en iyi 10:    -3.669   nüfus:    -5.379   yüzdelik   85 ▲
+  menzil km              en iyi 10:   117.190   nüfus:   113.442   yüzdelik   83 ▲
+  seyir W                en iyi 10:    48.746   nüfus:    51.983   yüzdelik   17 ▼
+  c0                     en iyi 10:   474.704   nüfus:   497.407   yüzdelik   17 ▼
+  boy mm                 en iyi 10:   512.902   nüfus:   530.631   yüzdelik   17 ▼
+  ck                     en iyi 10:   187.814   nüfus:   185.245   yüzdelik   83 ▲
+  u_h                    en iyi 10:   138.703   nüfus:   143.152   yüzdelik   19 ▼
+  a_c                    en iyi 10:     0.188   nüfus:     0.179   yüzdelik   81 ▲
+
+Sınıra dayanan genler: burulma1 üst sınırda (3), dihedral2 üst sınırda (15), a_lam üst sınırda (1.0)
+  profil_kok: goe683 ×8, davis_corrected ×2
+  profil_kirilma: mh46 ×8, vr13 ×1, oa213 ×1
+  profil_ucbas: oa212 ×4, vr7b ×2, s5020 ×1, ag44ct02r ×1
+  profil_uc: m6 ×4, s5020 ×3, e392 ×1, m17 ×1
+  yön kararlılığı: üst kuyruk 10/10, uç kıvrımı ≥ 25° 10/10
+  önden biçim: martı ×10

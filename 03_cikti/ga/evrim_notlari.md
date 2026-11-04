@@ -50,3 +50,9 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   zaman aşımı 120–240 s olduğundan bir nesil en yavaş tasarımı saatlerce bekledi (8. nesle kadar ~110 s/nesil).
   Düzeltme: AVL zaman aşımı 30 s (AVL_ZAMAN); takılan tasarım hata olarak geçersiz sayılır. Koşu 8. neslin kontrol
   noktasından --devam ile sürdürüldü (aynı evrim).
+- 10. nesil — DURDURULDU (kullanıcı gözlemi: "hep yassı gövde, yeterince karma yok; dihedral dağılımı da aynı"):
+  birikimli 54 geçerli, 3 niş; nişleme iki yeni aile çıkardı (geri oklu büyük alan, genel PI 0.52; yüksek AR, menzil
+  145 km) ama geçerlilerin çoğu ilk atanın kopyası: y_k 111–114, x_k 275–278, p 3.73–3.75, c0 493–499 (çeyrekler arası),
+  Γ1 çoğunda +14°. Kök neden: rastgele başlangıçta GA ilk bulduğu uygun noktayı iyileştiriyor, başka uygun bölge aramıyor.
+- Düzeltme (temel_tarama_5): iki fazlı evrim. Faz A (ilk 15 nesil) keşif: performansa bakılmaz, uygun/uygunluğa yakın
+  tasarımlar arasında seçimi yalnız gen uzaklığı belirler → farklı uygun aileler. Faz B performans; nişte ≤ 10 (15'ten).

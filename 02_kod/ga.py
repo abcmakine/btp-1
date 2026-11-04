@@ -230,7 +230,7 @@ REZERV_ORAN = 0.3   # her nesilde nüfusun bu oranı, seçilenlerden gen uzayın
                     # gen yayılımı 0.026'ya çöktü, nüfus ilk bulunan uygun atanın tek ailesine döndü)
 
 
-NIS_SIGMA, NIS_K = 0.6, 15   # temizleme (Pétrowski): gen uzayında (0–1 ölçekli) σ yarıçaplı her nişte en çok K tasarım
+NIS_SIGMA, NIS_K = 0.6, 10   # temizleme (Pétrowski): gen uzayında (0–1 ölçekli) σ yarıçaplı her nişte en çok K tasarım
                              # (temel_tarama_3'te rezerv tek başına yetmedi: 10. nesilde geçerlilerin yayılımı 0.031)
 
 
@@ -352,6 +352,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     os.makedirs(KLASOR, exist_ok=True)
     yol = os.path.join(KLASOR, ad + ".csv")
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
+            "faz_a": FAZ_A,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
@@ -423,9 +424,25 @@ def _eps(V, g, g_son):
     return _eps.e0 * max(0.0, 1 - g / tc) ** 2
 
 
+FAZ_A = 0   # iki fazlı evrim: ilk FAZ_A nesil keşif (performansa bakılmaz; uygun/uygunluğa yakın tasarımlar arasında seçimi
+            # yalnız gen uzayındaki uzaklık belirler: birbirinden farklı uygun aileler bulunur), sonra performans.
+            # temel_tarama_4'te geçerlilerin hepsi ilk atanın gövdesi ve dihedralıyla kaldı (y_k 111–114, x_k 275–278)
+
+
+def _amac_kesif(d):
+    return np.zeros(4) if "t_dk" in d else np.full(4, np.inf)
+
+
 def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0):
+    amac_p = amac
     if True:
         for g in range(g0 + 1, g0 + nesil + 1):
+            faz_a = ayar.get("faz_a", FAZ_A)
+            amac = _amac_kesif if g <= faz_a else amac_p
+            if g == faz_a + 1 and faz_a > 0 and all(d is not None for d in D):
+                F = np.array([amac(d) for d in D])          # faz B'ye geçiş: nüfusun amaçları performansa döner
+            elif g <= faz_a:
+                F = np.array([amac(d) if d is not None else np.zeros(4) for d in D])
             if "eps0" in ayar:
                 _eps.e0 = ayar["eps0"]                     # devam: ε programı kontrol noktasından
             e = _eps(V, g, g0 + nesil); ayar["eps0"] = _eps.e0
@@ -492,10 +509,12 @@ if __name__ == "__main__":
     ap.add_argument("--mutasyon", type=float, help="gen başına mutasyon olasılığı = MUTASYON_K / n (varsayılan 2)")
     ap.add_argument("--goc", type=float, help="her nesilde göçmen oranı (varsayılan 0.10)")
     ap.add_argument("--chupitosuz", action="store_true", help="rastgele 0. nesle Chupito konmaz")
+    ap.add_argument("--faz_a", type=int, default=0, help="ilk N nesil keşif fazı (yalnız gen uzaklığı)")
     a = ap.parse_args()
     if a.mutasyon is not None:
         MUTASYON_K = a.mutasyon
     if a.goc is not None:
         GOC_ORAN = a.goc
+    FAZ_A = a.faz_a
     print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
                    not a.chupitosuz))
