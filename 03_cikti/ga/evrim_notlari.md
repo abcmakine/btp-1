@@ -176,3 +176,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Öne oklu bir tasarım şimdiden geçerli: #6, Λo −15°, büyük alanlı (S 0.212, AR 2.9) ve ağır (1376 g); PI'si düşük (0.350). Diğerlerinde ok +12…+31°.
 - Sınıra dayanan gen yok. Yön kararlılığını üst kuyruk sağlıyor (7/7), uç kıvrımı değil.
 - Değerlendirme: mantıklı ilerliyor, müdahale gerekmiyor.
+
+### temel_tarama_10 — 10. nesil
+- Geçerli 111/200 (birikimli 182), ihlal medyanı 0.000, ε 0.025, HV 0.0423. En iyi genel PI 0.557: Chupito'yu (0.550) ilk kez geçti (süre 148 dk / menzil 138 km, 1093 g, S 0.130, AR 4.8, Λo +16°).
+- Seçilim baskısı: en iyi 10'da kuyruk payı yk küçük (54 mm, nüfus 88), Λo yüksek (+32°, nüfus +20°), uç burulma daha negatif (−6.6°), C_L,max ve (L/D)max yüksek. Ucbaş profili s5010'da birleşiyor (8/10); kök ve kırılma profillerinde 3–4 aile var.
+- Çeşitlilik: en iyi 10 en az 3 ayrı aileden geliyor (S 0.13 / 0.16 / 0.18 kümeleri). Önden biçim anhedral ×4, polihedral ×4. Uç kıvrımı ≥ 25° 8/10 (5. nesilde 0/7): kıvrım + üst kuyruk birlikte seçiliyor.
+- Öne ok: geçerli 182 tasarımın 4'ü (en düşük −15°). En iyi 10'da yok; geri ok seçiliyor.
+- SINIRA DAYANAN GEN: d (kırılma geçişinin yarı genişliği) üst sınırda, 45 mm. Daha yumuşak gövde–kanat geçişi isteniyor. Aralığı genişletme kararı ekibe bırakıldı (açık kararlar listesindeki Λo/yk/yt_f/d2 ile birlikte); koşu durdurulmadı.
