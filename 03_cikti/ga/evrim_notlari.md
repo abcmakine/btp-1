@@ -86,3 +86,9 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   ≥ 25° kıvrım. Sınıra dayanan: Λo üst sınırda (35°). Mühendislik: geri ok nötr noktayı geri atıp bataryayla dengelemeyi ve
   kuyruk/kıvrım moment kolunu kolaylaştırıyor; uçan kanatlarda 25–35° olağan. Aralığın (−15…+35°) açılması bir sonraki
   evrimde değerlendirilebilir (ekip kararı); bu evrim sürdürülüyor.
+- 20. nesil: 70 geçerli, ε = 0 (artık kesin Deb kuralı). Süre/menzil sıçraması (147 → 164 dk, 143 → 165 km) incelendi —
+  model açığı DEĞİL, fiziksel olarak tutarlı bir ödünleşim: 16. nesilde küçük alanlı (0.098–0.112 m²), yüksek AR'li
+  (5.6–6.4), hafif (987–1032 g; yapı kütlesi alanla orantılı), dar gövdeli (y_k 40, alt sınır) ve uzun köklü (c0 570)
+  tasarımlar; (L/D)max 14.1–14.6 (Chupito 12.7), seyir 36–38 W. Bedeli stall hızı: V_s 13.9–15.8 m/s, kanat yükü
+  ~90–100 g/dm² → genel PI'da öne geçmiyorlar (dönüş ve irtifa terimleri). C_nβ 0.07–0.11, C_lβ −0.04/−0.10, SM %5–8:
+  kısıtlar içinde. Sınıra dayanan: y_k alt sınırda (40), Λo üst sınırda (35). Karar: devam.
