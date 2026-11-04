@@ -612,6 +612,7 @@ if __name__ == "__main__":
     ap.add_argument("--nis_k", type=int, default=10, help="temizlemede nişte en çok üye")
     ap.add_argument("--nis_sigma", type=float, default=0.6, help="temizleme niş yarıçapı (0–1 ölçekli gen uzayı)")
     ap.add_argument("--modul_mut", type=float, default=0.1, help="blok mutasyonu oranı")
+    ap.add_argument("--panosuz", action="store_true", help="her nesil izleme panolarını çizme (hız; viewer yeterli)")
     a = ap.parse_args()
     if a.mutasyon is not None:
         MUTASYON_K = a.mutasyon
@@ -620,5 +621,6 @@ if __name__ == "__main__":
     FAZ_A = a.faz_a
     OPERATOR, SBX_ETA, MUT_ETA = a.operator, a.sbx_eta, a.mut_eta
     NIS_K, NIS_SIGMA, MODUL_MUT = a.nis_k, a.nis_sigma, a.modul_mut
+    IZLE = not a.panosuz
     print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
                    not a.chupitosuz))

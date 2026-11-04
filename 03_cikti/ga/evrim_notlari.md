@@ -168,3 +168,4 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   [−0.5,−0.5,1.5,1.5], sabit Monte Carlo örnekleri) %0.5'ten ve her senaryonun en iyi PI'sı 0.01'den az arttıysa durur;
   üst sınır 100 nesil. PI eşiği modelin ayırt etme belirsizliğinin (süre ~%3, menzil ~%2) altında.
 - Diğer ayarlar temel_tarama_9 ile aynı (gevşetilmiş yerleşim, tırmanma çıktıları, modül çaprazlaması, nişleme, rezerv, ε).
+- temel_tarama_10: 2. nesil kontrol noktasından 8 işçi ve panosuz (--panosuz) sürdürüldü (kullanıcı: bilgisayarı zorlayabilirsin; 4 fiziksel/8 mantıksal çekirdek, 6 işçiyle yük %96). Sonuçlar değişmez.
