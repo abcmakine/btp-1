@@ -365,6 +365,58 @@ ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
                  "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm"])
 
 
+# --- yakınsama ve durdurma ---
+# Hipervolüm: geçerli tasarımların (birikimli arşiv) Pareto cephesinin, Chupito'ya göre normalize amaç uzayında sabit bir
+# kutunun ne kadarını baskıladığı (Monte Carlo, her nesilde aynı örnek noktalar: farklar gürültüsüz, değer azalmaz).
+# Amaçlar en küçüklenir: (−t/t_ref, −R/R_ref, V_s/V_s,ref, R_min/R_min,ref); kutu [−2, −2, 0.5, 0.4] … [−0.5, −0.5, 1.5, 1.5]
+# (referans noktası: Chupito'nun yarı süre/menzili, 1.5 katı stall hızı ve dönüş yarıçapı).
+# Durdurma: son DURDUR_PENCERE nesilde hipervolüm göreli HV_ESIK'ten ve her senaryonun (ve genelin) en iyi PI'sı PI_ESIK'ten
+# az arttıysa evrim durgunlaşmıştır (PI_ESIK, modelin tasarımları ayırt etme belirsizliğinin altında: süre ~%3, menzil ~%2).
+DURDUR_PENCERE, HV_ESIK, PI_ESIK = 15, 0.005, 0.01
+_HV_ALT, _HV_UST = np.array([-2.0, -2.0, 0.5, 0.4]), np.array([-0.5, -0.5, 1.5, 1.5])
+_HV_ORNEK = []
+
+
+def hipervolum(Fn, n=100000):
+    """Fn: normalize amaçlar (en küçüklenir), satır başına tasarım. Kutunun baskılanan oranı (0–1)."""
+    if not _HV_ORNEK:
+        _HV_ORNEK.append(_HV_ALT + np.random.default_rng(0).random((n, 4)) * (_HV_UST - _HV_ALT))
+    S = _HV_ORNEK[0]
+    Fn = np.asarray(Fn, float)
+    Fn = Fn[np.all(Fn < _HV_UST, axis=1)]
+    if not len(Fn):
+        return 0.0
+    bask = np.zeros(len(S), bool)
+    for i in range(0, len(Fn), 50):
+        bask |= np.any(np.all(Fn[i:i + 50, None, :] <= S[None, :, :], axis=2), axis=0)
+    return float(bask.mean())
+
+
+def yakinsama_durumu(ad):
+    """Birikimli geçerli arşivden: hipervolüm ve her senaryonun en iyi PI'sı."""
+    import ga_izle as gi
+    R = [r for r in gi.oku(ad) if r["gecerli"] and isinstance(r.get("t_dk"), float)]
+    if not R:
+        return 0.0, {}
+    ref = gi.ref_degerler(R)
+    Fn = np.array([[-r["t_dk"] / ref["t_dk"], -r["menzil_km"] / ref["menzil_km"], r["Vs"] / ref["Vs"],
+                    r["Rmin"] / ref["Rmin"]] for r in R])
+    pis = {s: float(max(gi.pi_hesap(r, ref, w) for r in R)) for s, w in gi.senaryolar().items()}
+    return hipervolum(Fn), pis
+
+
+def durgun_mu(gecmis):
+    """gecmis: [(nesil, hv, {senaryo: en iyi PI})]; son pencerede iyileşme eşiklerin altındaysa (True, açıklama)."""
+    if len(gecmis) <= DURDUR_PENCERE:
+        return False, ""
+    (g0, hv0, p0), (g1, hv1, p1) = gecmis[-1 - DURDUR_PENCERE], gecmis[-1]
+    if hv1 <= 0 or not p0:
+        return False, ""
+    d_hv = (hv1 - hv0) / max(hv0, 1e-9)
+    d_pi = max(p1[s] - p0.get(s, -np.inf) for s in p1)
+    return (d_hv < HV_ESIK and d_pi < PI_ESIK), f"{g0}→{g1}: hipervolüm +{100 * d_hv:.2f} %, en büyük PI artışı {d_pi:+.4f}"
+
+
 def _durum_yaz(ad, g, X, Z, F, V, rng, ayar):
     """Nesil sonu kontrol noktası: kaldığı yerden devam (--devam) için nüfus, rastgele üreteç durumu ve ayarlar."""
     yol = os.path.join(KLASOR, ad + "_durum.json")
@@ -398,6 +450,8 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
         baslangic = baslangic or S["ayar"].get("baslangic")
         if "eps0" in S["ayar"]:
             ayar["eps0"] = S["ayar"]["eps0"]
+        if "gecmis" in S["ayar"]:
+            ayar["gecmis"] = S["ayar"]["gecmis"]
         if baslangic:
             import uygun_bolge
             goc_havuz = uygun_bolge.cesitli_baslangic(baslangic, 10**6, tohum)
@@ -515,9 +569,17 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             n_gec = int((V == 0).sum())
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)
                   for j, k in enumerate(["-t", "-R", "Vs", "Rmin"])}
+            hv, pis = yakinsama_durumu(ad)
+            gecmis = ayar.setdefault("gecmis", [])
+            gecmis.append((g, hv, pis))
+            dur, neden = durgun_mu(gecmis)
             _durum_yaz(ad, g, X, Z, F, V, rng, ayar)
             print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, eps {e:.3f}, ihlal medyanı {np.median(V):.3f}, "
-                  f"en iyiler {en}, {time.time()-t0:.0f} s", flush=True)
+                  f"HV {hv:.4f}, genel PI {pis.get('genel', float('nan')):.3f}, en iyiler {en}, {time.time()-t0:.0f} s",
+                  flush=True)
+            if dur:
+                print(f"DURDU (yakınsama): {neden}", flush=True)
+                break
             if IZLE:
                 try:                                       # izleme panoları (03_cikti/ga/izleme_<ad>/), her nesil
                     import ga_izle

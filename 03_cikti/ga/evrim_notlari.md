@@ -156,3 +156,15 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - 15. nesil: birikimli 313 geçerli; en iyi genel PI 0.478 (10.) → 0.555 (Chupito 0.550'yi geçti; temel_tarama_6'da 15.
   nesilde 0.553). ÖNE OK ilerliyor: 47 geçerli öne oklu, en belirgini Λo −12° (Chupito −8.7°'den fazla), en iyi öne oklu
   genel PI 0.428 → 0.511. Gevşetme puanı düşürmedi; 10. nesildeki geri kalış tohum/erken dönem farkıydı.
+- 18. nesilde DURDURULDU (yeni ayarlarla temiz koşu için). Son: en iyi genel PI 0.621, öne oklu geçerliler sürüyor.
+
+## temel_tarama_10 — nüfus 200, yakınsama ile durdurma, 0'dan (tohum 61)
+
+- Nüfus 100 → 200. Gerekçe: (1) gen sayısı kuralı 2–10 × 32 gen = 64–320; (2) 4 amaçlı cepheyi temsil için Das–Dennis
+  referans noktası 84 (6 bölme) – 165 (8 bölme); (3) nişleme kapasitesi: nişte ≤ 5 ve %30 rezervle 100 üye ~14 niş
+  taşır, 20–30 niş için 150–200 gerekir; (4) rastgele 0. nesilde uygun tasarım bulma olasılığı (p ≈ 0.006): N = 100'de
+  %45, 200'de %70 (en az bir). Nesil başına süre ~2 katı.
+- Durdurma: son 15 nesilde hipervolüm (birikimli geçerli cephe, Chupito'ya normalize, kutu [−2,−2,0.5,0.4]…
+  [−0.5,−0.5,1.5,1.5], sabit Monte Carlo örnekleri) %0.5'ten ve her senaryonun en iyi PI'sı 0.01'den az arttıysa durur;
+  üst sınır 100 nesil. PI eşiği modelin ayırt etme belirsizliğinin (süre ~%3, menzil ~%2) altında.
+- Diğer ayarlar temel_tarama_9 ile aynı (gevşetilmiş yerleşim, tırmanma çıktıları, modül çaprazlaması, nişleme, rezerv, ε).
