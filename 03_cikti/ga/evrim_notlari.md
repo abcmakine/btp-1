@@ -78,3 +78,11 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   (anhedral ve martı birlikte), kıvrım −5…60°. En iyi genel PI 0.514 (Chupito 0.55), en iyi süre 144 dk, menzil 138 km
   (Chupito'yu geçiyor), V_s 10.8, R_min 12.6. Dikkat: Λo çoğunlukla +28…35°, üst sınır 35°'e dayanıyor; geri ok hem CG'yi
   hem C_nβ'yi kolaylaştırıyor. Sınıra dayanma sürerse aralığın açılması tartışılabilir. Karar: devam.
+- 11. nesil ~15.5 saat sürdü (diğerleri ~100 s): takılma değil (AVL zaman aşımı 30 s), büyük olasılıkla bilgisayar uykuya
+  geçti; koşu uyanınca kaldığı yerden sürdü, kayıp yok.
+- 15. nesil: 69 geçerli, nüfusta geçerlilerin yayılımı 0.203 (çeşitlilik korunuyor). En iyi genel PI 0.553 — ilk kez
+  Chupito'yu (0.550) geçti: Λo +34°, Γ −6/+2/−12° (anhedral) + 60° kıvrım, küçük üst kuyruk (108 mm), GOE683 kök;
+  137.9 dk, 122.8 km, V_s 11.66, R_min 14.69. En iyi 10: 7 martı, 2 ters martı, 1 anhedral; hepsinde üst kuyruk, 8'inde
+  ≥ 25° kıvrım. Sınıra dayanan: Λo üst sınırda (35°). Mühendislik: geri ok nötr noktayı geri atıp bataryayla dengelemeyi ve
+  kuyruk/kıvrım moment kolunu kolaylaştırıyor; uçan kanatlarda 25–35° olağan. Aralığın (−15…+35°) açılması bir sonraki
+  evrimde değerlendirilebilir (ekip kararı); bu evrim sürdürülüyor.
