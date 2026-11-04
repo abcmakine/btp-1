@@ -105,3 +105,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - 30. nesil: 70 geçerli (nüfus), nesilde değerlendirilen geçerlilerin yayılımı 0.136 (25.) → 0.161 (28.–30.), niş 26 → 28–31,
   en iyi 10'un yayılımı 0.10 → 0.136: daha sıkı nişleme çeşitliliği geri getirmeye başladı. En iyi genel PI 0.617–0.618
   (Chupito 0.550); en iyi süre 170 dk, menzil 165 km, V_s 9.61 m/s, R_min 9.98 m. Karar: devam.
+- 35. nesil (ayrıntılı): en iyi genel PI 0.645 (Chupito 0.550, +%17). Senaryo en iyileri Chupito'yu geçiyor ve fiziksel
+  olarak farklı tasarımlar: süre/menzil → küçük, yüksek AR'li, hafif kanat (S 0.099 m², AR 6.3, 985 g; 173 dk, 165 km,
+  V_s 13.9); dönüş → büyük, düşük AR'li (S 0.219, AR 2.9, 1404 g; V_s 9.4, R_min 9.6); irtifa ve genel → arada (S 0.125,
+  AR 5.0, ~1075 g; ~156 dk, ~145 km, V_s 11.5–11.7). En iyi 10 (genel) tek konsepte toplandı: GOE683 kök, martı (Γ1
+  +12…15°, A'da −8°), Λo 35°, y_k 40, AR 5.0, elevon ≈ 0°, seyir ~40 W — bu, optimumun etrafındaki sömürü; nüfusta 26 niş
+  sürüyor. DİKKAT: dört gen sınırda — y_k alt (40), Λo üst (35°), y_t üst (0.9), A'daki dihedral değişimi alt (−20°):
+  optimum muhtemelen aralık dışında. Öneri: aralıkları gözden geçirip son ayarlarla temiz evrim (temel_tarama_8).
