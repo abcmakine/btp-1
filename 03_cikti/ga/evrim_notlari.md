@@ -125,3 +125,9 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   payı %12 → tek ataya yığılma yok. Öne ok: 0. nesilde 30, 1–5. nesillerde 15–25 değerlendirildi, hiçbiri geçerli değil;
   en küçük ihlal 2.0 → 0.35 (3. nesil) → 0.71; nüfusta 13 öne oklu (rezerv ve kalabalık mesafesi tutuyor). En iyiler:
   142 dk, 137 km, V_s 11.6, R_min 14.5.
+- 10. nesil: 62 geçerli (birikimli 132), 72 niş, yayılım 0.211 (yığılma yok). En iyi genel PI 0.542 (Chupito 0.550).
+  Öne ok: nesil başına 20 → 11 değerlendirme, hiçbiri geçerli değil, en küçük ihlal 0.52 (6.) → 2.0–2.2 (8.–10.):
+  uygunluktan uzaklaşıyorlar; nüfusta 12 (rezerv tutuyor) ama gelişmiyorlar. Bu tohumda geçerliler farklı bir yöne gitti:
+  Λo 9–35° (medyan 18°, temel_tarama_6/7'de ~35°), ilk dış panel dihedralı çoğunlukla anhedral (medyan −11°;
+  temel_tarama_6/7'de martı +12…15°), y_k 40–103. Tohuma bağlılık: farklı başlangıç farklı aileye götürüyor — son sonuç
+  için birkaç tohum gerekli.
