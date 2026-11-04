@@ -611,3 +611,4 @@ btp1/
 - temel_tarama_3 10. nesilde durduruldu (rezerv nüfusu dağınık tuttu ama geçerliler tek aile). Düzeltme: temizleme ile nişleme (σ 0.6, nişte ≤ 15). temel_tarama_4 başlatıldı.
 - temel_tarama_4 9. nesilde 4.5 saat takıldı: AVL bozuk geometride girdi bekliyor, zaman aşımı 120–240 s. AVL_ZAMAN = 30 s; --devam ile 8. nesilden sürdürüldü.
 - temel_tarama_4 10. nesilde durduruldu (geçerliler tek gövde/dihedral; 3 niş). Düzeltme: iki fazlı evrim (faz A 15 nesil keşif), nişte ≤ 10. temel_tarama_5 başlatıldı.
+- temel_tarama_5 iptal (kullanıcı keşif fazını istemedi). temel_tarama_6: modül çaprazlaması, blok mutasyonu (%10), η 10; faz yok.

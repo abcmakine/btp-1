@@ -56,3 +56,16 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   Γ1 çoğunda +14°. Kök neden: rastgele başlangıçta GA ilk bulduğu uygun noktayı iyileştiriyor, başka uygun bölge aramıyor.
 - Düzeltme (temel_tarama_5): iki fazlı evrim. Faz A (ilk 15 nesil) keşif: performansa bakılmaz, uygun/uygunluğa yakın
   tasarımlar arasında seçimi yalnız gen uzaklığı belirler → farklı uygun aileler. Faz B performans; nişte ≤ 10 (15'ten).
+
+## temel_tarama_5 — İPTAL (0. nesilden sonra)
+
+- İki fazlı evrim (ilk 15 nesil keşif) ile başlatıldı; kullanıcı keşif fazını istemedi, 1. nesil bitmeden durduruldu.
+
+## temel_tarama_6 — modül çaprazlaması + blok mutasyonu (keşif fazı yok)
+
+- Gerekçe (kullanıcı: "nesiller arası genlerin yeniden dağılımı ile ilgili ayarları değiştir"): eski SBX genleri ebeveynlerin
+  arasına koyuyor, ebeveynler arasında gen alışverişi yapmıyordu (η 15 çocukları ebeveynlere çok yakın tutar); aynı
+  aileden ebeveynler aynı gövdeyi/dihedralı üretti. Yeni: genler 6 yapı bloğunda (gövde, dış kanat, burulma, dihedral
+  dağılımı, üst kuyruk, alt kuyruk); çocuk her bloğu bütün olarak bir ebeveynden alır, blok içinde SBX η 10; polinom
+  mutasyon η 10; çocukların %10'unda rastgele bir blok tümden yeniden örneklenir. Rezerv (%30), temizleme (nişte ≤ 10),
+  ε-kısıt sürüyor; aynı rastgele başlangıç (tohum 21).
