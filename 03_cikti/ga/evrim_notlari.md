@@ -229,3 +229,12 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Ara aile belirdi: #2, S 0.136, AR 4.6, Λo +35°, 1111 g; 153 dk, V_s 11.1, R_min 13.3. İki ailenin arasını dolduruyor (cephe sürekli hale geliyor).
 - Profil birleşmesi tam: kök goe683 10/10, kırılma oa213 10/10, ucbaş s5010 9/10. Uçta 4 profil. Kalan çeşitlilik planform, ok, dihedral ve kuyruklarda.
 - Sınırdaki genler değişmedi (yk 40, yt_f 0.9).
+
+### temel_tarama_10 — 50. nesil
+- HV 0.0982 (+%4.8), en iyi genel PI 0.665 (+0.005). Durma ölçütüne yaklaşmıyor (HV hâlâ nesil başına ~%1 artıyor).
+- Cephenin iki ucu birlikte ilerledi:
+  - #1, seyirci: S 0.110, AR 5.7, Λo +31°, 1024 g; 167 dk / 154 km (Chupito +%22 / +%22), V_s 12.1.
+  - #2, düşük hızcı: S 0.163, AR 3.8, Λo +35°, 1207 g; V_s 9.75, R_min 10.3 (Chupito −%18 / −%33), süre 139 dk ile Chupito düzeyinde.
+  Genel PI'da ikisi neredeyse eşit (0.665 / 0.664): cephe dengeli.
+- Önden biçim: martı ×5 (ilk kez çoğunluk), polihedral ×3, düz ×2. Martı tipi kanat (kökte yukarı, dışta düz ya da aşağı) yanal kararlılık ile uç verimini birleştiren çözüm olarak seçiliyor.
+- Sınırda yalnız yk 40 kaldı; yt_f sınırdan çekildi.
