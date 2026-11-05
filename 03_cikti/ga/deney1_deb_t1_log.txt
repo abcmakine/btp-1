@@ -1,0 +1,16 @@
+nesil 101/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1184, genel PI 0.701, en iyiler {'-t': -172.86224370838553, '-R': -162.55866556852467, 'Vs': 9.02241, 'Rmin': 8.80141}, 235 s
+nesil 102/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1185, genel PI 0.701, en iyiler {'-t': -172.86224370838553, '-R': -162.55866556852467, 'Vs': 9.02241, 'Rmin': 8.80141}, 464 s
+nesil 103/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1186, genel PI 0.701, en iyiler {'-t': -172.86224370838553, '-R': -162.55866556852467, 'Vs': 9.02241, 'Rmin': 8.80141}, 715 s
+nesil 104/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1186, genel PI 0.701, en iyiler {'-t': -172.86224370838553, '-R': -162.55866556852467, 'Vs': 9.02241, 'Rmin': 8.80141}, 938 s
+nesil 105/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1193, genel PI 0.701, en iyiler {'-t': -174.36338060317155, '-R': -162.55866556852467, 'Vs': 9.02241, 'Rmin': 8.80141}, 1140 s
+nesil 106/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1194, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 1365 s
+nesil 107/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1197, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 1555 s
+nesil 108/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1199, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 1786 s
+nesil 109/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1199, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 2016 s
+nesil 110/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1201, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 2230 s
+nesil 111/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1201, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 2439 s
+nesil 112/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1202, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 2679 s
+nesil 113/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1203, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 2938 s
+nesil 114/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1203, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.02241, 'Rmin': 8.80141}, 3178 s
+nesil 115/115: geçerli 140/200, eps 0.000, ihlal medyanı 0.000, HV 0.1204, genel PI 0.703, en iyiler {'-t': -174.36338060317155, '-R': -162.6610635290287, 'Vs': 9.015694850766533, 'Rmin': 8.788315947075148}, 3413 s
+C:\Users\celeb\Desktop\btp1\02_kod\..\03_cikti\ga\deney1_deb_t1.csv

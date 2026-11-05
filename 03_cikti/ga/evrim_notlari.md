@@ -282,3 +282,23 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   - her biri tohum 1 ve 2 → 6 dal, ~1 saat/dal
 - Karşılaştırma: 115. nesilde HV, genel ve senaryo PI'ları (dalın birikimli arşivinden), geçerli sayısı. 2 tohum istatistik için az; amaç umut veren kuralı seçmek.
 - Kayıtlar: 03_cikti/ga/deney1_<kural>_t<tohum>{.csv,_log.txt}, sıra kaydı deney1_log.txt.
+
+### deney1 sonucu (2026-11-06, 00:20'de bitti; 6 dal × 15 nesil)
+Başlangıç (tt10, 100. nesil): HV 0.1182, genel PI 0.701, en uzun süre 172.9 dk.
+
+| Dal | HV 115 | Genel PI | En uzun süre (dk) | En uzun menzil (km) | Geçerli üye | Geçerli çocuk % (101–115) | Çocuk süre medyanı |
+|---|---|---|---|---|---|---|---|
+| deb t1 | 0.1204 | 0.703 | 174.4 | 162.7 | 140 | 22.4 | 149.0 |
+| deb t2 | 0.1219 | 0.702 | 175.2 | 164.1 | 140 | 20.9 | 153.1 |
+| nabiz t1 | 0.1220 | 0.704 | 175.4 | 166.4 | 141 | 22.9 | 149.5 |
+| nabiz t2 | 0.1219 | 0.703 | 176.4 | 167.7 | 140 | 22.3 | 153.0 |
+| idea t1 | 0.1206 | 0.703 | 173.4 | 163.3 | 100 (+40 IDEA) | 19.9 | 149.8 |
+| idea t2 | 0.1197 | 0.701 | 173.2 | 163.4 | 100 (+40 IDEA) | 20.4 | 151.6 |
+
+Tohum ortalaması: HV deb 0.1212, nabız 0.1220, IDEA 0.1202.
+
+Çıkarımlar:
+- ε nabzı iki tohumda da kontrole eşit ya da üstün; en uzun süre ve menzili iki tohumda da nabız buldu (+1–3 km menzil). Avantaj tutarlı ama küçük: tohumlar arası oynama (deb: 0.0015) nabız–deb farkıyla aynı büyüklükte. 2 tohumla anlamlı denemez.
+- IDEA %20 iki tohumda da kontrolün altında. 40 yeri kalıcı ayırınca geçerli nüfus 140 → 100 iniyor, sınırdan doğan çocuklar da daha sık geçersiz (geçerli çocuk %20 vs %22). Bu problemde kalıcı rezerv işe yaramıyor; kısa süreli gevşetme (nabız) daha iyi.
+- Ortalama tasarım ilerlemiyor: çocukların süre medyanı 149–153 dk (tt10 86–100: 150.4), geçerli çocuk oranı ~%21–23 sabit. HV kazancı cephenin uçlarından geliyor; nüfus cephe boyunca kayıyor. Değerlendirmelerin ~%78'i geçersiz → en büyük verim kaybı burada (fizibilite sınıflandırıcısı adayı).
+- Karar önerisi: tt11'de nabız açık (0.046, 5/2) + bağlı genlerin sınırları genişletilmiş; kural etkisini netlemek isteniyorsa 3–5 tohum.

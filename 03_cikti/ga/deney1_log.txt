@@ -1,0 +1,13 @@
+BASLA deney1_deb_t1 Thu Nov  5 19:05:59 TSS 2026
+BITTI deney1_deb_t1 kod 0 Thu Nov  5 20:02:55 TSS 2026
+BASLA deney1_nabiz_t1 Thu Nov  5 20:02:55 TSS 2026
+BITTI deney1_nabiz_t1 kod 0 Thu Nov  5 20:55:26 TSS 2026
+BASLA deney1_idea_t1 Thu Nov  5 20:55:26 TSS 2026
+BITTI deney1_idea_t1 kod 0 Thu Nov  5 21:45:21 TSS 2026
+BASLA deney1_deb_t2 Thu Nov  5 21:45:21 TSS 2026
+BITTI deney1_deb_t2 kod 0 Thu Nov  5 22:38:14 TSS 2026
+BASLA deney1_nabiz_t2 Thu Nov  5 22:38:14 TSS 2026
+BITTI deney1_nabiz_t2 kod 0 Thu Nov  5 23:26:31 TSS 2026
+BASLA deney1_idea_t2 Thu Nov  5 23:26:31 TSS 2026
+BITTI deney1_idea_t2 kod 0 Fri Nov  6 00:19:55 TSS 2026
+DENEY1 TAMAM Fri Nov  6 00:19:55 TSS 2026
