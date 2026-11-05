@@ -295,7 +295,7 @@ Başlangıç (tt10, 100. nesil): HV 0.1182, genel PI 0.701, en uzun süre 172.6 
 | idea t1 | 0.1206 | 0.703 | 173.4 | 163.3 | 100 (+40 IDEA) | 19.9 | 149.8 |
 | idea t2 | 0.1197 | 0.701 | 173.2 | 163.4 | 100 (+40 IDEA) | 20.4 | 151.6 |
 
-Tohum ortalaması: HV deb 0.1212, nabız 0.1220, IDEA 0.1202.
+Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 
 Çıkarımlar:
 - ε nabzı iki tohumda da kontrole eşit ya da üstün; en uzun süre ve menzili iki tohumda da nabız buldu (+1–3 km menzil). Avantaj tutarlı ama küçük: tohumlar arası oynama (deb: 0.0015) nabız–deb farkıyla aynı büyüklükte. 2 tohumla anlamlı denemez.
