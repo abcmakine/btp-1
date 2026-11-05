@@ -256,3 +256,6 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - 04:12–07:12 arası bilgisayar uykuya/hazırda bekletmeye geçti (62. nesilde); süreçler korundu, uyanınca koşu kaldığı yerden sürdü. Sonuçlar etkilenmez, yalnız duvar saati süresi uzar.
 
 - 63. nesilde oturum kapanınca koşu da durdu; kontrol noktasından sürdürüldü. Kullanıcı kararı: 100 nesil üst sınırı kaldırıldı, koşu yalnız yakınsama ölçütüyle (15 nesilde HV < %0.5 ve her PI < 0.01) durur. 63. nesilde pencere (48→63): HV +%11.4, PI artışları süre 0.024, menzil 0.025, irtifa 0.010, dönüş 0.006, genel 0.026. Ölçüt henüz sağlanmıyor.
+
+- HATA ve DÜZELTME: üst sınır 1000 nesle çıkarılınca ε programının ufku da 1000 oldu (ε, koşunun %20si = 200. nesilde sıfıra inecekti): 64–65. nesillerde ε yeniden 0.046ya açıldı, geçerli 140 → 134. ga.py: ε ufku (eps_son) kontrol noktasında saklanıyor, --eps_son seçeneği eklendi; koşu 65. nesilden --eps_son 100 ile sürdürüldü (ε = 0). Etkisi 2 nesil, ihlalli tasarımlar Deb kuralıyla yeniden elenir.
+- Hız: önbellek isabeti nesil başına 0–1/200. Sürekli genlerde SBX ve mutasyon her çocuğu yeni yapıyor; önbellek yalnız yeniden başlatmada işe yarar. Nesil süresi 282 s (3–10) → 250 s (50–63): hafif düşüş, sebebi tuhaf geometrilerin (AVL zaman aşımı) azalması.

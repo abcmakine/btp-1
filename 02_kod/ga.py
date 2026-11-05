@@ -450,6 +450,8 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
         baslangic = baslangic or S["ayar"].get("baslangic")
         if "eps0" in S["ayar"]:
             ayar["eps0"] = S["ayar"]["eps0"]
+        if "eps_son" in S["ayar"]:
+            ayar["eps_son"] = S["ayar"]["eps_son"]   # ε ufku ilk koşudan sabit: nesil sınırı değişse de ε yeniden açılmaz
         if "gecmis" in S["ayar"]:
             ayar["gecmis"] = S["ayar"]["gecmis"]
         if baslangic:
@@ -495,6 +497,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     return yol
 
 
+EPS_SON = None      # ε ufku (None: ilk koşunun son nesli; kontrol noktasında saklanır)
 EPS_ORAN = 0.2      # ε-kısıt: ε, koşunun bu oranında sıfıra iner (sonrası kesin Deb kuralı)
 EPS_MAX = 0.1       # ε'nin üst sınırı (normalize ihlal; ~%10 kısıt aşımı). temel_tarama_1'de sınırsız ε (~1) GA'nın
                     # C_nβ, iç hacim ve kuyruk biçimi kısıtlarını kalıcı olarak gevşetmesine yol açtı (16 nesilde 0 geçerli)
@@ -533,7 +536,7 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
                 F = np.array([amac(d) if d is not None else np.zeros(4) for d in D])
             if "eps0" in ayar:
                 _eps.e0 = ayar["eps0"]                     # devam: ε programı kontrol noktasından
-            e = _eps(V, g, g0 + nesil); ayar["eps0"] = _eps.e0
+            e = _eps(V, g, ayar.setdefault("eps_son", EPS_SON or g0 + nesil)); ayar["eps0"] = _eps.e0
             rank, cephe = siralama(F, np.where(V <= e, 0.0, V))
             kd = np.zeros(len(F))
             for f in cephe:
@@ -612,6 +615,8 @@ if __name__ == "__main__":
     ap.add_argument("--nis_k", type=int, default=10, help="temizlemede nişte en çok üye")
     ap.add_argument("--nis_sigma", type=float, default=0.6, help="temizleme niş yarıçapı (0–1 ölçekli gen uzayı)")
     ap.add_argument("--modul_mut", type=float, default=0.1, help="blok mutasyonu oranı")
+    ap.add_argument("--eps_son", type=int, default=None,
+                    help="ε programının ufku (nesil); eski kontrol noktasında nesil sınırı değiştirilirse ilk sınırı ver")
     ap.add_argument("--panosuz", action="store_true", help="her nesil izleme panolarını çizme (hız; viewer yeterli)")
     a = ap.parse_args()
     if a.mutasyon is not None:
@@ -622,5 +627,6 @@ if __name__ == "__main__":
     OPERATOR, SBX_ETA, MUT_ETA = a.operator, a.sbx_eta, a.mut_eta
     NIS_K, NIS_SIGMA, MODUL_MUT = a.nis_k, a.nis_sigma, a.modul_mut
     IZLE = not a.panosuz
+    EPS_SON = a.eps_son
     print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
                    not a.chupitosuz))
