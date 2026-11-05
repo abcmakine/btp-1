@@ -284,7 +284,7 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Kayıtlar: 03_cikti/ga/deney1_<kural>_t<tohum>{.csv,_log.txt}, sıra kaydı deney1_log.txt.
 
 ### deney1 sonucu (2026-11-06, 00:20'de bitti; 6 dal × 15 nesil)
-Başlangıç (tt10, 100. nesil): HV 0.1182, genel PI 0.701, en uzun süre 172.9 dk.
+Başlangıç (tt10, 100. nesil): HV 0.1182, genel PI 0.701, en uzun süre 172.6 dk, en uzun menzil 162.6 km.
 
 | Dal | HV 115 | Genel PI | En uzun süre (dk) | En uzun menzil (km) | Geçerli üye | Geçerli çocuk % (101–115) | Çocuk süre medyanı |
 |---|---|---|---|---|---|---|---|
