@@ -222,3 +222,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - İlk 10 sıkıştı (0.643–0.653): 7 seyirci (S ≈ 0.121, AR 5.1, Λo +26–27°) ve 2 düşük hızcı (S ≈ 0.15, Λo +35°; #2 genel PI'da 0.650'ye çıktı: 146 dk, V_s 10.6).
 - Profil birleşmesi belirginleşti: kök goe683 9/10, kırılma oa213 10/10. Uç profilleri hâlâ 4 farklı.
 - SINIRA DAYANANLAR: yk 40 mm alt sınırda (kuyruk bölgesinin konumu; tt7'de de sınırdaydı) ve yt_f 0.9. Alt kuyruk birkaç tasarımda sıfıra indi (0–2 mm): GA alt kuyruğu gereksiz buluyor.
+
+### temel_tarama_10 — 45. nesil
+- HV 0.0937 (+%5.9), en iyi genel PI 0.660 (+0.007): duraklama bitti, yavaş ilerleme sürüyor.
+- Lider: S 0.123, AR 5.1, Λo +26°, 1068 g; 160 dk / 145 km, V_s 11.6, R_min 14.5. 35. neslin liderinden süre/menzilde biraz geri ama düşük hızda daha iyi: daha dengeli.
+- Ara aile belirdi: #2, S 0.136, AR 4.6, Λo +35°, 1111 g; 153 dk, V_s 11.1, R_min 13.3. İki ailenin arasını dolduruyor (cephe sürekli hale geliyor).
+- Profil birleşmesi tam: kök goe683 10/10, kırılma oa213 10/10, ucbaş s5010 9/10. Uçta 4 profil. Kalan çeşitlilik planform, ok, dihedral ve kuyruklarda.
+- Sınırdaki genler değişmedi (yk 40, yt_f 0.9).
