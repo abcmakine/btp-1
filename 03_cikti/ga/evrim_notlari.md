@@ -272,3 +272,13 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Önden biçim: martı ×8, düz ×2 (kırılma–A dihedrali ~+13°, kökte −2°).
 - SINIRA DAYANAN GENLER: yk 40 (alt), Λo +35 (üst), d 45 (üst), u_lam 0.3 (alt), a_h 0 (alt), a_ok 50 (üst). 60. nesildeki tablo genişledi: optimum arama kutusunun dışında. tt11 aralık genişletmesi önerisi geçerli (ekip kararı).
 - Rapor: izleme_temel_tarama_10/nesil_100.{txt,png}.
+
+## deney1 — kısıt kuralı karşılaştırması (2026-11-05, 19:06'da başladı)
+- Soru: 64–65. nesillerde kazara açılan ε (0.046) iki nesilde genel PI'yı 0.689 → 0.695 taşıdı (temiz yol 0.695'i 82. nesilde geçti). Kuralı ara ara bozmak durgunluğu kırıyor mu?
+- Kurulum: temel_tarama_10'un 100. nesil kontrol noktasından 15 nesillik dallar (101–115), tt10 ile aynı ayarlar, --durmasiz. Dallar sırayla:
+  - deb (kontrol): kesin Deb kuralı
+  - nabiz: her 5 nesilde 2 nesil ε = 0.046 (101–102, 106–107, 111–112)
+  - idea: nüfusun %20'si ihlali ≤ 0.05 olan uygunsuz tasarımlara ayrılır, ebeveyn seçiminde uygun sayılır (Singh ve diğ. 2008)
+  - her biri tohum 1 ve 2 → 6 dal, ~1 saat/dal
+- Karşılaştırma: 115. nesilde HV, genel ve senaryo PI'ları (dalın birikimli arşivinden), geçerli sayısı. 2 tohum istatistik için az; amaç umut veren kuralı seçmek.
+- Kayıtlar: 03_cikti/ga/deney1_<kural>_t<tohum>{.csv,_log.txt}, sıra kaydı deney1_log.txt.
