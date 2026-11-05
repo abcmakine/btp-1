@@ -14,6 +14,7 @@ Kullanım: py -3.12 evaluation_log_viewer.py [--ad kosu1]
 """
 import argparse
 import os
+import re
 import tkinter as tk
 from tkinter import ttk
 
@@ -110,8 +111,9 @@ class EvaluationLogViewer(tk.Tk):
             global YENILEME_MS
             YENILEME_MS = 5000
             self.kosu.set(ad); self.oto.set(True); self.yukle(); self._oto()
-        elif kosular:
-            self.kosu.set(ad if ad in kosular else kosular[-1])
+        elif kosular:                                     # ad verilmezse en son yazılan kayıt
+            son = max(kosular, key=lambda k: os.path.getmtime(os.path.join(gi.KLASOR, k + ".csv")))
+            self.kosu.set(ad if ad in kosular else son)
             self.yukle()
 
     # ---------- arayüz ----------
@@ -213,8 +215,9 @@ class EvaluationLogViewer(tk.Tk):
             setattr(self, "can_" + ("i" if ad == "İlerleme" else "g"), can)
 
     def _kosular(self):
-        return sorted(f[:-4] for f in os.listdir(gi.KLASOR)
-                      if f.endswith(".csv") and not f.endswith(("_dogrulama.csv",)) and "duman" not in f)
+        dogal = lambda s: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", s)]   # temel_tarama_10, 9'dan sonra
+        return sorted((f[:-4] for f in os.listdir(gi.KLASOR)
+                       if f.endswith(".csv") and not f.endswith(("_dogrulama.csv",)) and "duman" not in f), key=dogal)
 
     # ---------- veri ----------
     def yukle(self, zorla=False):
