@@ -252,3 +252,5 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Profil birleşmesi neredeyse tam: goe683 / oa213 / oa213 (9/10) / uçta oa213 (5/10).
 - SINIRA DAYANAN DÖRT GEN: Λo +35° (üst), d 45 mm (üst), burulma3 −8° (alt), yk 40 mm (alt). tt7'deki tabloya benziyor. Ara ailenin iyileşmesi büyük olasılıkla ok ve uç burulması sınırlarıyla kesiliyor: optimum arama kutusunun dışında.
 - Karar: koşu durdurulmadı. tt10 durma ölçütüyle bitince temel çizgi olarak kaydedilecek. Aralık genişletmesi (Λo, burulma3, d, yk) ekip kararı; onaylanırsa temel_tarama_11 genişletilmiş aralıklarla 0'dan başlatılacak.
+
+- 04:12–07:12 arası bilgisayar uykuya/hazırda bekletmeye geçti (62. nesilde); süreçler korundu, uyanınca koşu kaldığı yerden sürdü. Sonuçlar etkilenmez, yalnız duvar saati süresi uzar.
