@@ -264,7 +264,7 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 
 ### temel_tarama_10 — 100. nesil (koşu sonu)
 - Koşu 100. nesilde üst sınırla bitti (63 → 100 geri sarılmış yoldan; 63–100 arası 8470 s, ~229 s/nesil). Birikimli 5227 geçerli tasarım, son nüfusta 140/200 geçerli, ε = 0.
-- HV 0.1182 (63: 0.1094, +%8), en iyi genel PI 0.701 (Chupito 0.550, +%27).
+- HV 0.1182 (63: 0.1076, +%9.9), en iyi genel PI 0.701 (Chupito 0.550, +%27).
 - Yakınsama ölçütü SAĞLANMADI: 85→100 penceresinde HV +%2.8 (ölçüt < %0.5), süre PI +0.016, menzil PI +0.017 (ölçüt < 0.01); irtifa +0.001, dönüş 0, genel +0.002. Genel PI doymuş, uçlar (seyirci) hâlâ yavaşça ilerliyor.
 - Senaryo liderleri (PI, 63 → 100): süre 0.979 → 1.008, menzil 0.982 → 1.013 (ikisinde de 97. nesil seyircisi: 173 dk / 161 km, S 0.105, AR 5.9, 1006 g), irtifa 0.932 → 0.947 (V_s 10.22), dönüş 0.070 (58. nesilden beri değişmedi; R_min 8.80, V_s 9.02).
 - Genel lider (94. nesil): S 0.130, AR 4.8, Λo +34°, 1092 g; 157 dk / 143 km, V_s 10.59, R_min 12.13. Chupito'ya göre süre +%15, menzil +%13, V_s −%11, R_min −%21. İlk 10'un 8'i ara aile (S 0.130–0.141, Λo +34–35°), 2'si seyirci.

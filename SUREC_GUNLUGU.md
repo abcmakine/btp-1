@@ -617,3 +617,4 @@ btp1/
 - temel_tarama_7 40. nesilde durduruldu. temel_tarama_8: 0'dan temiz koşu, tohum 37, son ayarlar; öne ok izlenecek.
 - temel_tarama_8 14. nesilde durduruldu. temel_tarama_9: enine batarya yerleşimi, pay 3 mm, SM ≥ %4; tırmanma (150 W) hızı/açısı, 1000 m süresi/enerjisi; 0'dan, tohum 53.
 - temel_tarama_9 18. nesilde durduruldu (genel PI 0.621). temel_tarama_10: nüfus 200, hipervolüm + senaryo PI durgunluğuyla durdurma (15 nesil, %0.5, 0.01), en çok 100 nesil, tohum 61.
+- temel_tarama_10 100. nesilde bitti (64–66 ε hatası sonrası 63'ten geri sarılmış yoldan): genel PI 0.701, HV 0.1182; durma ölçütü sağlanmadı (85→100 HV +%2.8). Altı gen aralık sınırında (Λo, d, a_ok, y_k, u_lam, a_h). Temel çizgi olarak kaydedildi. Rapor 5.9'a sonuç tablosu ve değerlendirme, 5.8 notuna rastgele 0. nesil açıklaması eklendi. Açık: aralık genişletmesi ile temel_tarama_11 (ekip kararı).
