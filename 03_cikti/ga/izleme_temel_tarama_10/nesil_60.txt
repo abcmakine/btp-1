@@ -1,0 +1,38 @@
+temel_tarama_10 — nesil 60 (birikimli 3368 geçerli), genel PI'ya göre en iyi 10
+Chupito: süre 137.1 dk, menzil 126.7 km, V_s 11.91, R_min 15.33; genel PI 0.550
+
+ #     PI   süre menzil   V_s R_min kütle      S   AR   Λo     Γ1/Γ2/Γ3 kıvr üst k alt k  profiller
+ 1  0.687  153.8  138.3 10.54 12.00  1114  0.137  4.6  +35   +0/ +5/ +6   12   139     0  goe683/oa213/oa213/s3010
+ 2  0.684  150.0  133.8 10.27 11.41  1134  0.142  4.4  +35   +0/ +5/ +5   14   138    59  goe683/oa213/oa213/oa213
+ 3  0.683  149.4  133.0 10.24 11.34  1134  0.142  4.4  +35   +0/ +5/ +5   14   139    59  goe683/oa213/oa213/oa213
+ 4  0.680  155.0  140.0 10.79 12.58  1088  0.129  4.8  +34  +13/ +4/ +4    2   138    22  goe683/oa213/oa213/oa213
+ 5  0.679  155.2  140.6 10.83 12.68  1087  0.129  4.9  +34  +11/ +2/ +2    2   137    22  goe683/oa213/oa213/legionair140_sm
+ 6  0.679  147.7  130.9 10.16 11.16  1150  0.147  4.2  +35  +11/ +2/ +2    2   139    21  goe683/oa213/oa213/oa213
+ 7  0.678  161.7  147.9 11.39 14.03  1056  0.119  5.2  +26  +12/ +3/ -7   30   131    12  goe683/oa213/oa213/vr13
+ 8  0.676  145.4  128.8 10.04 10.90  1150  0.147  4.2  +35  +11/ +2/ +2    2   121    24  goe683/oa213/oa213/legionair140_sm
+ 9  0.673  161.0  146.0 11.38 14.01  1064  0.121  5.2  +28  +12/+17/ -2   33   139    55  goe683/oa213/s3010/oa213
+10  0.673  162.9  149.8 11.60 14.55  1040  0.114  5.5  +27  +10/ +0/-11   32   122    60  goe683/oa213/oa213/oa212
+
+Baskın özellikler (en iyi 10'un medyanı, geçerli nüfusta yüzdelik; <20 ya da >80 seçilim gösterir):
+  xk                     en iyi 10:   152.569   nüfus:   210.016   yüzdelik    2 ▼
+  C_L,max                en iyi 10:     1.169   nüfus:     0.954   yüzdelik   96 ▲
+  Γ kırılma–A            en iyi 10:    10.913   nüfus:    -0.013   yüzdelik   94 ▲
+  dihedral2              en iyi 10:    10.913   nüfus:    -0.013   yüzdelik   94 ▲
+  süre dk                en iyi 10:   154.421   nüfus:   135.390   yüzdelik   89 ▲
+  elevon °               en iyi 10:    -0.176   nüfus:    -2.915   yüzdelik   88 ▲
+  (L/D)max               en iyi 10:    13.318   nüfus:    12.507   yüzdelik   87 ▲
+  burulma3               en iyi 10:    -7.905   nüfus:    -4.950   yüzdelik   14 ▼
+  seyir W                en iyi 10:    40.975   nüfus:    45.458   yüzdelik   15 ▼
+  u_h                    en iyi 10:   137.618   nüfus:   132.961   yüzdelik   84 ▲
+  Lo                     en iyi 10:    34.722   nüfus:    26.734   yüzdelik   83 ▲
+  a_h                    en iyi 10:    22.976   nüfus:    52.345   yüzdelik   18 ▼
+  d                      en iyi 10:    44.716   nüfus:    36.316   yüzdelik   82 ▲
+  p                      en iyi 10:     3.626   nüfus:     2.875   yüzdelik   81 ▲
+
+Sınıra dayanan genler: yk alt sınırda (40), Lo üst sınırda (35), d üst sınırda (45), burulma3 alt sınırda (-8)
+  profil_kok: goe683 ×10
+  profil_kirilma: oa213 ×10
+  profil_ucbas: oa213 ×9, s3010 ×1
+  profil_uc: oa213 ×5, legionair140_sm ×2, s3010 ×1, vr13 ×1
+  yön kararlılığı: üst kuyruk 10/10, uç kıvrımı ≥ 25° 3/10
+  önden biçim: martı ×6, polihedral ×3, düz ×1

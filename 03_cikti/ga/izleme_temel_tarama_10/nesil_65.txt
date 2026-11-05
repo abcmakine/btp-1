@@ -1,0 +1,38 @@
+temel_tarama_10 — nesil 65 (birikimli 3645 geçerli), genel PI'ya göre en iyi 10
+Chupito: süre 137.1 dk, menzil 126.7 km, V_s 11.91, R_min 15.33; genel PI 0.550
+
+ #     PI   süre menzil   V_s R_min kütle      S   AR   Λo     Γ1/Γ2/Γ3 kıvr üst k alt k  profiller
+ 1  0.695  154.9  139.4 10.48 11.88  1114  0.137  4.6  +35   +0/ +6/ +7   12   139     5  goe683/oa213/oa213/cal4014l
+ 2  0.693  165.1  150.9 11.38 14.01  1053  0.119  5.3  +28  +10/ +1/ -9   32   120     9  goe683/oa213/s3010/oa212
+ 3  0.691  151.3  135.3 10.25 11.37  1132  0.142  4.4  +35   +0/ +5/ +5   14   138     0  goe683/oa213/oa213/oa213
+ 4  0.689  161.3  147.7 11.16 13.46  1057  0.120  5.2  +26   +5/ +3/ +8    3   138     0  goe683/oa213/oa213/vr13
+ 5  0.688  153.6  138.4 10.52 11.97  1115  0.137  4.6  +35   -0/ +6/ +6   17   138     0  goe683/oa213/oa213/s3010
+ 6  0.687  153.8  138.3 10.54 12.00  1114  0.137  4.6  +35   +0/ +5/ +6   12   139     0  goe683/oa213/oa213/s3010
+ 7  0.686  149.2  135.7 10.26 11.39  1130  0.141  4.4  +35   +5/ +8/ +5    9   138    17  goe683/oa213/oa213/s3010
+ 8  0.685  150.8  135.1 10.33 11.54  1132  0.142  4.4  +35   +0/ +5/ +6   12   126     0  goe683/oa213/oa213/vr15
+ 9  0.685  148.5  133.7 10.18 11.21  1140  0.144  4.3  +35   +5/+10/ +6    9   132    16  goe683/oa213/oa213/s3010
+10  0.684  150.0  133.8 10.27 11.41  1134  0.142  4.4  +35   +0/ +5/ +5   14   138    59  goe683/oa213/oa213/oa213
+
+Baskın özellikler (en iyi 10'un medyanı, geçerli nüfusta yüzdelik; <20 ya da >80 seçilim gösterir):
+  xk                     en iyi 10:   104.270   nüfus:   210.008   yüzdelik    1 ▼
+  C_L,max                en iyi 10:     1.192   nüfus:     0.966   yüzdelik   97 ▲
+  Lo                     en iyi 10:    35.000   nüfus:    26.902   yüzdelik   93 ▲
+  a_h                    en iyi 10:     2.700   nüfus:    52.331   yüzdelik    7 ▼
+  a_ok                   en iyi 10:    44.060   nüfus:    23.712   yüzdelik   92 ▲
+  (L/D)max               en iyi 10:    13.382   nüfus:    12.536   yüzdelik   87 ▲
+  SM                     en iyi 10:     0.066   nüfus:     0.080   yüzdelik   13 ▼
+  d                      en iyi 10:    45.000   nüfus:    36.316   yüzdelik   86 ▲
+  lam                    en iyi 10:     0.519   nüfus:     0.558   yüzdelik   14 ▼
+  a_c                    en iyi 10:     0.148   nüfus:     0.221   yüzdelik   15 ▼
+  V_s                    en iyi 10:    10.406   nüfus:    11.639   yüzdelik   16 ▼
+  R_min                  en iyi 10:    11.708   nüfus:    14.646   yüzdelik   16 ▼
+  u_h                    en iyi 10:   137.763   nüfus:   132.974   yüzdelik   84 ▲
+  süre dk                en iyi 10:   152.471   nüfus:   136.093   yüzdelik   84 ▲
+
+Sınıra dayanan genler: yk alt sınırda (40), Lo üst sınırda (35), d üst sınırda (45)
+  profil_kok: goe683 ×10
+  profil_kirilma: oa213 ×10
+  profil_ucbas: oa213 ×9, s3010 ×1
+  profil_uc: s3010 ×4, oa213 ×2, cal4014l ×1, oa212 ×1
+  yön kararlılığı: üst kuyruk 10/10, uç kıvrımı ≥ 25° 1/10
+  önden biçim: polihedral ×6, düz ×3, martı ×1

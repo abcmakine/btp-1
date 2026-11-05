@@ -261,3 +261,14 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Hız: önbellek isabeti nesil başına 0–1/200. Sürekli genlerde SBX ve mutasyon her çocuğu yeni yapıyor; önbellek yalnız yeniden başlatmada işe yarar. Nesil süresi 282 s (3–10) → 250 s (50–63): hafif düşüş, sebebi tuhaf geometrilerin (AVL zaman aşımı) azalması.
 - GERİ SARMA (kullanıcı kararı: "100 nesil fikrine dönelim, hatanın başladığı yerden geri alalım"): 64–66. nesiller (ε hatası) silindi. 63. nesil kontrol noktası saklanmadığı ve kod değiştiği için tohumla yeniden koşma tutmadı (0. nesil 0 yerine 4 geçerli). Bu yüzden 63. nesil nüfusu CSV kaydından kuruldu: her neslin çocukları ve deterministik çevresel seçim (sec_hayatta, temizleme, rezerv) 0'dan yeniden uygulandı. Doğrulama: 63. nesilde 140, 65. nesilde 134 geçerli (logla aynı); 66. nesil kontrol noktasıyla 188/199 ortak (fark: CSV genleri 4 ondalığa yuvarlı). Rastgele üreteç durumu 66. nesil kontrol noktasından alındı, yani 63 sonrası orijinalden farklı bir rastgele yol. Hatalı dosyalar 03_cikti/ga/hatali_66/ altında. Koşu 63 → 100, ε = 0.
 - Önlem: ga.py artık her 5 nesilde kontrol noktasının yedeğini 03_cikti/ga/yedek_<ad>/durum_<g>.json olarak saklıyor.
+
+### temel_tarama_10 — 100. nesil (koşu sonu)
+- Koşu 100. nesilde üst sınırla bitti (63 → 100 geri sarılmış yoldan; 63–100 arası 8470 s, ~229 s/nesil). Birikimli 5227 geçerli tasarım, son nüfusta 140/200 geçerli, ε = 0.
+- HV 0.1182 (63: 0.1094, +%8), en iyi genel PI 0.701 (Chupito 0.550, +%27).
+- Yakınsama ölçütü SAĞLANMADI: 85→100 penceresinde HV +%2.8 (ölçüt < %0.5), süre PI +0.016, menzil PI +0.017 (ölçüt < 0.01); irtifa +0.001, dönüş 0, genel +0.002. Genel PI doymuş, uçlar (seyirci) hâlâ yavaşça ilerliyor.
+- Senaryo liderleri (PI, 63 → 100): süre 0.979 → 1.008, menzil 0.982 → 1.013 (ikisinde de 97. nesil seyircisi: 173 dk / 161 km, S 0.105, AR 5.9, 1006 g), irtifa 0.932 → 0.947 (V_s 10.22), dönüş 0.070 (58. nesilden beri değişmedi; R_min 8.80, V_s 9.02).
+- Genel lider (94. nesil): S 0.130, AR 4.8, Λo +34°, 1092 g; 157 dk / 143 km, V_s 10.59, R_min 12.13. Chupito'ya göre süre +%15, menzil +%13, V_s −%11, R_min −%21. İlk 10'un 8'i ara aile (S 0.130–0.141, Λo +34–35°), 2'si seyirci.
+- Profiller: goe683 / oa213 / oa213 tam birleşti; uç profili hâlâ dağınık (e174, s5020, oa213, s3010).
+- Önden biçim: martı ×8, düz ×2 (kırılma–A dihedrali ~+13°, kökte −2°).
+- SINIRA DAYANAN GENLER: yk 40 (alt), Λo +35 (üst), d 45 (üst), u_lam 0.3 (alt), a_h 0 (alt), a_ok 50 (üst). 60. nesildeki tablo genişledi: optimum arama kutusunun dışında. tt11 aralık genişletmesi önerisi geçerli (ekip kararı).
+- Rapor: izleme_temel_tarama_10/nesil_100.{txt,png}.
