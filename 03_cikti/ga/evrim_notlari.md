@@ -254,3 +254,5 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Karar: koşu durdurulmadı. tt10 durma ölçütüyle bitince temel çizgi olarak kaydedilecek. Aralık genişletmesi (Λo, burulma3, d, yk) ekip kararı; onaylanırsa temel_tarama_11 genişletilmiş aralıklarla 0'dan başlatılacak.
 
 - 04:12–07:12 arası bilgisayar uykuya/hazırda bekletmeye geçti (62. nesilde); süreçler korundu, uyanınca koşu kaldığı yerden sürdü. Sonuçlar etkilenmez, yalnız duvar saati süresi uzar.
+
+- 63. nesilde oturum kapanınca koşu da durdu; kontrol noktasından sürdürüldü. Kullanıcı kararı: 100 nesil üst sınırı kaldırıldı, koşu yalnız yakınsama ölçütüyle (15 nesilde HV < %0.5 ve her PI < 0.01) durur. 63. nesilde pencere (48→63): HV +%11.4, PI artışları süre 0.024, menzil 0.025, irtifa 0.010, dönüş 0.006, genel 0.026. Ölçüt henüz sağlanmıyor.
