@@ -238,3 +238,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
   Genel PI'da ikisi neredeyse eşit (0.665 / 0.664): cephe dengeli.
 - Önden biçim: martı ×5 (ilk kez çoğunluk), polihedral ×3, düz ×2. Martı tipi kanat (kökte yukarı, dışta düz ya da aşağı) yanal kararlılık ile uç verimini birleştiren çözüm olarak seçiliyor.
 - Sınırda yalnız yk 40 kaldı; yt_f sınırdan çekildi.
+
+### temel_tarama_10 — 55. nesil
+- HV 0.1022 (+%4.1), en iyi genel PI 0.683 (+0.018, 30. nesilden beri en büyük adım).
+- Lider ara aileden: S 0.142, AR 4.4, Λo +35°, 1134 g; 149 dk / 133 km, V_s 10.2, R_min 11.3. Chupito'ya göre süre +%9, menzil +%5, V_s −%14, R_min −%26: dört amaçta birden belirgin üstün, en dengeli tasarım. #2 aynı aileden.
+- Seyirci uç ilerledi: #4, 168 dk / 156 km, 1028 g.
+- Ucbaş profilinde de oa213 öne geçti (6/10): kırılmadan uca oa213 ailesi (oa213/oa212) yerleşiyor.
+- DİKKAT: ilk üçün ikisinde Λo = +35° (üst sınır) ve düşük hızcı ailenin hepsi +35°'te. Raporlayıcı medyana baktığı için işaretlemedi. Ok sınırı genişletilirse ara/düşük hız ailesi daha da ilerleyebilir; ekip kararı (açık kararlar listesinde zaten var). p = 1.0 ve yt_f = 0.9 sınırda.
