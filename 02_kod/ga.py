@@ -465,7 +465,8 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
-            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK}
+            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME,
+            "aralik": {k: [float(LO[i]), float(HI[i])] for i, k in enumerate(_AD)}}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
     if dal:
@@ -562,6 +563,61 @@ IDEA_PAY = 0.0      # IDEA (Singh, Isaacs, Ray ve Smith 2008): nüfusun bu payı
 IDEA_ESIK = 0.05    # tasarımlara ayrılır (en iyi tasarımlar kısıt sınırında; sınırın iki yanından aranır). 0: kapalı
 DURDURMA = True     # yakınsama ölçütüyle durma (deney dallarında kapatılır: dallar aynı nesil sayısıyla karşılaştırılır)
 
+# --genis: temel_tarama_10'da aralık sınırına dayanan genlerin aralıkları genişletilir (temel_tarama_11).
+# Λo 35 → 45°, d 45 → 70 mm, y_k 40 → 25 mm, üst kuyruk λ 0.3 → 0.2 ve h 150 → 200 mm. Alt kuyruk aralığı olduğu gibi
+# (GA onu zaten küçültüyor; a_ok sınırı anlamsız). Model dosyalarına dokunulmaz: yalnız GA'nın arama kutusu büyür.
+GENIS = {"Lo": (-15, 45), "d": (3, 70), "yk": (25, 140), "u_lam": (0.2, 1.0), "u_h": (0, 200)}
+
+
+def genislet():
+    for k, (lo, hi) in GENIS.items():
+        i = _AD.index(k)
+        LO[i], HI[i] = lo, hi
+
+
+# --on_eleme: uygunluk ön elemesi. Çocuk, değerlendirilmeden önce geçmiş değerlendirmelerin (temel_tarama_10, deney1 ve
+# koşunun kendisi; her nesil eklenir) gen uzayındaki en yakın ON_K komşusuna bakılır: hepsi geçersizse ve komşular
+# yakınsa (k. komşu uzaklığı < ON_DMAX, 0–1 ölçekli gen uzayında RMS) çocuk ON_SANS olasılığı dışında atılır ve
+# yerine yenisi üretilir. Sınama (tt10 → deney1 çocukları, genişletilmiş kutu, ON_DMAX 0.4): geçersizlerin %44'ü elenir,
+# geçerlilerin %0.3'ü kaybolur, kalanlarda geçerli oranı %21 → %32. ON_DMAX 0.3'te etki yarıya iner (uzak bölgeye dokunmaz).
+ON_ELEME = False
+ON_K, ON_DMAX, ON_SANS = 10, 0.4, 0.1
+ON_KAYNAK = ["temel_tarama_10"] + [f"deney1_{k}_t{t}" for k in ("deb", "nabiz", "idea") for t in (1, 2)]
+_OE = {}
+
+
+def _oe_yukle(ad):
+    X, Z, y = [], [], []
+    for a in dict.fromkeys(ON_KAYNAK + [ad]):
+        f = os.path.join(KLASOR, a + ".csv")
+        if not os.path.exists(f):
+            continue
+        g_min = 101 if a.startswith("deney1_") else 0          # dallar 0–100'ü temel_tarama_10'dan kopyalar
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            try:
+                if int(r["nesil"]) < g_min:
+                    continue
+                X.append([float(r[k]) for k in _AD])
+                Z.append([KESIKLI[i][1].index(r[KESIKLI[i][0]]) for i in range(len(KESIKLI))])
+                y.append(r["gecerli"] == "True")
+            except (ValueError, KeyError):
+                pass
+    _OE.update(A=(np.array(X) - LO) / (HI - LO), y=np.array(y, bool))
+    print(f"ön eleme: {len(y)} geçmiş değerlendirme ({int(np.sum(y))} geçerli)", flush=True)
+
+
+def _oe_ekle(Xn, Dn):
+    _OE["A"] = np.r_[_OE["A"], (np.asarray(Xn) - LO) / (HI - LO)]
+    _OE["y"] = np.r_[_OE["y"], [bool(d.get("gecerli")) for d in Dn]]
+
+
+def _oe_ret(x):
+    """Komşuların hepsi geçersiz ve yakın mı (atılmaya aday)."""
+    b = (x - LO) / (HI - LO)
+    d = np.sqrt(((_OE["A"] - b) ** 2).mean(1))
+    j = np.argpartition(d, ON_K)[:ON_K]
+    return (not _OE["y"][j].any()) and d[j].max() < ON_DMAX
+
 
 def _nabiz(g, ayar):
     """ε nabzı açık mı: ayar['nabiz_basla']'dan sonra her NABIZ_ARALIK nesilin ilk NABIZ_SURE nesli."""
@@ -585,6 +641,8 @@ def _idea_sec(FA, VA, XA, secilen, n):
 
 def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0):
     amac_p = amac
+    if ON_ELEME and not _OE:
+        _oe_yukle(ad)
     if True:
         for g in range(g0 + 1, g0 + nesil + 1):
             faz_a = ayar.get("faz_a", FAZ_A)
@@ -605,6 +663,7 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             for f in cephe:
                 kd[f] = kalabalik_ortak(F, X, f)
             Xc, Zc = [], []
+            n_ret = 0
             while len(Xc) < nufus:
                 n_r = int(round(REZERV_ORAN * nufus)) if g > 1 else 0   # son n_r üye çeşitlilik rezervi
                 if n_r and rng.random() < REZERV_ORAN:                 # rezerv de ürer (yoksa turnuvada hep kaybeder)
@@ -612,8 +671,13 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
                 else:
                     a, b = turnuva(rank, kd, rng), turnuva(rank, kd, rng)
                 c1, c2 = caprazla(X[a], X[b], rng)
-                Xc += [blok_mutasyonu(mutasyon(c1, rng, MUT_ETA), rng), blok_mutasyonu(mutasyon(c2, rng, MUT_ETA), rng)]
-                Zc += [kesikli_cocuk(Z[a], Z[b], rng), kesikli_cocuk(Z[b], Z[a], rng)]
+                m1, m2 = blok_mutasyonu(mutasyon(c1, rng, MUT_ETA), rng), blok_mutasyonu(mutasyon(c2, rng, MUT_ETA), rng)
+                k1, k2 = kesikli_cocuk(Z[a], Z[b], rng), kesikli_cocuk(Z[b], Z[a], rng)
+                for m, k in ((m1, k1), (m2, k2)):
+                    if ON_ELEME and n_ret < 20 * nufus and _oe_ret(m) and rng.random() >= ON_SANS:
+                        n_ret += 1                              # öngörülen geçersiz: değerlendirmeden at
+                        continue
+                    Xc.append(m); Zc.append(k)
             Xc, Zc = np.array(Xc[:nufus]), np.array(Zc[:nufus])
             n_goc = int(round(GOC_ORAN * nufus))               # göçmenler: havuzdan rastgele ya da yeni rastgele tasarım
             for i in rng.choice(nufus, n_goc, replace=False):
@@ -625,6 +689,9 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             Dc = list(ex.map(_degerlendir, zip(Xc, Zc)))
             for x, z, d in zip(Xc, Zc, Dc):
                 kaydet(yol, g, x, z, d)
+            if ON_ELEME:
+                _oe_ekle(Xc, Dc)
+            n_gec_c = sum(bool(d.get("gecerli")) for d in Dc)
             XA, ZA, DA = np.r_[X, Xc], np.r_[Z, Zc], D + Dc
             FA = np.r_[F, [amac(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
             n_rez = int(round(REZERV_ORAN * nufus))
@@ -647,7 +714,8 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             dur, neden = durgun_mu(gecmis)
             _durum_yaz(ad, g, X, Z, F, V, rng, ayar)
             print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, eps {e:.3f}{' (nabız)' if nabiz else ''}"
-                  f"{f', IDEA {len(s_idea)}' if IDEA_PAY > 0 else ''}, ihlal medyanı {np.median(V):.3f}, "
+                  f"{f', IDEA {len(s_idea)}' if IDEA_PAY > 0 else ''}"
+                  f"{f', ön eleme {n_ret} attı' if ON_ELEME else ''}, geçerli çocuk {n_gec_c}/{len(Dc)}, ihlal medyanı {np.median(V):.3f}, "
                   f"HV {hv:.4f}, genel PI {pis.get('genel', float('nan')):.3f}, en iyiler {en}, {time.time()-t0:.0f} s",
                   flush=True)
             if dur and DURDURMA:
@@ -696,6 +764,8 @@ if __name__ == "__main__":
     ap.add_argument("--idea_pay", type=float, default=0.0, help="nüfusun sınıra yakın uygunsuzlara ayrılan payı (0 kapalı)")
     ap.add_argument("--idea_esik", type=float, default=0.05)
     ap.add_argument("--durmasiz", action="store_true", help="yakınsama ölçütüyle durma (deney dalları)")
+    ap.add_argument("--genis", action="store_true", help="sınıra dayanan genlerin aralıklarını genişlet (GENIS)")
+    ap.add_argument("--on_eleme", action="store_true", help="geçmiş değerlendirmelerle uygunluk ön elemesi")
     a = ap.parse_args()
     if a.mutasyon is not None:
         MUTASYON_K = a.mutasyon
@@ -709,5 +779,8 @@ if __name__ == "__main__":
     EPS_NABIZ, NABIZ_ARALIK, NABIZ_SURE = a.eps_nabiz, a.nabiz_aralik, a.nabiz_sure
     IDEA_PAY, IDEA_ESIK = a.idea_pay, a.idea_esik
     DURDURMA = not a.durmasiz
+    if a.genis:
+        genislet()
+    ON_ELEME = a.on_eleme
     print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
                    not a.chupitosuz, a.dal, a.dal_nesil))
