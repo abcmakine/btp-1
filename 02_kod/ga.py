@@ -432,8 +432,26 @@ def _durum_yaz(ad, g, X, Z, F, V, rng, ayar):
 YEDEK_ARALIK = 5
 
 
+def _dal_kur(kaynak, g, ad):
+    """Deney dalı: kaynak koşunun g. nesil kontrol noktası (g yoksa son nokta) ve o nesle kadarki kaydı <ad> adıyla
+    kopyalanır; dal oradan kendi tohumu ve ayarlarıyla sürer (hipervolüm aynı geçmişten hesaplanır)."""
+    import csv
+    yol = (os.path.join(KLASOR, f"yedek_{kaynak}", f"durum_{g}.json") if g is not None
+           else os.path.join(KLASOR, kaynak + "_durum.json"))
+    S = json.load(open(yol))
+    g = int(S["nesil"])
+    S["ayar"]["gecmis"] = [h for h in S["ayar"].get("gecmis", []) if h[0] <= g]
+    S["ayar"]["dal"] = {"kaynak": kaynak, "nesil": g}
+    json.dump(S, open(os.path.join(KLASOR, ad + "_durum.json"), "w"))
+    with open(os.path.join(KLASOR, kaynak + ".csv"), newline="", encoding="utf-8") as fi, \
+            open(os.path.join(KLASOR, ad + ".csv"), "w", newline="", encoding="utf-8") as fo:
+        r, w = csv.reader(fi), csv.writer(fo)
+        w.writerow(next(r))
+        w.writerows(s for s in r if int(s[0]) <= g)
+
+
 def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="performans", devam=False,
-             nesil0=None, chupito=True):
+             nesil0=None, chupito=True, dal=None, dal_nesil=None):
     """baslangic: uygun bölge taramasının adı ('+' ile birden çok); verilirse 0. nesil oradaki geçerli tasarımlardan
     gen uzayında birbirine en uzak olanlardır ve göçmenler de o havuzdan gelir; verilmezse Latin hiperküp.
     nesil0: hazır bir 0. nesil kaydı (ör. nesil0_100); verilirse 0. nesil doğrudan o kayıttaki tasarımlardır.
@@ -446,21 +464,27 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     yol = os.path.join(KLASOR, ad + ".csv")
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
-            "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN}
+            "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
+            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
+    if dal:
+        _dal_kur(dal, dal_nesil, ad)
+        devam = True
     if devam:
         S = json.load(open(os.path.join(KLASOR, ad + "_durum.json")))
         g0 = int(S["nesil"]); X, Z = np.array(S["X"]), np.array(S["Z"]).astype(int)
         F, V = np.array(S["F"], float), np.array(S["V"], float)
-        rng.bit_generator.state = S["rng"]
+        if not dal:
+            rng.bit_generator.state = S["rng"]           # dal: kaynağın üreteci değil kendi tohumu (dallar ayrışsın)
         baslangic = baslangic or S["ayar"].get("baslangic")
         if "eps0" in S["ayar"]:
             ayar["eps0"] = S["ayar"]["eps0"]
         if "eps_son" in S["ayar"]:
             ayar["eps_son"] = S["ayar"]["eps_son"]   # ε ufku ilk koşudan sabit: nesil sınırı değişse de ε yeniden açılmaz
-        if "gecmis" in S["ayar"]:
-            ayar["gecmis"] = S["ayar"]["gecmis"]
+        for k in ("gecmis", "dal", "nabiz_basla"):
+            if k in S["ayar"]:
+                ayar[k] = S["ayar"][k]
         if baslangic:
             import uygun_bolge
             goc_havuz = uygun_bolge.cesitli_baslangic(baslangic, 10**6, tohum)
@@ -531,6 +555,34 @@ def _amac_kesif(d):
     return np.zeros(4) if "t_dk" in d else np.full(4, np.inf)
 
 
+EPS_NABIZ = 0.0     # ε nabzı: her NABIZ_ARALIK nesilde bir, NABIZ_SURE nesil boyunca ε en az bu değere açılır (0: kapalı).
+NABIZ_ARALIK, NABIZ_SURE = 5, 2   # temel_tarama_10'da 64–65. nesillerde kazara açılan ε (0.046) iki nesilde genel PI'yı
+                                  # 0.689'dan 0.695'e taşıdı; temiz yol 0.695'i ancak 82. nesilde geçti (tek gözlem)
+IDEA_PAY = 0.0      # IDEA (Singh, Isaacs, Ray ve Smith 2008): nüfusun bu payı, ihlali IDEA_ESIK'in altındaki uygunsuz
+IDEA_ESIK = 0.05    # tasarımlara ayrılır (en iyi tasarımlar kısıt sınırında; sınırın iki yanından aranır). 0: kapalı
+DURDURMA = True     # yakınsama ölçütüyle durma (deney dallarında kapatılır: dallar aynı nesil sayısıyla karşılaştırılır)
+
+
+def _nabiz(g, ayar):
+    """ε nabzı açık mı: ayar['nabiz_basla']'dan sonra her NABIZ_ARALIK nesilin ilk NABIZ_SURE nesli."""
+    if EPS_NABIZ <= 0:
+        return False
+    k = (g - ayar.setdefault("nabiz_basla", g)) % NABIZ_ARALIK
+    return k < NABIZ_SURE
+
+
+def _idea_sec(FA, VA, XA, secilen, n):
+    """Seçilmeyenler arasında ihlali (0, IDEA_ESIK] olan tasarımlardan, amaçlara göre (uygunmuş gibi) en iyi n'i."""
+    if n <= 0:
+        return []
+    alinan = set(int(i) for i in secilen)
+    aday = [i for i in range(len(VA)) if i not in alinan and 0 < VA[i] <= IDEA_ESIK and np.all(np.isfinite(FA[i]))]
+    if not aday:
+        return []
+    s, _ = sec_hayatta(FA[aday], np.zeros(len(aday)), min(n, len(aday)), XA[aday])
+    return [aday[i] for i in s]
+
+
 def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0):
     amac_p = amac
     if True:
@@ -544,7 +596,11 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             if "eps0" in ayar:
                 _eps.e0 = ayar["eps0"]                     # devam: ε programı kontrol noktasından
             e = _eps(V, g, ayar.setdefault("eps_son", EPS_SON or g0 + nesil)); ayar["eps0"] = _eps.e0
-            rank, cephe = siralama(F, np.where(V <= e, 0.0, V))
+            nabiz = _nabiz(g, ayar)
+            if nabiz:
+                e = max(e, EPS_NABIZ)
+            e_ebeveyn = max(e, IDEA_ESIK) if IDEA_PAY > 0 else e   # IDEA üyeleri ebeveyn seçiminde uygun sayılır
+            rank, cephe = siralama(F, np.where(V <= e_ebeveyn, 0.0, V))
             kd = np.zeros(len(F))
             for f in cephe:
                 kd[f] = kalabalik_ortak(F, X, f)
@@ -572,9 +628,15 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             XA, ZA, DA = np.r_[X, Xc], np.r_[Z, Zc], D + Dc
             FA = np.r_[F, [amac(d) for d in Dc]]; VA = np.r_[V, [ihlal(d) for d in Dc]]
             n_rez = int(round(REZERV_ORAN * nufus))
+            n_idea = int(round(IDEA_PAY * nufus))
             sira, _ = sec_hayatta(FA, np.where(VA <= e, 0.0, VA), len(FA), XA)   # tüm adaylar, iyiden kötüye
-            s = temizleme(list(sira), XA, nufus - n_rez)
-            s = np.r_[s, cesitlilik_rezervi(list(s), XA, n_rez)].astype(int)
+            s = list(temizleme(list(sira), XA, nufus - n_rez - n_idea))
+            s_idea = _idea_sec(FA, VA, XA, s, n_idea)
+            if len(s_idea) < n_idea:                           # yeterli sınır adayı yoksa yer olağan sırayla dolar
+                s = list(temizleme(list(sira), XA, nufus - n_rez - len(s_idea)))
+                s_idea = _idea_sec(FA, VA, XA, s, n_idea)
+            s = s + s_idea                                     # rezerv sonda kalır (ebeveyn seçimi son n_rez'i rezerv sayar)
+            s = np.r_[s, cesitlilik_rezervi(s, XA, n_rez)].astype(int)
             X, Z, D, F, V = XA[s], ZA[s], [DA[i] for i in s], FA[s], VA[s]
             n_gec = int((V == 0).sum())
             en = {k: (float(np.min(F[V == 0][:, j])) if n_gec else None)
@@ -584,10 +646,11 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
             gecmis.append((g, hv, pis))
             dur, neden = durgun_mu(gecmis)
             _durum_yaz(ad, g, X, Z, F, V, rng, ayar)
-            print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, eps {e:.3f}, ihlal medyanı {np.median(V):.3f}, "
+            print(f"nesil {g}/{g0 + nesil}: geçerli {n_gec}/{nufus}, eps {e:.3f}{' (nabız)' if nabiz else ''}"
+                  f"{f', IDEA {len(s_idea)}' if IDEA_PAY > 0 else ''}, ihlal medyanı {np.median(V):.3f}, "
                   f"HV {hv:.4f}, genel PI {pis.get('genel', float('nan')):.3f}, en iyiler {en}, {time.time()-t0:.0f} s",
                   flush=True)
-            if dur:
+            if dur and DURDURMA:
                 print(f"DURDU (yakınsama): {neden}", flush=True)
                 break
             if IZLE:
@@ -625,6 +688,14 @@ if __name__ == "__main__":
     ap.add_argument("--eps_son", type=int, default=None,
                     help="ε programının ufku (nesil); eski kontrol noktasında nesil sınırı değiştirilirse ilk sınırı ver")
     ap.add_argument("--panosuz", action="store_true", help="her nesil izleme panolarını çizme (hız; viewer yeterli)")
+    ap.add_argument("--dal", help="deney dalı: bu koşunun kontrol noktasından --ad adıyla, --tohum ile sür")
+    ap.add_argument("--dal_nesil", type=int, help="dalın başlayacağı nesil (yedek_<dal>/durum_<g>.json; yoksa son nokta)")
+    ap.add_argument("--eps_nabiz", type=float, default=0.0, help="ε nabzı düzeyi (ör. 0.046; 0 kapalı)")
+    ap.add_argument("--nabiz_aralik", type=int, default=5)
+    ap.add_argument("--nabiz_sure", type=int, default=2)
+    ap.add_argument("--idea_pay", type=float, default=0.0, help="nüfusun sınıra yakın uygunsuzlara ayrılan payı (0 kapalı)")
+    ap.add_argument("--idea_esik", type=float, default=0.05)
+    ap.add_argument("--durmasiz", action="store_true", help="yakınsama ölçütüyle durma (deney dalları)")
     a = ap.parse_args()
     if a.mutasyon is not None:
         MUTASYON_K = a.mutasyon
@@ -635,5 +706,8 @@ if __name__ == "__main__":
     NIS_K, NIS_SIGMA, MODUL_MUT = a.nis_k, a.nis_sigma, a.modul_mut
     IZLE = not a.panosuz
     EPS_SON = a.eps_son
+    EPS_NABIZ, NABIZ_ARALIK, NABIZ_SURE = a.eps_nabiz, a.nabiz_aralik, a.nabiz_sure
+    IDEA_PAY, IDEA_ESIK = a.idea_pay, a.idea_esik
+    DURDURMA = not a.durmasiz
     print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
-                   not a.chupitosuz))
+                   not a.chupitosuz, a.dal, a.dal_nesil))
