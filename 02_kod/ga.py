@@ -423,6 +423,13 @@ def _durum_yaz(ad, g, X, Z, F, V, rng, ayar):
     json.dump({"nesil": g, "X": np.asarray(X).tolist(), "Z": np.asarray(Z).tolist(), "F": np.asarray(F).tolist(),
                "V": np.asarray(V).tolist(), "rng": rng.bit_generator.state, "ayar": ayar}, open(yol + ".tmp", "w"))
     os.replace(yol + ".tmp", yol)
+    if g % YEDEK_ARALIK == 0:                          # yedek: kontrol noktası üzerine yazılsa da bu nesle dönülebilir
+        import shutil
+        os.makedirs(os.path.join(KLASOR, "yedek_" + ad), exist_ok=True)
+        shutil.copyfile(yol, os.path.join(KLASOR, "yedek_" + ad, f"durum_{g}.json"))
+
+
+YEDEK_ARALIK = 5
 
 
 def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="performans", devam=False,
