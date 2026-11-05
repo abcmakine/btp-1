@@ -245,3 +245,10 @@ model (Ncrit 5, ΔC_D0 0.008, η 0.4, P_av 6 W), uyarlamalı kesitler, A–B dih
 - Seyirci uç ilerledi: #4, 168 dk / 156 km, 1028 g.
 - Ucbaş profilinde de oa213 öne geçti (6/10): kırılmadan uca oa213 ailesi (oa213/oa212) yerleşiyor.
 - DİKKAT: ilk üçün ikisinde Λo = +35° (üst sınır) ve düşük hızcı ailenin hepsi +35°'te. Raporlayıcı medyana baktığı için işaretlemedi. Ok sınırı genişletilirse ara/düşük hız ailesi daha da ilerleyebilir; ekip kararı (açık kararlar listesinde zaten var). p = 1.0 ve yt_f = 0.9 sınırda.
+
+### temel_tarama_10 — 60. nesil
+- HV 0.1061 (+%3.8), en iyi genel PI 0.687 (+0.004). İlerleme yavaşlıyor.
+- İlk 10'un 7'si ara aile (S 0.129–0.147, AR 4.2–4.9, Λo +34–35°). Lider: S 0.137, AR 4.6, 1114 g; 154 dk / 138 km, V_s 10.5, R_min 12.0; alt kuyruk 0.
+- Profil birleşmesi neredeyse tam: goe683 / oa213 / oa213 (9/10) / uçta oa213 (5/10).
+- SINIRA DAYANAN DÖRT GEN: Λo +35° (üst), d 45 mm (üst), burulma3 −8° (alt), yk 40 mm (alt). tt7'deki tabloya benziyor. Ara ailenin iyileşmesi büyük olasılıkla ok ve uç burulması sınırlarıyla kesiliyor: optimum arama kutusunun dışında.
+- Karar: koşu durdurulmadı. tt10 durma ölçütüyle bitince temel çizgi olarak kaydedilecek. Aralık genişletmesi (Λo, burulma3, d, yk) ekip kararı; onaylanırsa temel_tarama_11 genişletilmiş aralıklarla 0'dan başlatılacak.
