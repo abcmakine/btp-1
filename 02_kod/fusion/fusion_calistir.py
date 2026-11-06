@@ -29,9 +29,21 @@ def calistir(kod, zaman_asimi=600):
         if time.time() - t0 > zaman_asimi:
             raise TimeoutError('Fusion yanıt vermedi; Fusion açık ve FusionKopru çalışıyor mu?')
         time.sleep(0.1)
-    with open(hedef, encoding='utf-8') as f:
-        sonuc = json.load(f)
-    os.remove(hedef)
+    for deneme in range(50):                     # köprü dosyayı henüz yazıyor olabilir (PermissionError / yarım JSON)
+        try:
+            with open(hedef, encoding='utf-8') as f:
+                sonuc = json.load(f)
+            break
+        except (PermissionError, ValueError):
+            time.sleep(0.1)
+    else:
+        raise RuntimeError('köprü yanıtı okunamadı: ' + hedef)
+    for deneme in range(50):
+        try:
+            os.remove(hedef)
+            break
+        except PermissionError:
+            time.sleep(0.1)
     return sonuc
 
 
