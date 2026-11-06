@@ -22,7 +22,12 @@ def calistir(kod, zaman_asimi=600):
     gecici = os.path.join(GELEN, is_id + '.tmp')
     with open(gecici, 'w', encoding='utf-8') as f:
         f.write(kod)
-    os.replace(gecici, os.path.join(GELEN, is_id + '.py'))
+    for deneme in range(50):
+        try:
+            os.replace(gecici, os.path.join(GELEN, is_id + '.py'))
+            break
+        except PermissionError:
+            time.sleep(0.1)
     hedef = os.path.join(GIDEN, is_id + '.json')
     t0 = time.time()
     while not os.path.exists(hedef):
