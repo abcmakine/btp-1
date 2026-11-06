@@ -1,0 +1,8 @@
+BASLA (deneme 1) Fri Nov  6 00:57:54 TSS 2026
+CIKIS kod 1 Fri Nov  6 05:42:07 TSS 2026
+DEVAM 61. nesilden (deneme 2) Fri Nov  6 05:42:07 TSS 2026
+CIKIS kod 1 Fri Nov  6 05:42:47 TSS 2026
+DURDURULDU (kullanıcı PC'yi kapatıyor) Fri Nov  6 05:43:04 TSS 2026; kontrol noktası 61, CSV'den yarım kalan 62. nesil çıkarıldı
+DEVAM 61. nesilden (deneme 1) Fri Nov  6 23:33:16 TSS 2026
+CIKIS kod 0 Sat Nov  7 02:20:05 TSS 2026
+TT11 TAMAM Sat Nov  7 02:20:05 TSS 2026

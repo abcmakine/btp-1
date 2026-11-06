@@ -302,3 +302,28 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - IDEA %20 iki tohumda da kontrolün altında. 40 yeri kalıcı ayırınca geçerli nüfus 140 → 100 iniyor, sınırdan doğan çocuklar da daha sık geçersiz (geçerli çocuk %20 vs %22). Bu problemde kalıcı rezerv işe yaramıyor; kısa süreli gevşetme (nabız) daha iyi.
 - Ortalama tasarım ilerlemiyor: çocukların süre medyanı 149–153 dk (tt10 86–100: 150.4), geçerli çocuk oranı ~%21–23 sabit. HV kazancı cephenin uçlarından geliyor; nüfus cephe boyunca kayıyor. Değerlendirmelerin ~%78'i geçersiz → en büyük verim kaybı burada (fizibilite sınıflandırıcısı adayı).
 - Karar önerisi: tt11'de nabız açık (0.046, 5/2) + bağlı genlerin sınırları genişletilmiş; kural etkisini netlemek isteniyorsa 3–5 tohum.
+
+## temel_tarama_11 — genişletilmiş sınırlar + kNN ön eleme + ε nabzı, 0'dan (tohum 71)
+- Ayarlar: tt10 ile aynı (nüfus 200, modül çaprazlama, nişleme k5 σ0.8, --durmasiz) + `--genis` (Lo −15–45°, d 3–70, yk 25–140, u_lam 0.2–1.0, u_h 0–200) + `--on_eleme` (k10, ON_DMAX 0.4, %10 şans) + ε nabzı 0.046 (5'te 2).
+- 61. nesilde PC kapatıldı, kontrol noktasından sürdü (62. nesil AVL aksaklığı ve kirli önbellek temizlendi, bkz. SUREC_GUNLUGU). 2026-11-07 02:20'de bitti.
+
+| Nesil | tt10 HV / PI | tt11 HV / PI |
+|---|---|---|
+| 10 | 0.0423 / 0.557 | 0.0520 / 0.593 |
+| 30 | 0.0774 / 0.632 | 0.0917 / 0.656 |
+| 50 | 0.0982 / 0.665 | 0.1103 / 0.685 |
+| 80 | 0.1133 / 0.693 | 0.1174 / 0.695 |
+| 90 | 0.1162 / 0.699 | 0.1182 / 0.698 |
+| 100 | 0.1182 / 0.701 | 0.1191 / 0.700 |
+
+- Arşivde geçerli tasarım 7064 / 20200 (tt10: 5227). Geçerli çocuk ortalaması 70.6/200 (%35; tt10 ~%21). Ön eleme nesil başına ortalama 42 çocuğu XFOIL/AVL'ye göndermeden attı.
+- En uzun süre 172.0 dk (tt10 172.6), genel lider PI 0.700: 165 dk, 150 km, 1045 g, Lo 36°, c0 460 mm, u_h 105 mm.
+- Çıkarım: genişletme + ön eleme yakınsamayı ~20–30 nesil öne çekti (50. nesilde tt10'un 70. nesil düzeyi), ama 100. nesilde aynı tavana (HV ~0.118–0.119, PI ~0.70) varıyor. Tavan arama yönteminden değil, tasarım uzayından/modelden geliyor → sonraki kazanç yeni profiller ya da yeni yapılandırmadan beklenmeli.
+- Liderler görseli: izleme_temel_tarama_11/liderler.png.
+
+### Kuyruksuz test (tt11'in en iyi 40 tasarımı, u_h = a_h = 0)
+- 40 tasarımın 40'ı da yalnızca C_nβ < 0.03 ile geçersiz; başka kısıt (hacim, kalınlık, statik pay, tırmanma) bozulmadı.
+- C_nβ medyanı 0.0368 → 0.0155 (aralık 0.008–0.023); sınırın yarısı.
+- Kazanç küçük: süre medyanı 161.2 → 163.3 dk (+%1.3), kütle −2 g.
+- Sonuç: kuyruksuz yapılandırmanın önündeki engel gövde/profil kalınlığı değil, yön kararlılığı. Merkez profili hacim kısıtını zaten karşılıyor. Kuyruksuz için C_nβ'yı ok açısı/uç dihedrali/kanatçık (winglet) ile sağlamak ya da sınırı (0.03, geçici) gözden geçirmek gerekiyor. Kalın, C_m≈0 merkez profili kuyruklu tasarımda da kök veteri (c0 ≥ 353 mm, goe683) kısaltarak kazanç verebilir → CST profil GA'sı bunu sınayacak.
+- Kayıt: kuyruksuz_temel_tarama_11.csv

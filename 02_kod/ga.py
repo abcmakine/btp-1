@@ -42,7 +42,15 @@ GA_NCHORD, GA_SERIT = 6, 10.0                              # GA'da AVL çözün�
 
 def kutuphane():
     oku_ = lambda ad: [r["profil"] for r in csv.DictReader(open(os.path.join(TARAMA, ad), encoding="utf-8"))]
-    return oku_("merkez_secilen.csv"), oku_("secilen.csv")
+    M, K = oku_("merkez_secilen.csv"), oku_("secilen.csv")
+    if os.environ.get("GA_CST"):                           # --cst: CST profil GA'sının 20 profili (işçiler de görsün diye ortam değişkeni)
+        C = list(csv.DictReader(open(os.path.join(KOK, "03_cikti", "cst_profil", "secilen.csv"), encoding="utf-8")))
+        M = M + [r["profil"] for r in C if float(r["tc"]) >= CST_MERKEZ_TC]
+        K = K + [r["profil"] for r in C if float(r["tc"]) <= CST_KANAT_TC]
+    return M, K
+
+
+CST_MERKEZ_TC, CST_KANAT_TC = 0.12, 0.16                   # CST profillerinden kök listesine / kanat listesine girenler
 
 
 MERKEZ, KANAT = kutuphane()
@@ -465,7 +473,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
-            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME,
+            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")),
             "aralik": {k: [float(LO[i]), float(HI[i])] for i, k in enumerate(_AD)}}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
@@ -582,7 +590,7 @@ def genislet():
 # geçerlilerin %0.3'ü kaybolur, kalanlarda geçerli oranı %21 → %32. ON_DMAX 0.3'te etki yarıya iner (uzak bölgeye dokunmaz).
 ON_ELEME = False
 ON_K, ON_DMAX, ON_SANS = 10, 0.4, 0.1
-ON_KAYNAK = ["temel_tarama_10"] + [f"deney1_{k}_t{t}" for k in ("deb", "nabiz", "idea") for t in (1, 2)]
+ON_KAYNAK = ["temel_tarama_10", "temel_tarama_11"] + [f"deney1_{k}_t{t}" for k in ("deb", "nabiz", "idea") for t in (1, 2)]
 _OE = {}
 
 
