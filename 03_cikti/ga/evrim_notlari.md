@@ -347,3 +347,24 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 | 33 | — | 0.0941 / 0.670 |
 
 - Kökte CST profilleri hemen baskın oldu (10. nesil geçerlilerde cst11 32, cst14 10, cst15 9, cst10 8, cst17 8); kırılmada cst03, uçta cst05 de görünüyor. c0 medyanı 496 mm (10. nesil).
+
+### temel_tarama_12 sonucu (2026-11-07 22:17'de bitti)
+
+| Nesil | tt10 HV / PI | tt11 HV / PI | tt12 HV / PI | tt12 en uzun süre / menzil |
+|---|---|---|---|---|
+| 40 | 0.0885 / 0.653 | 0.1047 / 0.679 | 0.1024 / 0.687 | 170.8 dk / 166.9 km |
+| 50 | 0.0982 / 0.665 | 0.1103 / 0.685 | 0.1126 / 0.696 | 176.0 / 167.3 |
+| 60 | 0.1061 / 0.687 | 0.1139 / 0.694 | 0.1178 / 0.702 | 176.0 / 169.9 |
+| 70 | — | 0.1160 / 0.694 | 0.1227 / 0.707 | 178.6 / 171.2 |
+| 80 | 0.1133 / 0.693 | 0.1174 / 0.695 | 0.1268 / 0.719 | 179.8 / 176.2 |
+| 90 | 0.1162 / 0.699 | 0.1182 / 0.698 | 0.1295 / 0.719 | 181.4 / 176.2 |
+| 100 | 0.1182 / 0.701 | 0.1191 / 0.700 | **0.1317 / 0.719** | **183.0 / 176.2** |
+
+- HV +%10.6, genel PI +0.019, en uzun süre +11 dk, en uzun menzil +15 km (tt11'e göre). tt10/tt11'in 0.119 tavanı profil kütüphanesinden geliyormuş. 100. nesilde HV hâlâ artıyor (90→100: +0.0022), tavana varılmadı.
+- Geçerli çocuk ortalaması 63/200 (tt11: 71). Arşivde 6312 geçerli tasarım.
+- Genel lider (nesil 84): 174 dk, 164 km, 996 g, V_s 11.8, R_min 15.0; Λo 44.7°, c0 543 mm, ck 140 mm, kök cst18, kırılma/uç başı oa213, uç s5010.
+- En iyi 50 (genel PI): kök cst14 38, cst18 11, cst16 1 — kökte yalnızca kalın CST profilleri (t/c 0.22–0.27). Kırılma/uç başı hep oa213 (tt11 ile aynı); uçta oa213/s5010/goe415/vr13.
+- Biçim değişti: kök veteri kısalmadı, uzadı (en iyi 50 medyanı c0 570 mm, tt11 460); merkez bölge dar (yk 41 mm, tt11 65) ve arkaya uzun sivri bir gövdeye dönüştü. Kalın, C_m ≈ 0 kök profili büyük bir taşıyıcı gövdeyi trim cezası olmadan mümkün kılıyor → "geniş gövdeyi destekleyen profil" fikri doğrulandı, ama GA onu geniş değil uzun gövde olarak kullandı.
+- Sınıra dayanan genler (en iyi 50 medyanı): xk = 80 (alt sınır), ck ≈ 143 (alt 140), yt_f = 0.9 (üst), dihedral1 ≈ −2.7 (alt −3), u_lam = 0.2 (alt). Bir sonraki koşuda bunlar genişletilmeli.
+- Dikkat: (1) dar ve kalın (t/c 0.22–0.27, ~125 mm) merkez gövdede şerit teorisi + XFOIL güvenilirliği düşük; liderin XFLR5/CFD ile doğrulanması gerekiyor. (2) cst18'in (L/D)max'ı zayıf (~24) ama lider onu seçti: hacim kısıtını kısa aralıkta karşılıyor. CST v2'de kalınlık %22 ile sınırlanırsa bu değişebilir.
+- Liderler görseli: izleme_temel_tarama_12/liderler.png.

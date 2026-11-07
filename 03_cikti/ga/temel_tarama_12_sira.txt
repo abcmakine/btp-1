@@ -1,2 +1,5 @@
 BASLA (deneme 1) Sat Nov  7 03:05:04 TSS 2026
 DURDURULDU (kullanıcı mola) Sat Nov  7 05:38:05 TSS 2026; kontrol noktası 33
+DEVAM 33. nesilden (deneme 1) Sat Nov  7 16:57:25 TSS 2026
+CIKIS kod 0 Sat Nov  7 22:16:55 TSS 2026
+TT12 TAMAM Sat Nov  7 22:16:56 TSS 2026
