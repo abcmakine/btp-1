@@ -368,3 +368,25 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - Sınıra dayanan genler (en iyi 50 medyanı): xk = 80 (alt sınır), ck ≈ 143 (alt 140), yt_f = 0.9 (üst), dihedral1 ≈ −2.7 (alt −3), u_lam = 0.2 (alt). Bir sonraki koşuda bunlar genişletilmeli.
 - Dikkat: (1) dar ve kalın (t/c 0.22–0.27, ~125 mm) merkez gövdede şerit teorisi + XFOIL güvenilirliği düşük; liderin XFLR5/CFD ile doğrulanması gerekiyor. (2) cst18'in (L/D)max'ı zayıf (~24) ama lider onu seçti: hacim kısıtını kısa aralıkta karşılıyor. CST v2'de kalınlık %22 ile sınırlanırsa bu değişebilir.
 - Liderler görseli: izleme_temel_tarama_12/liderler.png.
+
+## Hıza göre tepki ve dinamik modlar: Chupito vs tt12 liderleri (2026-11-07)
+- Betik: 02_kod/dinamik_analiz.py. Atalet bileşen yerleşiminden (kutle.py konumları + planform boyunca yapı) hesaplanır. AVL'de C1 ile 13/16/20/25 m/s'de trim, MODE ile özdeğerler. Yatış hızı için modele antisimetrik kanatçık (elevon menteşesi, işaret −1) eklendi; 10° kanatçıkta kararlı yatış hızı p = −(Cl_δa·δ/Clp)·2V/b.
+- Chupito bizim ekipmanla modellendi (1168 g); gerçek Chupito daha hafif → aynı eğriler daha düşük hızda.
+
+| 16 m/s | Chupito | tt12 genel lider | tt12 menzil lideri |
+|---|---|---|---|
+| Kütle / S | 1168 g / 0.152 m² | 996 g / 0.103 m² | 948 g / 0.089 m² |
+| Ixx / Iyy / Izz (kg·m²) | 0.019 / 0.017 / 0.035 | 0.012 / 0.017 / 0.029 | 0.009 / 0.015 / 0.023 |
+| Elevon trim | −5.3° | 0.0° | −4.0° |
+| Yatış hızı (10° kanatçık), pb/2V | 208°/s, 0.090 | 247°/s, 0.106 | 287°/s, 0.124 |
+| Yatış sönümü τ | 0.13 s | 0.11 s | 0.10 s |
+| Kısa periyot ωn / ζ | 8.0 rad/s / 0.37 | 6.6 / 0.35 | 6.1 / 0.34 |
+| Dutch roll ωn / ζ | 4.7 rad/s / 0.060 | 7.0 / **−0.009** | 6.9 / 0.037 |
+| Spiral | kararsız (T2 10 s) | kararlı (T½ 18 s) | kararlı (T½ 15 s) |
+
+- Yatış tepkisi: liderler Chupito'dan daha çevik (pb/2V 0.106–0.125 vs 0.090; 25 m/s'de 385–454°/s vs 324°/s), yatış sönümü daha hızlı. Daha küçük Ixx (dar kanat, kütle merkezde) ve elevonun açıklığa göre konumu. Önceki "yüksek C_lβ → tonoya gönülsüz" tahminim yanlış çıktı: C_lβ yüksek ama kanatçık yetkisi de yüksek.
+- Yunuslama: kısa periyot frekansı daha düşük (6–10 vs 6.5–12.6 rad/s), sönüm benzer → yunuslama biraz daha yumuşak/ağır.
+- Spiral: Chupito spiral kararsız (bırakınca yavaşça yatışa girer, "gevşek" his); liderler spiral kararlı (kendini düzeltir).
+- Asıl sorun dutch roll: genel liderde sönüm ~0 (13–16 m/s'de hafif negatif, 7 rad/s ≈ 1.1 Hz), menzil liderinde 0.03–0.05, Chupito 0.05–0.07. C_lβ/C_nβ oranı yüksek (ok 42–45°). Uçuşta yalpa–sapma salınımı ("kuyruk sallama") olarak görülür, FPV görüntüde rahatsız edici.
+- Belirsizlikler: AVL viskozsuz → profil sürüklemesinin sapma sönümü (C_nr) yok; dutch roll sönümü tüm uçaklarda olduğundan düşük (mutlak değer değil karşılaştırma anlamlı). Atalet tahmini; modlar özdeğer büyüklüğü/sönümüne göre etiketlendi (özvektörle doğrulanmadı).
+- Öneri: GA'ya dutch roll sönümü kısıtı (örn. ζ_DR ≥ Chupito düzeyi 0.05, 13 m/s'de) ve izlenen büyüklük olarak pb/2V. Bir değerlendirmeye bir AVL MODE oturumu ekler (~birkaç s). Kuyruksuz deneyde (winglet/uç kıvrımı) bu kısıt kritik olacak.
