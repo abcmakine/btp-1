@@ -47,6 +47,12 @@ def kutuphane():
         C = list(csv.DictReader(open(os.path.join(KOK, "03_cikti", "cst_profil", "secilen.csv"), encoding="utf-8")))
         M = M + [r["profil"] for r in C if float(r["tc"]) >= CST_MERKEZ_TC]
         K = K + [r["profil"] for r in C if float(r["tc"]) <= CST_KANAT_TC]
+    if os.environ.get("GA_CST2"):                          # CST v2: görev bazlı profiller (kök ck*, kanat cu*)
+        d2 = os.path.join(KOK, "03_cikti", "cst_profil2")
+        for gorev, liste in (("kok", M), ("kanat", K)):
+            yol = os.path.join(d2, gorev, "secilen.csv")
+            if os.path.exists(yol):
+                liste += [r["profil"] for r in csv.DictReader(open(yol, encoding="utf-8"))]
     return M, K
 
 
@@ -504,7 +510,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
-            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "govde_hw_max": GOVDE_HW_MAX,
+            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "cst2": bool(os.environ.get("GA_CST2")), "govde_hw_max": GOVDE_HW_MAX,
             "aralik": {k: [float(LO[i]), float(HI[i])] for i, k in enumerate(_AD)}}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
