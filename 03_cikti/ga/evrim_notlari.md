@@ -390,3 +390,23 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - Asıl sorun dutch roll: genel liderde sönüm ~0 (13–16 m/s'de hafif negatif, 7 rad/s ≈ 1.1 Hz), menzil liderinde 0.03–0.05, Chupito 0.05–0.07. C_lβ/C_nβ oranı yüksek (ok 42–45°). Uçuşta yalpa–sapma salınımı ("kuyruk sallama") olarak görülür, FPV görüntüde rahatsız edici.
 - Belirsizlikler: AVL viskozsuz → profil sürüklemesinin sapma sönümü (C_nr) yok; dutch roll sönümü tüm uçaklarda olduğundan düşük (mutlak değer değil karşılaştırma anlamlı). Atalet tahmini; modlar özdeğer büyüklüğü/sönümüne göre etiketlendi (özvektörle doğrulanmadı).
 - Öneri: GA'ya dutch roll sönümü kısıtı (örn. ζ_DR ≥ Chupito düzeyi 0.05, 13 m/s'de) ve izlenen büyüklük olarak pb/2V. Bir değerlendirmeye bir AVL MODE oturumu ekler (~birkaç s). Kuyruksuz deneyde (winglet/uç kıvrımı) bu kısıt kritik olacak.
+
+## Gövde biçimi deneyi: dengeli (h/w ≤ 0.9) vs yassı (h/w ≤ 0.6), alt kuyruksuz (2026-11-08)
+- Gerekçe: tt12'nin kazancı dar–yüksek "balık" gövdeden geliyordu (lider h/w 1.82; Chupito 0.89). tt12 arşivi h/w ≤ 1.0 ile süzülünce en iyi genel PI 0.683 (tt11: 0.700). AVL gövde yan alanını görmüyor; şüphe model açığı.
+- Kod: ga.py `GA_GOVDE_HW` (ortam değişkeni; h/w = kök kalınlığı / 2·yk, önbelleğe dokunmadan kısıt + ihlal), `--alt_kuyruksuz` (a_h < H_YOK → alt kuyruk kurulmaz; gövde üstü iniş). Önbellek yazımı paralel koşu çakışmasına dayanıklı.
+- Kurulum: tt12 ayarları + CST, nüfus 80, 25 nesil, tohum 81, iki dal paralel (4'er işçi). İlk deneme alt kuyruklarla başlamıştı (a_h medyanı ~40 mm, kuyruk kolu kısalınca); kullanıcı isteğiyle alt kuyruk yasaklanıp yeniden başlatıldı.
+- Sonuç (genel PI tüm koşular için tt12 referansıyla):
+
+| | Lider PI | Süre / menzil | Kütle | En iyi 30: h/w | yk | c0 | Λo | u_h | Kök profil |
+|---|---|---|---|---|---|---|---|---|---|
+| dengeli (80×25) | 0.607 | 143 dk / 126 km | 1141 g | 0.67 | 69 | 465 | 32° | 145 | naca23018 18, cst15 6 |
+| yassı (80×25) | 0.596 | 136 / 124 | 1181 | 0.45 | 93 | 454 | 40° | 138 | naca23018 26 |
+| tt11, ilk 25 nesil (200) | 0.649 | 146 / 133 | 1131 | 0.61 | 75 | 463 | 37° | 144 (+a_h 46) | goe683 |
+| tt12, ilk 25 nesil (200) | 0.654 | 143 / 127 | 1159 | 0.64 | 67 | 398 | 38° | 130 (+a_h 15) | cst14, cst11 |
+
+- Çıkarımlar:
+  - Gövde kısıtı ve alt kuyruk yasağıyla CST profillerinin avantajı kayboldu: kökte çoğunlukla naca23018 seçildi. CST'nin tt12'deki kazancı balık gövdeye bağlıydı.
+  - Dengeli dal yassıdan biraz iyi (PI +0.011). Dengeli dal sınır 0.9 olmasına rağmen h/w 0.67'de kaldı (Chupito'dan yassı); yassı dal yk'yı 93 mm'ye açtı ama kütle +40 g.
+  - Üst kuyruk iki dalda da sınırda (u_h 138–145, üst sınır 150): alt kuyruk ve uzun gövde kolu olmadan yön kararlılığı kuyruk boyunu zorluyor. Kuyruksuz/winglet deneyinin gerekçesi güçlendi.
+  - tt11/tt12'den düşük olması kısmen bütçeden (80×25 = 2000 değerlendirme vs 200×25 = 5000) ve alt kuyruk yasağından. Adil karşılaştırma için aynı bütçede kısıtsız kontrol dalı gerekir (koşulmadı).
+- Öneri: CST v2 ve sonraki koşularda h/w ≤ 0.9 ve alt kuyruksuz standart olsun; u_h üst sınırı ya da winglet genleri gözden geçirilsin.

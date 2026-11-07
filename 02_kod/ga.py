@@ -103,6 +103,8 @@ def ihlal(d):
     v += max(0.0, (abs(d.get("elevon_seyir", 0)) - pu.ELEVON_MAX) / pu.ELEVON_MAX)
     v += max(0.0, (0.85 - min(d.get("hacim_oran", 1), d.get("kalinlik_oran", 1))) / 0.85)
     v += d.get("ek_ihlal", 0.0)
+    if GOVDE_HW_MAX and d.get("govde_hw") is not None:
+        v += max(0.0, (d["govde_hw"] - GOVDE_HW_MAX) / GOVDE_HW_MAX)
     v += 5 * max(0.0, (d.get("boy_mm", 0.0) - pu.au.boy_max()) / pu.au.boy_max())
     return v
 
@@ -142,7 +144,30 @@ def _onbellek_yolu(x, z):
     return os.path.join(ONBELLEK, model_imzasi(), k[:2], k + ".json")
 
 
+GOVDE_HW_MAX = float(os.environ.get("GA_GOVDE_HW", "0")) or None   # merkez gövde yükseklik/genişlik üst sınırı
+_H_CH = []                                                          # (kök kalınlığı / 2·yk); ortam değişkeni: işçiler de görür
+
+
+def _govde_hw(arg):
+    """Önbelleğe dokunmadan gövde biçimi kısıtı: h/w > GOVDE_HW_MAX ise tasarım geçersiz ('balık' gövde)."""
+    x, z = arg
+    d = _degerlendir_ham(arg)
+    if d.get("kalinlik_oran") is None:
+        return d
+    if not _H_CH:
+        _H_CH.append(pu.au.chupito_gereksinim()["h_mm"])
+    d = dict(d, govde_hw=d["kalinlik_oran"] * _H_CH[0] / (2 * x[_AD.index("yk")]))
+    if GOVDE_HW_MAX and d["govde_hw"] > GOVDE_HW_MAX:
+        d["neden"] = list(d.get("neden", [])) + [f"gövde h/w > {GOVDE_HW_MAX}"]
+        d["gecerli"] = False
+    return d
+
+
 def _degerlendir(arg):
+    return _govde_hw(arg)
+
+
+def _degerlendir_ham(arg):
     x, z = arg
     yol = _onbellek_yolu(x, z)
     if os.path.exists(yol):
@@ -160,7 +185,13 @@ def _degerlendir(arg):
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     gecici = f"{yol}.{os.getpid()}"
     json.dump(d, open(gecici, "w", encoding="utf-8"), default=float)
-    os.replace(gecici, yol)
+    try:
+        os.replace(gecici, yol)
+    except PermissionError:                               # paralel koşu aynı tasarımı aynı anda yazıyor (Windows)
+        try:
+            os.remove(gecici)
+        except OSError:
+            pass
     return d
 
 
@@ -368,7 +399,7 @@ def kaydet(yol, nesil, x, z, d):
 ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
               + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "V_seyir", "P_seyir_W", "RC_max", "gamma_max", "t_1000_s", "E_1000_Wh", "boy_mm", "Cnb",
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
-                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "ek_ihlal", "eps_uc", "balast_g",
+                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "govde_hw", "ek_ihlal", "eps_uc", "balast_g",
                  "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",
                  "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm"])
 
@@ -473,7 +504,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
-            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")),
+            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "govde_hw_max": GOVDE_HW_MAX,
             "aralik": {k: [float(LO[i]), float(HI[i])] for i, k in enumerate(_AD)}}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
@@ -610,7 +641,7 @@ def _oe_yukle(ad):
                 y.append(r["gecerli"] == "True")
             except (ValueError, KeyError):
                 pass
-    _OE.update(A=(np.array(X) - LO) / (HI - LO), y=np.array(y, bool))
+    _OE.update(A=(np.clip(np.array(X), LO, HI) - LO) / (HI - LO), y=np.array(y, bool))   # aralık daraldıysa kırp
     print(f"ön eleme: {len(y)} geçmiş değerlendirme ({int(np.sum(y))} geçerli)", flush=True)
 
 
@@ -773,6 +804,7 @@ if __name__ == "__main__":
     ap.add_argument("--idea_esik", type=float, default=0.05)
     ap.add_argument("--durmasiz", action="store_true", help="yakınsama ölçütüyle durma (deney dalları)")
     ap.add_argument("--genis", action="store_true", help="sınıra dayanan genlerin aralıklarını genişlet (GENIS)")
+    ap.add_argument("--alt_kuyruksuz", action="store_true", help="alt dikey kuyruğu yasakla (a_h aralığı H_YOK altında)")
     ap.add_argument("--on_eleme", action="store_true", help="geçmiş değerlendirmelerle uygunluk ön elemesi")
     a = ap.parse_args()
     if a.mutasyon is not None:
@@ -789,6 +821,8 @@ if __name__ == "__main__":
     DURDURMA = not a.durmasiz
     if a.genis:
         genislet()
+    if a.alt_kuyruksuz:                                    # alt dikey kuyruk yok (gövde üstü iniş): a_h < H_YOK -> kurulmaz
+        LO[_AD.index("a_h")], HI[_AD.index("a_h")] = 0.0, 0.5 * pu.au.H_YOK
     ON_ELEME = a.on_eleme
     print(calistir(a.nufus, a.nesil, a.isci, a.tohum, a.ad, a.baslangic, a.mod, a.devam, a.nesil0,
                    not a.chupitosuz, a.dal, a.dal_nesil))
