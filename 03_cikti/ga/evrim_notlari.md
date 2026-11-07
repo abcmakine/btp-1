@@ -327,3 +327,13 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - Kazanç küçük: süre medyanı 161.2 → 163.3 dk (+%1.3), kütle −2 g.
 - Sonuç: kuyruksuz yapılandırmanın önündeki engel gövde/profil kalınlığı değil, yön kararlılığı. Merkez profili hacim kısıtını zaten karşılıyor. Kuyruksuz için C_nβ'yı ok açısı/uç dihedrali/kanatçık (winglet) ile sağlamak ya da sınırı (0.03, geçici) gözden geçirmek gerekiyor. Kalın, C_m≈0 merkez profili kuyruklu tasarımda da kök veteri (c0 ≥ 353 mm, goe683) kısaltarak kazanç verebilir → CST profil GA'sı bunu sınayacak.
 - Kayıt: kuyruksuz_temel_tarama_11.csv
+
+## CST profil GA'sı (2026-11-07, 02:20–03:00)
+- Amaç: kök/kırılma için kalın, C_m ≈ 0 (kuyruksuza uygun) profiller. 02_kod/cst_profil_ga.py: CST 5. derece (12 katsayı), Re 400k, Ncrit 5, C_L = 0.2'de amaçlar [t/c ↑, c_d ↓, c_l,max ↑], kısıtlar C_m ≥ −0.01, c_l,max ≥ 1.0, x_tc 0.20–0.45, kambur ≤ 0.04. Nüfus 64, 40 nesil, ~40 dk.
+- 9. nesilden sonra nüfusun tamamı geçerli. 40. nesilde t/c 0.070–0.301, en az c_d 0.0068, en çok c_l,max 1.72.
+- Seçim: t/c bantlarına yayılmış 20 profil → coord_seligFmt/cst01..cst20.dat, 03_cikti/cst_profil/secilen.{csv,png}. C_m −0.008…+0.037 (UIUC kütüphanesindeki kalın merkez profillerinden belirgin daha az burun aşağı).
+- Dikkat: cst13/19/20 alt yüzeyi dalgalı (imalat açısından zor), cst17/18 (L/D)max ~24 (zayıf). GA eleyecek; liderlerde çıkarsa yeniden bakılmalı.
+- GA'ya ekleme: `GA_CST=1` ortam değişkeni → t/c ≥ 0.12 olanlar (cst06–20) kök listesine, t/c ≤ 0.16 olanlar (cst01–09) kanat listesine. Kök 6 → 21, kanat 20 → 28 profil. 9 Re'lik polarlar GA öncesi hesaplandı (03_cikti/xfoil).
+
+## temel_tarama_12 — tt11 ayarları + CST profil kütüphanesi, 0'dan (tohum 81)
+- 2026-11-07 03:05'te başladı. Karşılaştırma: tt11 (aynı ayarlar, CST yok).
