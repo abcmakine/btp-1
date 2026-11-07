@@ -337,3 +337,13 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 
 ## temel_tarama_12 — tt11 ayarları + CST profil kütüphanesi, 0'dan (tohum 81)
 - 2026-11-07 03:05'te başladı. Karşılaştırma: tt11 (aynı ayarlar, CST yok).
+- Ara durum (33. nesilde mola için durduruldu, kontrol noktası 33; `--devam` ile sürer):
+
+| Nesil | tt11 HV / PI | tt12 HV / PI |
+|---|---|---|
+| 10 | 0.0520 / 0.593 | 0.0504 / 0.584 |
+| 20 | 0.0718 / 0.623 | 0.0776 / 0.636 |
+| 30 | 0.0917 / 0.656 | 0.0926 / 0.670 |
+| 33 | — | 0.0941 / 0.670 |
+
+- Kökte CST profilleri hemen baskın oldu (10. nesil geçerlilerde cst11 32, cst14 10, cst15 9, cst10 8, cst17 8); kırılmada cst03, uçta cst05 de görünüyor. c0 medyanı 496 mm (10. nesil).
