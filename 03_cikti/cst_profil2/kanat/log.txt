@@ -1,0 +1,61 @@
+nesil 0/60: geçerli 0/60, 346 s
+nesil 1/60: geçerli 0/60, 527 s
+nesil 2/60: geçerli 0/60, 664 s
+nesil 3/60: geçerli 0/60, 820 s
+nesil 4/60: geçerli 0/60, 1013 s
+nesil 5/60: geçerli 0/60, 1163 s
+nesil 6/60: geçerli 0/60, 1428 s
+nesil 7/60: geçerli 0/60, 1608 s
+nesil 8/60: geçerli 0/60, 1780 s
+nesil 9/60: geçerli 1/60, t/c 0.120–0.120, c_d en az 0.01511, c_l,max en çok 1.25, 1970 s
+nesil 10/60: geçerli 5/60, t/c 0.106–0.130, c_d en az 0.01488, c_l,max en çok 1.34, 2166 s
+nesil 11/60: geçerli 12/60, t/c 0.106–0.130, c_d en az 0.01488, c_l,max en çok 1.34, 2323 s
+nesil 12/60: geçerli 20/60, t/c 0.106–0.130, c_d en az 0.01488, c_l,max en çok 1.35, 2538 s
+nesil 13/60: geçerli 41/60, t/c 0.100–0.130, c_d en az 0.01460, c_l,max en çok 1.35, 2751 s
+nesil 14/60: geçerli 60/60, t/c 0.100–0.130, c_d en az 0.01441, c_l,max en çok 1.35, 2906 s
+nesil 15/60: geçerli 60/60, t/c 0.100–0.127, c_d en az 0.01441, c_l,max en çok 1.42, 3047 s
+nesil 16/60: geçerli 60/60, t/c 0.100–0.125, c_d en az 0.01441, c_l,max en çok 1.43, 3194 s
+nesil 17/60: geçerli 60/60, t/c 0.100–0.124, c_d en az 0.01441, c_l,max en çok 1.43, 3353 s
+nesil 18/60: geçerli 60/60, t/c 0.098–0.126, c_d en az 0.01427, c_l,max en çok 1.45, 3541 s
+nesil 19/60: geçerli 60/60, t/c 0.098–0.129, c_d en az 0.01423, c_l,max en çok 1.45, 3706 s
+nesil 20/60: geçerli 60/60, t/c 0.098–0.128, c_d en az 0.01423, c_l,max en çok 1.45, 3901 s
+nesil 21/60: geçerli 60/60, t/c 0.095–0.128, c_d en az 0.01409, c_l,max en çok 1.45, 4098 s
+nesil 22/60: geçerli 60/60, t/c 0.094–0.126, c_d en az 0.01403, c_l,max en çok 1.45, 4268 s
+nesil 23/60: geçerli 60/60, t/c 0.094–0.126, c_d en az 0.01399, c_l,max en çok 1.45, 4457 s
+nesil 24/60: geçerli 60/60, t/c 0.095–0.125, c_d en az 0.01357, c_l,max en çok 1.46, 4639 s
+nesil 25/60: geçerli 60/60, t/c 0.097–0.124, c_d en az 0.01340, c_l,max en çok 1.46, 4823 s
+nesil 26/60: geçerli 60/60, t/c 0.102–0.125, c_d en az 0.01340, c_l,max en çok 1.46, 4984 s
+nesil 27/60: geçerli 60/60, t/c 0.106–0.125, c_d en az 0.01329, c_l,max en çok 1.47, 5171 s
+nesil 28/60: geçerli 60/60, t/c 0.107–0.125, c_d en az 0.01304, c_l,max en çok 1.49, 5321 s
+nesil 29/60: geçerli 60/60, t/c 0.107–0.126, c_d en az 0.01304, c_l,max en çok 1.49, 5523 s
+nesil 30/60: geçerli 60/60, t/c 0.107–0.125, c_d en az 0.01304, c_l,max en çok 1.49, 5694 s
+nesil 31/60: geçerli 60/60, t/c 0.107–0.125, c_d en az 0.01304, c_l,max en çok 1.49, 5843 s
+nesil 32/60: geçerli 60/60, t/c 0.107–0.129, c_d en az 0.01273, c_l,max en çok 1.49, 6017 s
+nesil 33/60: geçerli 60/60, t/c 0.107–0.130, c_d en az 0.01273, c_l,max en çok 1.49, 6165 s
+nesil 34/60: geçerli 60/60, t/c 0.107–0.130, c_d en az 0.01268, c_l,max en çok 1.50, 6309 s
+nesil 35/60: geçerli 60/60, t/c 0.107–0.130, c_d en az 0.01268, c_l,max en çok 1.50, 6450 s
+nesil 36/60: geçerli 60/60, t/c 0.112–0.130, c_d en az 0.01263, c_l,max en çok 1.50, 6589 s
+nesil 37/60: geçerli 60/60, t/c 0.112–0.130, c_d en az 0.01263, c_l,max en çok 1.50, 6738 s
+nesil 38/60: geçerli 60/60, t/c 0.112–0.130, c_d en az 0.01263, c_l,max en çok 1.50, 6885 s
+nesil 39/60: geçerli 60/60, t/c 0.112–0.130, c_d en az 0.01262, c_l,max en çok 1.50, 7051 s
+nesil 40/60: geçerli 60/60, t/c 0.111–0.130, c_d en az 0.01257, c_l,max en çok 1.50, 7208 s
+nesil 41/60: geçerli 60/60, t/c 0.111–0.130, c_d en az 0.01257, c_l,max en çok 1.50, 7363 s
+nesil 42/60: geçerli 60/60, t/c 0.111–0.129, c_d en az 0.01257, c_l,max en çok 1.50, 7526 s
+nesil 43/60: geçerli 60/60, t/c 0.108–0.129, c_d en az 0.01256, c_l,max en çok 1.50, 7808 s
+nesil 44/60: geçerli 60/60, t/c 0.112–0.129, c_d en az 0.01254, c_l,max en çok 1.50, 7992 s
+nesil 45/60: geçerli 60/60, t/c 0.112–0.129, c_d en az 0.01254, c_l,max en çok 1.50, 8145 s
+nesil 46/60: geçerli 60/60, t/c 0.112–0.129, c_d en az 0.01252, c_l,max en çok 1.50, 8306 s
+nesil 47/60: geçerli 60/60, t/c 0.112–0.129, c_d en az 0.01252, c_l,max en çok 1.50, 8440 s
+nesil 48/60: geçerli 60/60, t/c 0.112–0.129, c_d en az 0.01252, c_l,max en çok 1.50, 8588 s
+nesil 49/60: geçerli 60/60, t/c 0.112–0.129, c_d en az 0.01249, c_l,max en çok 1.50, 8734 s
+nesil 50/60: geçerli 60/60, t/c 0.111–0.129, c_d en az 0.01249, c_l,max en çok 1.50, 8868 s
+nesil 51/60: geçerli 60/60, t/c 0.111–0.129, c_d en az 0.01249, c_l,max en çok 1.50, 9002 s
+nesil 52/60: geçerli 60/60, t/c 0.111–0.129, c_d en az 0.01249, c_l,max en çok 1.50, 9143 s
+nesil 53/60: geçerli 60/60, t/c 0.111–0.129, c_d en az 0.01249, c_l,max en çok 1.50, 9284 s
+nesil 54/60: geçerli 60/60, t/c 0.111–0.129, c_d en az 0.01247, c_l,max en çok 1.50, 9438 s
+nesil 55/60: geçerli 60/60, t/c 0.111–0.128, c_d en az 0.01246, c_l,max en çok 1.50, 9627 s
+nesil 56/60: geçerli 60/60, t/c 0.111–0.128, c_d en az 0.01246, c_l,max en çok 1.50, 9756 s
+nesil 57/60: geçerli 60/60, t/c 0.111–0.128, c_d en az 0.01246, c_l,max en çok 1.50, 9895 s
+nesil 58/60: geçerli 60/60, t/c 0.110–0.128, c_d en az 0.01246, c_l,max en çok 1.50, 10036 s
+nesil 59/60: geçerli 60/60, t/c 0.110–0.128, c_d en az 0.01246, c_l,max en çok 1.50, 10186 s
+nesil 60/60: geçerli 60/60, t/c 0.110–0.128, c_d en az 0.01245, c_l,max en çok 1.50, 10335 s

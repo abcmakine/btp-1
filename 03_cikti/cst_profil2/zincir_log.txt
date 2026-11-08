@@ -1,0 +1,23 @@
+zincir başladı Sun Nov  8 02:56:19 TSS 2026
+CST bitti, polarlar Sun Nov  8 04:59:10 TSS 2026
+ck01 36 s
+ck02 42 s
+ck03 45 s
+ck04 41 s
+ck05 47 s
+ck06 51 s
+ck07 47 s
+ck08 52 s
+ck09 48 s
+ck10 54 s
+cu01 42 s
+cu02 35 s
+cu03 44 s
+cu04 36 s
+cu05 38 s
+cu06 41 s
+cu07 35 s
+cu08 29 s
+cu09 34 s
+cu10 33 s
+polarlar bitti, tt13 başlıyor Sun Nov  8 05:01:13 TSS 2026
