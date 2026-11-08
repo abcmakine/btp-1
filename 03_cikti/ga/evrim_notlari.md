@@ -438,3 +438,21 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - 02_kod/dinamik.py: bileşen ataletleri + AVL'nin her trim noktasında yazdığı st dosyalarındaki türevlerden 4×4 yanal sistem (β, p, r, φ; kararlılık ekseni, gövde Ixz = 0 → Ixz_s = (Ixx − Izz) sin α cos α). Ek AVL koşusu yok. AVL MODE ile doğrulama (tt13 genel lideri): ωn birebir; ζ 13 m/s −0.029 (AVL −0.040), 16 m/s −0.017 (−0.025), 20 m/s +0.007 (+0.001), 25 m/s +0.025 (+0.026) → düşük hızda ~0.01 iyimser. Spiral işareti AVL ile uyuşmuyor (kısıtta kullanılmıyor).
 - Kısıt: ζ_DR, 13 m/s ile seyir hızı arasındaki trim noktalarının en kötüsü; `GA_DR_ZETA` (ortam değişkeni) ≥ eşik, ihlal (eşik − ζ)/eşik Deb ihlaline eklenir; önbellekte ζ yoksa tasarım yeniden değerlendirilir. Referans: Chupito 0.068, tt11 lideri −0.005, tt13 lideri −0.029. Önerilen eşik 0.05.
 - tt13 arşivinden 120 rastgele geçerli tasarım: ζ medyanı −0.013, en iyi 0.078; ζ ≥ 0.05 olanlar %8 (Λo medyanı 34° vs 40°, u_h 187 vs 120 mm). ζ–Λo korelasyonu −0.48 (en güçlü), ζ–u_h +0.15. Kısıtın uygulanabilir bölgesi var; GA'dan ok açısını düşürmesi, kuyruğu büyütmesi beklenir.
+
+### temel_tarama_14 sonucu (2026-11-08 18:02; tt13 + dutch roll ζ ≥ 0.05)
+
+| Nesil | tt13 HV / PI | tt14 HV / PI | tt14 en uzun süre / menzil |
+|---|---|---|---|
+| 20 | 0.0740 / 0.624 | 0.0655 / 0.625 | 154.4 dk / 151.9 km |
+| 40 | 0.1080 / 0.681 | 0.0838 / 0.649 | 161.9 / 157.9 |
+| 60 | 0.1228 / 0.708 | 0.0912 / 0.654 | 165.9 / 162.2 |
+| 80 | 0.1302 / 0.716 | 0.1006 / 0.673 | 168.9 / 164.5 |
+| 100 | 0.1356 / 0.721 | 0.1051 / 0.688 | 168.9 / 164.5 |
+
+- Dinamik kararlılığın bedeli (bu modelde, bu eşikte): genel PI −0.033 (−%4.6), HV −%22, en uzun süre −6 dk (175 → 169), menzil −3 km. HV kaybı daha büyük: cephenin uç tasarımları (çok oklu) kısıtla elendi.
+- Evrim: önce ok açısı ~3–11°'ye (hatta öne oka) kırıldı (18. nesil), kuyruk büyüyünce 15–30°'ye geri döndü. 33–62. nesillerde PI 0.649–0.654'te durgunlaştı, 70. nesilde 0.673'e, 100'de 0.688'e çıktı.
+- Genel lider (nesil 94): 159 dk, 146 km, 1089 g, V_s 11.0, R_min 13.1; Λo 25°, u_h 120, uç kıvrımı 16°, ζ_DR 0.054; ck04 / oa213 / oa212.
+- En iyi 50: Λo 25° (tt13 44°), u_h 145 (110), uç kıvrımı 17° (51°), C_lβ −0.007 (−0.124!), C_nβ 0.043, h/w 0.86, ζ 0.055 (sınırda). Kökte ck04 30, ck01 13 (tt13'te kalın ck08–10): ok azalınca ince kök profilleri yetiyor.
+- Biçim Chupito'ya yaklaştı: belirgin burun/gövde, orta ok, martı biçimli dış paneller (uçlar hafif aşağı).
+- Dikkat: C_lβ ≈ −0.007, kısıtın (C_lβ < 0) hemen içinde — yatış kararlılığı çok zayıf; spiral davranışı izlenmeli. ζ kısıt sınırında (aktif kısıt).
+- Liderler: izleme_temel_tarama_14/liderler.png.
