@@ -471,3 +471,5 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - tt14 son nüfusu: ilk 200'ün 154'ü sığıyor; ilk 18 (hepsi sivri burun) sığmıyor; sığan en iyisi 19. sıra PI 0.663, 151 dk. Lider +13 g ile 156 dk.
 - temel_tarama_15: tt14'ün 100. neslinden dal, tohum 111, 50 nesil (→150); tt14 ayarları + GA_FPV=1 + GA_HD_EK_G=13. Dal başında ebeveynler yeni kısıt/kütleyle yeniden değerlendirilir (ga.py).
 - Kaynaklar: getfpv.com (O4 Pro, O3, Walksnail Pro Kit), lindinger.at (O4 Pro kamera), store.dji.com (O3 kamera), shop.tmotor.com (O3).
+- 20:10 güncelleme: dal 103. nesilde durduruldu (kayıtları 03_cikti/ga/iptal_tt15_dal/). Dal tt14'ün eski kısıtlarla geçerli kayıtlarını taşıdığı için HV/PI geçmişi yanıltıcıydı; ilk 3 nesilde liderler p ≈ 3.1–3.2, PI 0.650 (tt14 ref), 150 dk. Ayrı önbellek imzası nedeniyle nesil ~6 dk.
+- **temel_tarama_15 SIFIRDAN** başlatıldı (20:15): 200 × 100, tohum 121, tt14 ayarları + GA_FPV=1 + GA_HD_EK_G=13. Rapor: "temel_tarama_14 tasarımlarının incelemesi" ve "Yerleşim kısıtı: HD FPV sistemi ve temel_tarama_15" alt bölümleri.
