@@ -26,9 +26,11 @@ def _naca00(t, n=41):
     return x, y, -y
 
 
-def kanat_yuzeyi(P, K, n_y=45):
-    """Yarım kanat yüzeyi: (X, Y, Z) ızgaraları, mm; satır = açıklık istasyonu, sütun = profil çevresi."""
-    ys = np.unique(np.r_[np.linspace(0, uk.S_YARI, n_y), au.kontrol_y(P)])
+def kanat_yuzeyi(P, K, n_y=45, ys=None):
+    """Yarım kanat yüzeyi: (X, Y, Z) ızgaraları, mm; satır = açıklık istasyonu, sütun = profil çevresi.
+    ys verilirse o istasyonlar kullanılır (ör. AVL'nin uyarlamalı kesitleri)."""
+    if ys is None:
+        ys = np.unique(np.r_[np.linspace(0, uk.S_YARI, n_y), au.kontrol_y(P)])
     le, te = uk.planform(P, ys)
     X, Y, Z = [], [], []
     for y, l, t in zip(ys, le, te):

@@ -49,11 +49,20 @@ def veri(ad, sira=1, senaryo="genel", n_y=16, n_nokta=31):
     r = V[sira - 1]
     P, K = t3.satirdan(r)
     P = au.uc_duzelt(P, K)
-    kanat = _aralikli(_seyrelt(*t3.kanat_yuzeyi(P, K, n_y=n_y), n_nokta))
+    # kesitler = AVL'nin uyarlamalı kesitleri: çizim, analizin gördüğü geometrinin aynısı (doğrusal ara değer
+    # gerçek planformdan ≤ 1 mm sapar). Eşit aralıklı kesitler kırılma geçişini atlayıp çizimde sahte köşe yapıyordu.
+    ys = au.istasyonlar(P, K)
+    kanat = _aralikli(_seyrelt(*t3.kanat_yuzeyi(P, K, ys=ys), n_nokta), min_mm=au.KESIT_MIN_MM)
+    # merkez gövde / dış kanat ayrımı: kırılma geçişinin sonu (yk + d); geçiş tümüyle merkez loft'ta kalır,
+    # dış kanadın hücum kenarı oradan doğrusal başladığından teğetsiz birleşim köşe yapmaz
+    yc = [float(np.mean(np.array(s)[:, 1])) for s in kanat]
+    _, yk, yt, _ = au.kontrol_y(P)
+    y_gec = yk + min(P["d"], 0.9 * yk, 0.9 * (yt - yk))
+    parca = int(np.argmin(np.abs(np.array(yc) - y_gec)))
     kuyruk = [_seyrelt(*s, n_nokta) for s in t3.kuyruk_yuzeyleri(P, K, n=6)]
     ozet = {k: r[k] for k in ("nesil", "PI", "t_dk", "menzil_km", "Vs", "Rmin", "kutle_g", "S_m2", "AR", "Lo")}
     return {"ad": ad, "sira": sira, "senaryo": senaryo, "ozet": ozet, "profiller": K["profil"],
-            "kanat": kanat, "kuyruk": kuyruk}
+            "kanat": kanat, "kuyruk": kuyruk, "parca": parca, "kesit_y": yc}
 
 
 if __name__ == "__main__":

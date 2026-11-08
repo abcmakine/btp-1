@@ -173,7 +173,8 @@ if __name__ == "__main__":
     ap.add_argument("--temizle", action="store_true")
     ap.add_argument("--sec", help="kanat kesit sıraları, virgülle")
     ap.add_argument("--ray", action="store_true", help="hücum ve firar kılavuz rayları")
-    ap.add_argument("--parcali", type=int, help="merkez gövde 0..N kesit tek loft, dış kanat uç yüzünden G1 loft")
+    ap.add_argument("--parcali", help="merkez gövde 0..N kesit tek loft, dış kanat uç yüzünden loft; "
+                                      "'oto': kırılma geçişinin sonu (veride 'parca')")
     ap.add_argument("--teget", type=float, default=None, help="--parcali: kırılmada G1 ağırlığı (yok: teğetsiz)")
     ap.add_argument("--birlestir", action="store_true", help="--parcali: dış kanatları merkez gövdeye birleştir")
     ap.add_argument("--son", type=int, help="--parcali: dış kanadın son kesiti (varsayılan en son)")
@@ -195,7 +196,9 @@ if __name__ == "__main__":
             kanat[j] = k_[:1] + k_[2:-2] + k_[-1:]
     if a.parcali is not None:
         # merkez gövde: sol kırılma -> kök -> sağ kırılma tek loft; dış kanatlar uç yüzünden G1 teğet loft (Join)
-        m, son = a.parcali, (a.son if a.son is not None else len(kanat) - 1)
+        m = d["parca"] if a.parcali == "oto" else int(a.parcali)
+        print("merkez/dış ayrımı: kesit", m, "y", round(kanat[m][0][1], 1), flush=True)
+        son = a.son if a.son is not None else len(kanat) - 1
         merkez = kesitler("merkez", kanat[:m + 1], ayna=True)
         if gonder(f"RAYLAR = None\nANAHTARLAR, AD, KATI = {merkez!r}, 'kanat', True\n" + LOFT) is None:
             sys.exit(1)
