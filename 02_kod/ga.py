@@ -111,6 +111,8 @@ def ihlal(d):
     v += d.get("ek_ihlal", 0.0)
     if GOVDE_HW_MAX and d.get("govde_hw") is not None:
         v += max(0.0, (d["govde_hw"] - GOVDE_HW_MAX) / GOVDE_HW_MAX)
+    if DR_ZETA_MIN and d.get("zeta_dr") is not None:
+        v += max(0.0, (DR_ZETA_MIN - d["zeta_dr"]) / DR_ZETA_MIN)
     v += 5 * max(0.0, (d.get("boy_mm", 0.0) - pu.au.boy_max()) / pu.au.boy_max())
     return v
 
@@ -151,6 +153,7 @@ def _onbellek_yolu(x, z):
 
 
 GOVDE_HW_MAX = float(os.environ.get("GA_GOVDE_HW", "0")) or None   # merkez gövde yükseklik/genişlik üst sınırı
+DR_ZETA_MIN = float(os.environ.get("GA_DR_ZETA", "0")) or None     # dutch roll sönümü alt sınırı (13 m/s – seyir arası en kötü)
 _H_CH = []                                                          # (kök kalınlığı / 2·yk); ortam değişkeni: işçiler de görür
 
 
@@ -166,6 +169,9 @@ def _govde_hw(arg):
     if GOVDE_HW_MAX and d["govde_hw"] > GOVDE_HW_MAX:
         d["neden"] = list(d.get("neden", [])) + [f"gövde h/w > {GOVDE_HW_MAX}"]
         d["gecerli"] = False
+    if DR_ZETA_MIN and d.get("zeta_dr") is not None and d["zeta_dr"] < DR_ZETA_MIN:
+        d["neden"] = list(d.get("neden", [])) + [f"dutch roll ζ < {DR_ZETA_MIN}"]
+        d["gecerli"] = False
     return d
 
 
@@ -178,7 +184,9 @@ def _degerlendir_ham(arg):
     yol = _onbellek_yolu(x, z)
     if os.path.exists(yol):
         try:
-            return json.load(open(yol, encoding="utf-8"))
+            d = json.load(open(yol, encoding="utf-8"))
+            if not (DR_ZETA_MIN and "t_dk" in d and "zeta_dr" not in d):   # dinamik kısıt açık, önbellekte ζ yok: yeniden
+                return d
         except (OSError, ValueError):
             pass
     pu.au.NCHORD, pu.au.SERIT_MM = GA_NCHORD, GA_SERIT
@@ -188,6 +196,12 @@ def _degerlendir_ham(arg):
         d = pu.degerlendir(P, K, klasor=klasor)
     except Exception as e:                                # tek bir tasarımın hatası GA'yı durdurmasın
         return {"gecerli": False, "neden": [f"hata: {e}"]}   # hatalar önbelleğe yazılmaz
+    if "t_dk" in d:                                       # yanal modlar (AVL'nin yazdığı st dosyalarından, ek koşu yok)
+        try:
+            import dinamik
+            d.update(dinamik.dr_kisit(d, P, K, klasor) or {})
+        except Exception:
+            pass
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     gecici = f"{yol}.{os.getpid()}"
     json.dump(d, open(gecici, "w", encoding="utf-8"), default=float)
@@ -405,7 +419,7 @@ def kaydet(yol, nesil, x, z, d):
 ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
               + ["gecerli", "ihlal", "neden", "kutle_g", "S_m2", "AR", "MAC_mm", "Xnp_mm", "SM", "CL_seyir", "V_seyir", "P_seyir_W", "RC_max", "gamma_max", "t_1000_s", "E_1000_Wh", "boy_mm", "Cnb",
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
-                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "govde_hw", "ek_ihlal", "eps_uc", "balast_g",
+                 "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "govde_hw", "zeta_dr", "wn_dr", "V_dr", "ek_ihlal", "eps_uc", "balast_g",
                  "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",
                  "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm"])
 
@@ -510,7 +524,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
-            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "cst2": bool(os.environ.get("GA_CST2")), "govde_hw_max": GOVDE_HW_MAX,
+            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "cst2": bool(os.environ.get("GA_CST2")), "govde_hw_max": GOVDE_HW_MAX, "dr_zeta_min": DR_ZETA_MIN,
             "aralik": {k: [float(LO[i]), float(HI[i])] for i, k in enumerate(_AD)}}
     rng = np.random.default_rng(tohum)
     goc_havuz = None

@@ -1,0 +1,36 @@
+
+== Chupito: 1168 g, b 790 mm, S 0.1520, SM 0.06161520043399729, Ixx 0.0186 Iyy 0.0168 Izz 0.0354 kg·m²
+  V 13.0  C_L 0.73  elev  -8.9°  yatış  -169°/s (pb/2V -0.090)  τ_yatış 0.169s  kısa per. 6.5 rad/s ζ0.36  dutch 4.1 rad/s ζ0.069  spiral kararsız 7s  fugoid ζ0.092
+  V 16.0  C_L 0.48  elev  -5.3°  yatış  -208°/s (pb/2V -0.090)  τ_yatış 0.133s  kısa per. 8.0 rad/s ζ0.37  dutch 4.7 rad/s ζ0.060  spiral kararsız 10s  fugoid ζ0.056
+  V 20.0  C_L 0.31  elev  -3.0°  yatış  -259°/s (pb/2V -0.089)  τ_yatış 0.105s  kısa per. 10.1 rad/s ζ0.37  dutch 5.6 rad/s ζ0.055  spiral kararsız 18s  fugoid ζ0.033
+  V 25.0  C_L 0.20  elev  -1.6°  yatış  -324°/s (pb/2V -0.089)  τ_yatış 0.084s  kısa per. 12.6 rad/s ζ0.37  dutch 6.8 rad/s ζ0.054  spiral kararsız 32s  fugoid ζ0.019
+
+== sure_lideri: 1014 g, b 790 mm, S 0.1063, SM 0.08000000000000004, Ixx 0.0120 Iyy 0.0120 Izz 0.0240 kg·m²
+  V 13.0  C_L 0.90  elev  -7.8°  yatış  -185°/s (pb/2V -0.098)  τ_yatış 0.131s  kısa per. 7.1 rad/s ζ0.31  dutch 7.8 rad/s ζ-0.034  spiral kararlı 16s  fugoid ζ0.110
+  V 16.0  C_L 0.60  elev  -2.2°  yatış  -229°/s (pb/2V -0.099)  τ_yatış 0.109s  kısa per. 8.0 rad/s ζ0.35  dutch 7.2 rad/s ζ-0.020  spiral kararlı 26s  fugoid ζ0.059
+  V 20.0  C_L 0.38  elev  +0.8°  yatış  -286°/s (pb/2V -0.099)  τ_yatış 0.089s  kısa per. 9.2 rad/s ζ0.38  dutch 7.2 rad/s ζ0.004  spiral kararlı 42s  fugoid ζ0.030
+  V 25.0  C_L 0.24  elev  +2.4°  yatış  -357°/s (pb/2V -0.099)  τ_yatış 0.073s  kısa per. 11.0 rad/s ζ0.40  dutch 7.9 rad/s ζ0.027  spiral kararlı 57s  fugoid ζ0.014
+
+== menzil_lideri: 1010 g, b 790 mm, S 0.1055, SM 0.07999999999999999, Ixx 0.0118 Iyy 0.0129 Izz 0.0247 kg·m²
+  V 13.0  C_L 0.91  elev  -7.9°  yatış  -183°/s (pb/2V -0.097)  τ_yatış 0.130s  kısa per. 7.0 rad/s ζ0.30  dutch 7.6 rad/s ζ-0.035  spiral kararlı 11s  fugoid ζ0.108
+  V 16.0  C_L 0.60  elev  -2.1°  yatış  -228°/s (pb/2V -0.098)  τ_yatış 0.107s  kısa per. 7.6 rad/s ζ0.35  dutch 7.1 rad/s ζ-0.022  spiral kararlı 16s  fugoid ζ0.056
+  V 20.0  C_L 0.38  elev  +0.8°  yatış  -285°/s (pb/2V -0.098)  τ_yatış 0.088s  kısa per. 8.6 rad/s ζ0.39  dutch 7.0 rad/s ζ0.002  spiral kararlı 23s  fugoid ζ0.027
+  V 25.0  C_L 0.25  elev  +2.3°  yatış  -356°/s (pb/2V -0.098)  τ_yatış 0.072s  kısa per. 10.0 rad/s ζ0.42  dutch 7.6 rad/s ζ0.025  spiral kararlı 29s  fugoid ζ0.011
+
+== irtifa_lideri: 1142 g, b 790 mm, S 0.1418, SM 0.07999999999999993, Ixx 0.0188 Iyy 0.0162 Izz 0.0350 kg·m²
+  V 13.0  C_L 0.76  elev  -8.5°  yatış  -189°/s (pb/2V -0.100)  τ_yatış 0.146s  kısa per. 7.4 rad/s ζ0.34  dutch 6.5 rad/s ζ-0.061  spiral kararlı 17s  fugoid ζ0.096
+  V 16.0  C_L 0.50  elev  -3.8°  yatış  -236°/s (pb/2V -0.102)  τ_yatış 0.125s  kısa per. 8.4 rad/s ζ0.38  dutch 5.9 rad/s ζ-0.043  spiral kararlı 26s  fugoid ζ0.052
+  V 20.0  C_L 0.32  elev  -1.2°  yatış  -296°/s (pb/2V -0.102)  τ_yatış 0.105s  kısa per. 9.8 rad/s ζ0.40  dutch 5.9 rad/s ζ-0.011  spiral kararlı 42s  fugoid ζ0.027
+  V 25.0  C_L 0.21  elev  +0.2°  yatış  -370°/s (pb/2V -0.102)  τ_yatış 0.088s  kısa per. 11.7 rad/s ζ0.42  dutch 6.4 rad/s ζ0.020  spiral kararlı 60s  fugoid ζ0.013
+
+== donus_lideri: 1431 g, b 790 mm, S 0.2226, SM 0.056230899545219676, Ixx 0.0333 Iyy 0.0297 Izz 0.0630 kg·m²
+  V 13.0  C_L 0.61  elev  -8.0°  yatış  -239°/s (pb/2V -0.127)  τ_yatış 0.197s  kısa per. 6.4 rad/s ζ0.43  dutch 5.2 rad/s ζ-0.037  spiral kararlı 39s  fugoid ζ0.093
+  V 16.0  C_L 0.40  elev  -5.7°  yatış  -301°/s (pb/2V -0.130)  τ_yatış 0.170s  kısa per. 7.4 rad/s ζ0.46  dutch 5.1 rad/s ζ-0.011  spiral kararlı 83s  fugoid ζ0.056
+  V 20.0  C_L 0.26  elev  -4.4°  yatış  -381°/s (pb/2V -0.131)  τ_yatış 0.144s  kısa per. 8.9 rad/s ζ0.49  dutch 5.3 rad/s ζ0.020  spiral kararlı 146s  fugoid ζ0.036
+  V 25.0  C_L 0.16  elev  -3.7°  yatış  -479°/s (pb/2V -0.132)  τ_yatış 0.120s  kısa per. 10.8 rad/s ζ0.50  dutch 6.0 rad/s ζ0.046  spiral kararlı 149s  fugoid ζ0.025
+
+== genel_lideri: 1064 g, b 790 mm, S 0.1208, SM 0.08000000000000004, Ixx 0.0143 Iyy 0.0151 Izz 0.0294 kg·m²
+  V 13.0  C_L 0.83  elev  -9.1°  yatış  -192°/s (pb/2V -0.102)  τ_yatış 0.137s  kısa per. 7.0 rad/s ζ0.32  dutch 7.0 rad/s ζ-0.040  spiral kararlı 12s  fugoid ζ0.103
+  V 16.0  C_L 0.55  elev  -3.8°  yatış  -239°/s (pb/2V -0.103)  τ_yatış 0.114s  kısa per. 7.9 rad/s ζ0.36  dutch 6.4 rad/s ζ-0.025  spiral kararlı 17s  fugoid ζ0.055
+  V 20.0  C_L 0.35  elev  -0.9°  yatış  -300°/s (pb/2V -0.103)  τ_yatış 0.094s  kısa per. 9.2 rad/s ζ0.39  dutch 6.3 rad/s ζ0.001  spiral kararlı 25s  fugoid ζ0.028
+  V 25.0  C_L 0.23  elev  +0.7°  yatış  -375°/s (pb/2V -0.103)  τ_yatış 0.077s  kısa per. 10.9 rad/s ζ0.40  dutch 6.8 rad/s ζ0.026  spiral kararlı 34s  fugoid ζ0.014

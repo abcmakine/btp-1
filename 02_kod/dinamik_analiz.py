@@ -1,6 +1,7 @@
 """Chupito ve tt12 liderleri: bileşen ataletleri + AVL özdeğerleri (mod analizi) + kanatçık yatış hızı, birkaç hızda."""
 import os, sys, subprocess
 os.environ["GA_CST"] = "1"
+os.environ["GA_CST2"] = "1"                 # profil listelerinde v1 ve v2 CST profilleri de olsun
 sys.path.insert(0, r"C:\Users\celeb\Desktop\btp1\02_kod")
 import numpy as np, ga, ga_izle as gi, performans_uk as pu, kutle, ucan_kanat_param as uk
 from avl_calistir import AVL, oku
@@ -108,10 +109,16 @@ def calistir(ad, x, z):
 
 
 if __name__ == "__main__":
-    R = gi.oku("temel_tarama_12"); ref = gi.ref_degerler(R); w = gi.senaryolar()["genel"]
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ad", default="temel_tarama_13")
+    a = ap.parse_args()
+    R = gi.oku(a.ad); ref = gi.ref_degerler(R)
     V = [r for r in R if r["gecerli"] and isinstance(r.get("t_dk"), float)]
-    for r in V: r["PI"] = gi.pi_hesap(r, ref, w)
-    gen = max(V, key=lambda r: r["PI"]); men = max(V, key=lambda r: r["menzil_km"])
     xz = lambda r: (np.array([r[k] for k in ga._AD], float), np.array([ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(4)]))
-    for ad, (x, z) in {"Chupito": ga.chupito_genleri(), "genel_lider": xz(gen), "menzil_lideri": xz(men)}.items():
+    adaylar = {"Chupito": ga.chupito_genleri()}
+    for sen, w in gi.senaryolar().items():              # her senaryonun lideri
+        for r in V: r["_PI"] = gi.pi_hesap(r, ref, w)
+        adaylar[f"{sen}_lideri"] = xz(max(V, key=lambda r: r["_PI"]))
+    for ad, (x, z) in adaylar.items():
         calistir(ad, x, z)
