@@ -416,3 +416,19 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - Nüfus 60 × 60 nesil, iki görev paralel (4'er işçi). Kök ilk denemede nüfusun yarısı XFOIL'de yakınsamıyordu (t/c ~0.24, yüksek Re): kalınlığı aralığın 2 puandan fazla dışındakiler XFOIL'e sokulmuyor (kademeli geometri ihlali), başlangıç ölçeği 1.0–1.6; yeniden başlatıldı (02:15). 20. nesilde kanat 60/60 geçerli.
 - Zincir (kullanıcı isteği, gözetimsiz): iki görev bitince seçilen 20 profilin 9 Re polarları hesaplanır, sonra temel_tarama_13 başlar: tt12 ayarları (nüfus 200, 100 nesil, --genis --on_eleme, ε nabzı) + `GA_CST2=1` (UIUC + ck/cu; v1 CST profilleri yok) + `GA_GOVDE_HW=0.9` (hem yassı hem dengeli gövde, balık yok) + `--alt_kuyruksuz`, tohum 91, otomatik sürdürme. Zincir kaydı: 03_cikti/cst_profil2/zincir_log.txt.
 - CST v2 sonuç (05:00): kök ck01–10 t/c 0.155–0.214, ağırlıklı c_d 0.0077–0.0091, C_m −0.001…−0.010, c_l,max(350k) 1.00–1.15; pürüzsüz, hafif refleksli, kambur ~%0.7 (v1'in aynı kalınlıktaki profillerinden belirgin düşük sürükleme). Kanat cu01–10 t/c 0.111–0.128, c_d 0.0124–0.0143, c_l,max(100k) 1.35–1.49, C_m hepsi −0.04 sınırında (kısıt etkin), birbirine benzer (çeşitlilik düşük). Polarlar hesaplandı; temel_tarama_13 05:01'de başladı (kök listesi 16, kanat 30 profil).
+
+### temel_tarama_13 sonucu (2026-11-08 10:38'de bitti; CST v2 + h/w ≤ 0.9 + alt kuyruksuz)
+
+| Nesil | tt11 HV / PI | tt12 HV / PI (balık) | tt13 HV / PI | tt13 en uzun süre / menzil |
+|---|---|---|---|---|
+| 20 | 0.0718 / 0.623 | 0.0776 / 0.636 | 0.0740 / 0.624 | 159.7 dk / 154.3 km |
+| 40 | 0.1047 / 0.679 | 0.1024 / 0.687 | 0.1080 / 0.681 | 169.8 / 161.6 |
+| 60 | 0.1139 / 0.694 | 0.1178 / 0.702 | 0.1228 / 0.708 | 172.1 / 164.3 |
+| 80 | 0.1174 / 0.695 | 0.1268 / 0.719 | 0.1302 / 0.716 | 173.3 / 167.1 |
+| 100 | 0.1191 / 0.700 | 0.1317 / 0.719 | **0.1356 / 0.721** | 175.1 / 167.3 |
+
+- Gerçekçi gövde (en iyi 50 h/w medyanı 0.74, Chupito 0.89) ve alt kuyruk olmadan HV tt12'nin (balık gövde) üstüne çıktı; genel PI 0.721 (tt12 referansıyla). En uzun menzil tt12'den 9 km düşük (167 vs 176), süre benzer (175 vs 183 dk).
+- CST v2 profilleri benimsendi: en iyi 50'de kök ck09 21, ck08 19, ck10 6 (t/c 0.20–0.21, C_m ≈ 0); kırılma cu09 30, cu10 19; uçta UIUC (mh60, ag44ct02r, s5010). v1'den farklı olarak profiller balık gövde olmadan da kazanç sağlıyor.
+- Genel lider (nesil 99): 164 dk, 150 km, 1064 g, V_s 10.8, R_min 12.5; h/w 0.86, c0 478, yk 58, Λo 45° (üst sınır), u_h 95, a_h 0; ck09 / cu09 / cu06 / mh60.
+- Dikkat: Λo en iyi 50'de 44° (sınır 45°), C_lβ medyanı −0.124 (tt11 −0.052): dutch roll eleştirisi bu tasarımlar için de geçerli; uç kıvrımları (küçük winglet benzeri) var. Planformda merkezde hâlâ arkaya sivrilen kök bölgesi var (kırılma veteri dar), ama gövde yassı/dengeli.
+- Liderler: izleme_temel_tarama_13/liderler.png.
