@@ -456,3 +456,18 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - Biçim Chupito'ya yaklaştı: belirgin burun/gövde, orta ok, martı biçimli dış paneller (uçlar hafif aşağı).
 - Dikkat: C_lβ ≈ −0.007, kısıtın (C_lβ < 0) hemen içinde — yatış kararlılığı çok zayıf; spiral davranışı izlenmeli. ζ kısıt sınırında (aktif kısıt).
 - Liderler: izleme_temel_tarama_14/liderler.png.
+
+### tt14 incelemesi (AVL mod analizi, Fusion, gövde) — 8 Kasım
+- AVL MODE (genel lider): dutch roll ζ 13 m/s'de 0.038 (model 0.054; model düşük hızda ~0.016 iyimser), 20–25 m/s'de 0.062–0.066 (Chupito 0.055). Spiral kararsız, 14–50 s'de ikiye katlanır (Chupito 7–32 s; tt13 kararlıydı). Yatış hızı (10° elevon) 16 m/s'de 333°/s (Chupito 208).
+- GA dutch roll kısıtını sönüm ekleyerek değil C_lβ'yi sıfıra indirerek (uçlar AŞAĞI kıvrık: martı kanadı) sağladı; son 10 nesilde 199 tasarım "C_lβ ≥ 0" ile elendi. Kalınlık zarfı Chupito ile aynı (h/w 0.89, incelik 5.7).
+- Gövde: sivri, mızrak burun (p ≈ 1, kanat kökü burundan %52 geride). Burun 50 mm'de iç genişlik 17 mm: kamera girmez; batarya yalnız x 215–390. GA'nın sebebi: AVL'de CG önündeki taşıyıcı alan nötr noktayı öne çeker; iç yerleşim modelde yoktu.
+- Burun varyantları (yalnız p değişti, yeniden optimizasyon yok): p 2 148 dk, p 3 142 dk, p 3.7 140 dk (lider 159); d/yk büyütmek ζ < 0.05.
+- Fusion çizimi artık AVL'nin uyarlamalı kesitleriyle (çizim = analiz geometrisi), merkez/dış ayrımı kırılma geçişinin sonunda.
+
+### HD FPV yerleşim kısıtı ve temel_tarama_15 (tt14'ten dal) — 8 Kasım
+- yerlesim.py: kamera kutusu 25.6 × 20 × 23.3 mm (DJI O4 Pro; O3 21.2 × 20 × 19.5, Walksnail Pro 24 × 19 × 19), verici 33.5 × 33.5 × 14.5 mm (O4 Pro / O3 / Walksnail en büyük ölçüler), her kenara 2 mm pay. Kamera ön yüzü burundan ≤ 30 mm, verici kameranın ≤ 40 mm arkasında başlar; kutu, tabanı boyunca alt ve üst yüzey arasında kalmalı.
+- Kütle: HD sistem (anten dahil ~38 g) için analog 25 g'a +13 g burunda ayrı nokta kütle (GA_HD_EK_G=13; yapı yoğunluğu kalibrasyonu değişmez). Ayrı önbellek imzası.
+- Deb ihlali: kamera ancak x'te sığıyorsa (x − 30)/50; kamera sığar verici sığmazsa 0.5; hiç 2.
+- tt14 son nüfusu: ilk 200'ün 154'ü sığıyor; ilk 18 (hepsi sivri burun) sığmıyor; sığan en iyisi 19. sıra PI 0.663, 151 dk. Lider +13 g ile 156 dk.
+- temel_tarama_15: tt14'ün 100. neslinden dal, tohum 111, 50 nesil (→150); tt14 ayarları + GA_FPV=1 + GA_HD_EK_G=13. Dal başında ebeveynler yeni kısıt/kütleyle yeniden değerlendirilir (ga.py).
+- Kaynaklar: getfpv.com (O4 Pro, O3, Walksnail Pro Kit), lindinger.at (O4 Pro kamera), store.dji.com (O3 kamera), shop.tmotor.com (O3).

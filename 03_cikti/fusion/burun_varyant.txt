@@ -1,0 +1,6 @@
+tt14 lider (p 1.0)   geçerli True  t  158.6 dk  menzil  146.0  L/D 13.92  ζ 0.054  Cnβ 0.040 Clβ -0.001  SM 0.080  h/w 0.89  batarya bölgesi  177 mm (gerek 145)  burun+50mm iç gen.   17 mm  neden []
+p 2                  geçerli True  t  148.3 dk  menzil  137.2  L/D 13.13  ζ 0.052  Cnβ 0.038 Clβ -0.004  SM 0.080  h/w 0.89  batarya bölgesi  241 mm (gerek 145)  burun+50mm iç gen.   42 mm  neden []
+p 3                  geçerli True  t  142.0 dk  menzil  135.1  L/D 13.02  ζ 0.051  Cnβ 0.038 Clβ -0.005  SM 0.080  h/w 0.89  batarya bölgesi  284 mm (gerek 145)  burun+50mm iç gen.   57 mm  neden []
+p 3.7 (Chupito)      geçerli True  t  140.1 dk  menzil  133.3  L/D 12.87  ζ 0.050  Cnβ 0.038 Clβ -0.006  SM 0.080  h/w 0.89  batarya bölgesi  304 mm (gerek 145)  burun+50mm iç gen.   64 mm  neden []
+p 3, d 40            geçerli False t  138.2 dk  menzil  131.6  L/D 12.77  ζ 0.045  Cnβ 0.038 Clβ -0.008  SM 0.080  h/w 0.89  batarya bölgesi  295 mm (gerek 145)  burun+50mm iç gen.   60 mm  neden ['dutch roll ζ < 0.05']
+p 3, yk 65           geçerli False t  135.6 dk  menzil  128.7  L/D 12.57  ζ 0.043  Cnβ 0.038 Clβ -0.011  SM 0.080  h/w 0.72  batarya bölgesi  336 mm (gerek 145)  burun+50mm iç gen.   72 mm  neden ['dutch roll ζ < 0.05']

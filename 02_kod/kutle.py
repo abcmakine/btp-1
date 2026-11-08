@@ -29,6 +29,9 @@ SABIT = {                     # g
 # Seyir (dayanıklılık) bataryası: 6S1P 21700 Li-ion, 5000 mAh hücre (~70 g/hücre) + kablo/kılıf/konnektör ~20 g.
 # Yassı paket: 2 hücre boyuna (x) × 3 hücre yan yana -> 145 × 65 × 24 mm; uçan kanadın geniş ve alçak merkez
 # gövdesine uygun. LiPo'ya göre ~1.5 kat enerji yoğunluğu.
+# HD FPV ek kütlesi (g): kamera_verici 25 g (Chupito'nun analog sistemi) yapı yoğunluğu kalibrasyonunda kalır; HD sistem
+# (DJI O3/O4 Pro, Walksnail; anten dahil ~36–40 g) farkı burunda AYRI nokta kütle olarak eklenir -> toplam kütle artar.
+HD_EK = float(os.environ.get("GA_HD_EK_G", "0"))
 BATARYA = {"boy": 145.0, "en": 65.0, "yukseklik": 24.0, "pay": 3.0,      # mm
            "kutle": 440.0, "enerji_Wh": 21.6 * 5.0, "kullanilabilir": 0.85}
 # Paket yerleşimleri (aynı 6 hücre): boyuna 2 × 3 (145 × 65) ya da enine 3 × 2 (75 × 130; kısa, burna daha çok girer).
@@ -116,6 +119,8 @@ def kutle_ve_cg(P, kok_profil, elevon_x, ek=(), P_ch=None, rho=None):
     parca = [(SABIT["kamera_verici"], 0.06 * c0), (SABIT["motor_pervane"], c0 + MOTOR_ARKA),
              (SABIT["esc"], 0.80 * c0), (SABIT["alici_kablo"], 0.35 * c0), (SABIT["servo"], elevon_x),
              (BAGLANTI, 0.50 * c0), (m_yapi, x_yapi)]
+    if HD_EK:
+        parca.append((HD_EK, 0.06 * c0))
     for e in ek:                                         # (alan, x[, kanat yapısı mı[, kalınlık çarpanı]])
         m_e = (rho if len(e) > 2 and e[2] else YAPI_PAY * RHO_EK * (e[3] if len(e) > 3 else 1.0)) * e[0]
         parca.append((m_e, e[1])); m_yapi += m_e

@@ -113,6 +113,7 @@ def ihlal(d):
         v += max(0.0, (d["govde_hw"] - GOVDE_HW_MAX) / GOVDE_HW_MAX)
     if DR_ZETA_MIN and d.get("zeta_dr") is not None:
         v += max(0.0, (DR_ZETA_MIN - d["zeta_dr"]) / DR_ZETA_MIN)
+    v += d.get("fpv_acik", 0.0) or 0.0
     v += 5 * max(0.0, (d.get("boy_mm", 0.0) - pu.au.boy_max()) / pu.au.boy_max())
     return v
 
@@ -142,6 +143,8 @@ def model_imzasi():
             h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), "rb").read())
         h.update(inspect.getsource(coz).encode())
         h.update(f"{GA_NCHORD} {GA_SERIT}".encode())
+        if os.environ.get("GA_HD_EK_G"):                  # HD FPV ek kütlesi: ayrı önbellek
+            h.update(f"hd {float(os.environ['GA_HD_EK_G'])}".encode())
         _IMZA.append(h.hexdigest()[:12])
     return _IMZA[0]
 
@@ -154,6 +157,7 @@ def _onbellek_yolu(x, z):
 
 GOVDE_HW_MAX = float(os.environ.get("GA_GOVDE_HW", "0")) or None   # merkez gövde yükseklik/genişlik üst sınırı
 DR_ZETA_MIN = float(os.environ.get("GA_DR_ZETA", "0")) or None     # dutch roll sönümü alt sınırı (13 m/s – seyir arası en kötü)
+FPV = bool(os.environ.get("GA_FPV"))                                # HD FPV (kamera + verici) burna sığmalı (yerlesim.py)
 _H_CH = []                                                          # (kök kalınlığı / 2·yk); ortam değişkeni: işçiler de görür
 
 
@@ -172,6 +176,17 @@ def _govde_hw(arg):
     if DR_ZETA_MIN and d.get("zeta_dr") is not None and d["zeta_dr"] < DR_ZETA_MIN:
         d["neden"] = list(d.get("neden", [])) + [f"dutch roll ζ < {DR_ZETA_MIN}"]
         d["gecerli"] = False
+    if FPV and "t_dk" in d:
+        import yerlesim
+        P, K = coz(x, z)
+        ok, a = yerlesim.on_yerlesim(P, K)
+        # açık: 0 sığar; kamera sığıyor ama verici sığmıyor 0.5; kamera ancak x'te sığıyor (x − sınır)/50; hiç 2
+        acik = 0.0 if ok else ((a["kamera_ilk_x"] - yerlesim.KAMERA_ON_MAX) / 50.0 if a.get("kamera_ilk_x") is not None
+                                and a["kamera_ilk_x"] > yerlesim.KAMERA_ON_MAX else (0.5 if a.get("kamera_ilk_x") is not None else 2.0))
+        d = dict(d, fpv_acik=acik)
+        if acik > 0:
+            d["neden"] = list(d.get("neden", [])) + ["HD FPV burna sığmıyor"]
+            d["gecerli"] = False
     return d
 
 
@@ -421,7 +436,7 @@ ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
                  "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "govde_hw", "zeta_dr", "wn_dr", "V_dr", "ek_ihlal", "eps_uc", "balast_g",
                  "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",
-                 "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm"])
+                 "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm", "fpv_acik"])   # yeni sütunlar SONA (dal eski kaydı kopyalar)
 
 
 # --- yakınsama ve durdurma ---
@@ -505,7 +520,8 @@ def _dal_kur(kaynak, g, ad):
     with open(os.path.join(KLASOR, kaynak + ".csv"), newline="", encoding="utf-8") as fi, \
             open(os.path.join(KLASOR, ad + ".csv"), "w", newline="", encoding="utf-8") as fo:
         r, w = csv.reader(fi), csv.writer(fo)
-        w.writerow(next(r))
+        bas = next(r)
+        w.writerow(ANAHTARLAR if ANAHTARLAR[:len(bas)] == bas else bas)     # eski başlık önekse yeni sütunlar eklenir
         w.writerows(s for s in r if int(s[0]) <= g)
 
 
@@ -524,7 +540,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
-            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "cst2": bool(os.environ.get("GA_CST2")), "govde_hw_max": GOVDE_HW_MAX, "dr_zeta_min": DR_ZETA_MIN,
+            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "cst2": bool(os.environ.get("GA_CST2")), "govde_hw_max": GOVDE_HW_MAX, "dr_zeta_min": DR_ZETA_MIN, "fpv": FPV, "hd_ek_g": float(os.environ.get("GA_HD_EK_G", "0")),
             "aralik": {k: [float(LO[i]), float(HI[i])] for i, k in enumerate(_AD)}}
     rng = np.random.default_rng(tohum)
     goc_havuz = None
@@ -551,6 +567,12 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
         D = [None] * len(X)
         t0 = time.time()
         with ProcessPoolExecutor(isci) as ex:
+            if dal:                                       # dal: kısıt/kütle ayarı değişmiş olabilir -> ebeveynler yeniden
+                D = list(ex.map(_degerlendir, zip(X, Z)))
+                F = np.array([amac(d) for d in D]); V = np.array([ihlal(d) for d in D])
+                _durum_yaz(ad, g0, X, Z, F, V, rng, ayar)
+                print(f"dal: ebeveynler yeniden değerlendirildi, geçerli {int((V == 0).sum())}/{len(V)}, "
+                      f"{time.time()-t0:.0f} s", flush=True)
             X, Z, F, V = _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad, ayar, t0)
         return yol
     if os.path.exists(yol):

@@ -30,7 +30,7 @@ def atalet(P, K, xcg_mm):
     c0, m = P["c0"], Kt["_m"]
     xb = (xcg_mm * m - Kt["_M0"]) / kutle.BATARYA["kutle"]
     S = kutle.SABIT
-    nokta = [(S["kamera_verici"], 0.06 * c0, 0), (S["motor_pervane"], c0 + kutle.MOTOR_ARKA, 0), (S["esc"], 0.8 * c0, 0),
+    nokta = [(S["kamera_verici"] + kutle.HD_EK, 0.06 * c0, 0), (S["motor_pervane"], c0 + kutle.MOTOR_ARKA, 0), (S["esc"], 0.8 * c0, 0),
              (S["alici_kablo"], 0.35 * c0, 0), (S["servo"] / 2, elx, e0), (S["servo"] / 2, elx, -e0),
              (kutle.BAGLANTI, 0.5 * c0, 0), (kutle.BATARYA["kutle"], xb, 0)]
     Ixx = sum(mi * y**2 for mi, x, y in nokta); Iyy = sum(mi * (x - xcg_mm)**2 for mi, x, y in nokta)
