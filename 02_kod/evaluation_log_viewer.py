@@ -8,11 +8,13 @@ Sekmeler:
   İlerleme    : nesil başına geçerli oranı, kısıt ihlali ve birikimli en iyi senaryo değerleri
   Genler      : genlerin nesil başına medyanı ve %10–90 bandı (aralığa göre 0–1)
 Sol panel: koşu seçimi, süzgeçler (nesil, yalnız geçerli / Pareto), senaryo (PI sütunu), tasarım tablosu (sütun
-başlığına tıklayınca sıralanır). Otomatik yenileme açıkken koşan bir GA'nın kaydı 30 s'de bir (--canli ile 5 s'de bir) yeniden okunur.
+başlığına tıklayınca sıralanır). Kısıtlar arasında koşunun kendi ayarından (<koşu>_durum.json) okunan gövde h/w,
+dutch roll sönümü ve alt kuyruk yasağı da gösterilir. Otomatik yenileme açıkken koşan bir GA'nın kaydı 30 s'de bir (--canli ile 5 s'de bir) yeniden okunur.
 
 Kullanım: py -3.12 evaluation_log_viewer.py [--ad kosu1]
 """
 import argparse
+import json
 import os
 import re
 import tkinter as tk
@@ -24,6 +26,8 @@ import numpy as np
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 from matplotlib.figure import Figure
 
+os.environ.setdefault("GA_CST", "1")      # profil listelerinde CST v1 (cst*) ve v2 (ck*, cu*) profilleri de olsun:
+os.environ.setdefault("GA_CST2", "1")     # tt12+ kayıtları ve Chupito karşılaştırması aynı listelerle okunur
 import ga
 import ga_izle as gi
 import performans_uk as pu
@@ -32,10 +36,11 @@ import tasarim_3b as t3
 AMACLAR = {"uçuş süresi (dk)": "t_dk", "menzil (km)": "menzil_km", "stall hızı (m/s)": "Vs",
            "dönüş yarıçapı (m)": "Rmin", "kütle (g)": "kutle_g", "alan (m²)": "S_m2", "AR": "AR", "C_nβ": "Cnb",
            "statik marj": "SM", "(L/D)max": "LDmax", "C_L,max": "CLmax", "ok açısı Λo": "Lo", "winglet h": "w_h",
-           "uç kıvrımı (°)": "dihedral3", "üst kuyruk h": "u_h", "alt kuyruk h": "a_h", "C_lβ": "Clb"}
+           "uç kıvrımı (°)": "dihedral3", "üst kuyruk h": "u_h", "alt kuyruk h": "a_h", "C_lβ": "Clb",
+           "gövde h/w": "govde_hw", "dutch roll ζ": "zeta_dr", "dutch roll ωn": "wn_dr"}
 SUTUN = [("satir", "#", 46), ("nesil", "nesil", 46), ("gecerli", "geçerli", 56), ("ihlal", "ihlal", 56), ("PI", "PI", 60),
          ("t_dk", "süre", 56), ("menzil_km", "menzil", 60), ("Vs", "V_s", 52), ("Rmin", "R_min", 52),
-         ("Cnb", "C_nβ", 58), ("SM", "SM %", 50), ("kutle_g", "kütle", 52), ("neden", "neden", 240)]
+         ("Cnb", "C_nβ", 58), ("zeta_dr", "ζ_DR", 56), ("govde_hw", "h/w", 46), ("SM", "SM %", 50), ("kutle_g", "kütle", 52), ("neden", "neden", 240)]
 YENILEME_MS = 30000
 
 
@@ -63,10 +68,13 @@ OZELLIK = [
         ("boy_mm", "boy", "mm", 0, 0)]),
     ("Seyir ve kararlılık", [
         ("CL_seyir", "seyir C_L", "", 3, 0), ("elevon_seyir", "seyir elevonu", "°", 2, 0), ("Cnb", "C_nβ", "1/rad", 4, +1),
-        ("Clb", "C_lβ", "1/rad", 4, 0), ("spiral", "spiral ölçütü (izlenir)", "", 2, 0)]),
+        ("Clb", "C_lβ", "1/rad", 4, 0), ("spiral", "spiral ölçütü (izlenir)", "", 2, 0),
+        ("zeta_dr", "dutch roll sönümü ζ (13 m/s–seyir, en kötü)", "", 3, +1), ("wn_dr", "dutch roll frekansı ω_n", "rad/s", 1, 0),
+        ("V_dr", "ζ'nın en kötü olduğu hız", "m/s", 1, 0)]),
     ("Geometri", [
         ("S_m2", "alan S", "m²", 4, 0), ("AR", "açıklık oranı", "", 2, 0), ("MAC_mm", "ortalama aerodinamik veter", "mm", 0, 0),
         ("c0", "kök veteri c_0", "mm", 0, 0), ("yk", "merkez gövde yarı genişliği y_k", "mm", 0, 0),
+        ("govde_hw", "gövde yükseklik / genişlik", "", 2, 0),
         ("xk", "burun uzunluğu x_k", "mm", 0, 0), ("ck", "kırılma veteri c_k", "mm", 0, 0),
         ("Lo", "dış kanat ok açısı Λ_o", "°", 1, 0), ("lam", "sivrilme λ", "", 2, 0),
         ("dihedral1", "dihedral: merkez", "°", 1, 0), (lambda r: _panel(r)[0], "dihedral: kırılma–A", "°", 1, 0),
@@ -83,7 +91,16 @@ KISIT = [   # (etiket, değer, eşik metni, sağlanıyor mu)
      lambda v: v >= 85),
     ("boy ≤ 1.2 × Chupito", lambda r: r.get("boy_mm", np.nan), "≤ 608 mm", lambda v: v <= pu.au.boy_max() + 1e-6),
     ("kuyruk biçimi / pervane", lambda r: r.get("ek_ihlal", 0.0), "ihlal 0", lambda v: v <= 0),
+    # koşunun ayarına bağlı kısıtlar (ESIK yukle()'de <koşu>_durum.json'dan; ayar yoksa yalnız izlenir)
+    ("gövde h/w (balık gövde değil)", "govde_hw", lambda: f"≤ {ESIK['govde_hw']}" if ESIK["govde_hw"] else "izlenir",
+     lambda v: not ESIK["govde_hw"] or v <= ESIK["govde_hw"]),
+    ("dutch roll sönümü ζ", "zeta_dr", lambda: f"≥ {ESIK['zeta']}" if ESIK["zeta"] else "izlenir",
+     lambda v: not ESIK["zeta"] or v >= ESIK["zeta"]),
+    ("alt kuyruk yok (gövde üstü iniş)", "a_h", lambda: f"< {pu.au.H_YOK:.0f} mm" if ESIK["alt_yok"] else "izlenir",
+     lambda v: not ESIK["alt_yok"] or v < pu.au.H_YOK),
 ]
+ESIK = {"govde_hw": None, "zeta": None, "alt_yok": False}
+_H_CH = []
 
 
 def _deger(r, k):
@@ -239,8 +256,18 @@ class EvaluationLogViewer(tk.Tk):
         if not self.R:
             return
         self.ref = gi.ref_degerler(self.R)
+        try:                                             # koşunun kısıt ayarları (gövde h/w, dutch roll, alt kuyruk)
+            ayar = json.load(open(os.path.join(gi.KLASOR, ad + "_durum.json"), encoding="utf-8")).get("ayar", {})
+        except (OSError, ValueError):
+            ayar = {}
+        ESIK.update(govde_hw=ayar.get("govde_hw_max"), zeta=ayar.get("dr_zeta_min"),
+                    alt_yok=ayar.get("aralik", {}).get("a_h", [0, 60])[1] < pu.au.H_YOK)
+        if not _H_CH:
+            _H_CH.append(pu.au.chupito_gereksinim()["h_mm"])
         for i, r in enumerate(self.R):
             r["satir"] = i
+            if not isinstance(r.get("govde_hw"), float) and isinstance(r.get("kalinlik_oran"), float) and r.get("yk"):
+                r["govde_hw"] = r["kalinlik_oran"] * _H_CH[0] / (2 * r["yk"])     # eski kayıtlar: sonradan hesapla
         V = [r for r in self.R if r["gecerli"]]
         self.pareto_set = set()
         if V:
@@ -306,7 +333,7 @@ class EvaluationLogViewer(tk.Tk):
             self.agac.insert("", "end", iid=str(r["satir"]), tags=et, values=(
                 r["satir"], int(r["nesil"]), "evet" if r["gecerli"] else "hayır", bic(r.get("ihlal"), 2), bic(r["PI"], 3), bic(r.get("t_dk"), 1),
                 bic(r.get("menzil_km"), 1), bic(r.get("Vs")), bic(r.get("Rmin")), bic(r.get("Cnb"), 3),
-                bic(r.get("SM", 0) * 100 if isinstance(r.get("SM"), float) else None, 1), bic(r.get("kutle_g"), 0),
+                bic(r.get("zeta_dr"), 3), bic(r.get("govde_hw"), 2), bic(r.get("SM", 0) * 100 if isinstance(r.get("SM"), float) else None, 1), bic(r.get("kutle_g"), 0),
                 r.get("neden", "")))
         if self.secili is not None and self.agac.exists(str(self.secili)):
             self.agac.selection_set(str(self.secili))
@@ -371,7 +398,7 @@ class EvaluationLogViewer(tk.Tk):
                if isinstance(r.get("t_dk"), float) else "PI: –",
                f"kütle {bic('kutle_g', 0)} g | S {bic('S_m2', 3)} m² | AR {bic('AR')} | MAC {bic('MAC_mm', 0)} mm | "
                f"SM {r['SM']*100 if isinstance(r.get('SM'), float) else float('nan'):.1f} % | C_nβ {bic('Cnb', 4)} | "
-               f"C_lβ {bic('Clb', 4)} | spiral {bic('spiral')} | elevon {bic('elevon_seyir')}° | (L/D)max {bic('LDmax')} "
+               f"C_lβ {bic('Clb', 4)} | ζ_DR {bic('zeta_dr', 3)} | h/w {bic('govde_hw')} | spiral {bic('spiral')} | elevon {bic('elevon_seyir')}° | (L/D)max {bic('LDmax')} "
                f"| C_L,max {bic('CLmax')}",
                "planform: " + "  ".join(f"{k} {r[k]:.3g}" for k in ga.uk.ADLAR + ga.uk.ADLAR_EK),
                "profil: " + " / ".join(str(r.get(k, "–")) for k, _ in ga.KESIKLI)
@@ -392,7 +419,11 @@ class EvaluationLogViewer(tk.Tk):
         if not hasattr(self, "_ch_kayit"):
             try:
                 x, z = ga.chupito_genleri()
-                self._ch_kayit = {**dict(zip([k for k, _ in ga.SUREKLI], x)), **ga._degerlendir((x, z))}
+                eski, ga.DR_ZETA_MIN = ga.DR_ZETA_MIN, 1e-9           # önbellekte ζ yoksa bir kez yeniden değerlendir
+                try:
+                    self._ch_kayit = {**dict(zip([k for k, _ in ga.SUREKLI], x)), **ga._degerlendir((x, z))}
+                finally:
+                    ga.DR_ZETA_MIN = eski
             except Exception:
                 self._ch_kayit = {}
         return self._ch_kayit
@@ -421,6 +452,7 @@ class EvaluationLogViewer(tk.Tk):
                          tags=("iyi",) if v > c else ("kotu",))
         g = T.insert("", "end", text="Kısıtlar", open=True, tags=("grup",))
         for et, k, esik, ok in KISIT:
+            esik = esik() if callable(esik) else esik
             v = _deger(r, k)
             durum = "–" if not np.isfinite(v) else ("✓" if ok(v) else "✗")
             T.insert(g, "end", text=et, values=(bic(v, 3 if abs(v) < 1 else 1) if np.isfinite(v) else "–", esik, durum),
