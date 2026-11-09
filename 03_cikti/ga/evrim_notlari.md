@@ -473,3 +473,12 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - Kaynaklar: getfpv.com (O4 Pro, O3, Walksnail Pro Kit), lindinger.at (O4 Pro kamera), store.dji.com (O3 kamera), shop.tmotor.com (O3).
 - 20:10 güncelleme: dal 103. nesilde durduruldu (kayıtları 03_cikti/ga/iptal_tt15_dal/). Dal tt14'ün eski kısıtlarla geçerli kayıtlarını taşıdığı için HV/PI geçmişi yanıltıcıydı; ilk 3 nesilde liderler p ≈ 3.1–3.2, PI 0.650 (tt14 ref), 150 dk. Ayrı önbellek imzası nedeniyle nesil ~6 dk.
 - **temel_tarama_15 SIFIRDAN** başlatıldı (20:15): 200 × 100, tohum 121, tt14 ayarları + GA_FPV=1 + GA_HD_EK_G=13. Rapor: "temel_tarama_14 tasarımlarının incelemesi" ve "Yerleşim kısıtı: HD FPV sistemi ve temel_tarama_15" alt bölümleri.
+
+### temel_tarama_15 sonucu (HD FPV + 13 g, sıfırdan, 100 nesil) — 9 Kasım 22:43
+- Kesintiler: 71. ve 72./75. nesilde oturum/süreç kapanması (hata yok); --devam ile sürdürüldü. Arka plan görevi olarak oturum açıkken kesintisiz.
+- 100. nesil: HV 0.0904, genel PI 0.651 (tt14 0.688, −%5.4), en uzun süre 163.5 dk, menzil 159.8 km.
+- Genel lider (nesil 66): 155 dk, 143 km, 1077 g, V_s 11.4, R_min 14.1; ck01 / cu09 / cu06 / s5010.
+- En iyi 50 (medyan; parantez tt14): Λo 13.7° (25°), p 1.84 (2.9; lider tt14 1.0), xk 178 (277), d 57 (5), dihedral2 14° (8°), uç kıvrımı 15° (17°), u_h 160 (145), SM 0.046 (0.08!), C_lβ −0.125 (−0.007), C_nβ 0.065 (0.043), spiral ölçütü 0.97 (0.03), ζ 0.063 (0.055), h/w 0.87 (sınırda %96), L/D 13.3, 1082 g.
+- Yorum: burun kısıtı sivri burunla nötr noktayı geriye taşıma yolunu kapattı; GA bunun yerine oku 14°'ye indirdi ve SM'yi alt sınıra (0.04) yaklaştırdı (trim kaybı azalır). Son 10 nesilde en sık elenme "CG çok geride (SM düşük)" (455). Oksuzluk yatış kararlılığını geri getirdi: C_lβ sağlıklı, spiral nötre yakın, ζ kısıtı artık C_lβ'yi yok ederek değil sönümle sağlanıyor.
+- AVL MODE (genel lider, +13 g): dutch roll ζ 0.063 / 0.067 / 0.070 / 0.074 (13/16/20/25 m/s; Chupito 0.068/0.060/0.055/0.054) → model ile AVL artık uyumlu, düşük hızda Chupito düzeyi. Spiral 16 m/s'de 368 s'de ikiye katlanır, 20–25 m/s'de kararlı (Chupito 8–33 s kararsız). Yatış hızı 293°/s @16 m/s (Chupito 208). YENİ: düşük SM ile fugoid 20–25 m/s'de hafif kararsız (ζ −0.01…−0.05, ikiye katlanma ~1 dk); kısa periyot ωn ~5 rad/s, iyi sönümlü.
+- Liderler: izleme_temel_tarama_15/liderler.png — yuvarlak burun, az oklu düz kanat, geriye uzanan sivri gövde sonu, dışa doğru kalkan martı kesiti; dönüş lideri belirgin aşağı uç kıvrımlı.
