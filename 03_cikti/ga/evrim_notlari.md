@@ -487,3 +487,4 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - tt15 notundaki "fügoid hafif kararsız" YANLIŞ: AVL girdisinde CDp = 0 idi (profil sürüklemesi yalnız performans hesabında). Seyir C_Dp (≈ 0.020; C_D − C_L²/(π·0.95·AR)) AVL başlığına verildiğinde fügoid ζ: genel lider (SM 0.042) 0.038/0.034/0.054 @16/20/25 m/s; SM 0.055 tasarım 0.028/0.015/0.028; SM 0.08 tasarım 0.081/0.073/0.083. dinamik_analiz.py artık CDp'yi otomatik yazıyor.
 - Düşük SM'nin gerçek bedeli: kısa periyot ωn ~5 rad/s (SM 0.08'de 8–13); MAC ≈ 250 mm → 5 mm CG hatası = 0.02 MAC.
 - tt15 arşivi SM eşiğine göre en iyi PI: SM ≥ 0.04 → 0.651 (155 dk); SM ≥ 0.05 → 0.640 (163 dk, 155 km, Λo 16°; süre lideri ailesi); SM ≥ 0.06 → 0.631 (142 dk, Λo 33°, SM 0.08 — başka aile). Tasarımlar ya SM 0.08 hedefine ulaşıyor ya batarya en öndeyken 0.04–0.06'da kalıyor.
+- KARAR (10 Kasım): SM alt sınırı 0.04 → 0.05 (kutle.SM_ARALIK). Model imzası değişti: sonraki koşular yeni önbellekle başlar.
