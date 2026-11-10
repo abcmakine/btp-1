@@ -79,6 +79,12 @@ def calistir(ad, x, z):
     open(os.path.join(kl, "uk.mass"), "w").write("\n".join(M) + "\n")
     kanatcik_ekle(os.path.join(kl, "uk.avl"))
     o = uk.ozellik(pu.au.uc_duzelt(P, K)); b = 2 * uk.S_YARI / 1000
+    # AVL viskoz değil: profil sürüklemesi (seyirdeki C_D − C_Di, e ≈ 0.95) başlıktaki CDp satırına; yoksa fügoid
+    # sönümü (≈ 1/(√2·L/D)) yalnız indüklenmiş sürüklemeyle hesaplanır ve kararsız görünür
+    if d.get("CL_seyir") and d.get("LD_seyir"):
+        cdp = d["CL_seyir"] / d["LD_seyir"] - d["CL_seyir"] ** 2 / (np.pi * 0.95 * o["AR"])
+        A = open(os.path.join(kl, "uk.avl")).read().splitlines(); A[5] = f"{max(cdp, 0.0):.5f}"
+        open(os.path.join(kl, "uk.avl"), "w").write("\n".join(A) + "\n")
     print(f"\n== {ad}: {m_kg*1000:.0f} g, b {b*1000:.0f} mm, S {o['S_m2']:.4f}, SM {d.get('SM')}, "
           f"Ixx {Ixx:.4f} Iyy {Iyy:.4f} Izz {Izz:.4f} kg·m²")
     satir = []
