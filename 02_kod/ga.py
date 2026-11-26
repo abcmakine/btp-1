@@ -114,6 +114,7 @@ def ihlal(d):
     if DR_ZETA_MIN and d.get("zeta_dr") is not None:
         v += max(0.0, (DR_ZETA_MIN - d["zeta_dr"]) / DR_ZETA_MIN)
     v += d.get("fpv_acik", 0.0) or 0.0
+    v += (d.get("firar_acik", 0.0) or 0.0) + (d.get("clb_acik", 0.0) or 0.0)
     v += 5 * max(0.0, (d.get("boy_mm", 0.0) - pu.au.boy_max()) / pu.au.boy_max())
     return v
 
@@ -143,6 +144,8 @@ def model_imzasi():
             h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), "rb").read())
         h.update(inspect.getsource(coz).encode())
         h.update(f"{GA_NCHORD} {GA_SERIT}".encode())
+        import kutle                                       # SM aralığı CG yerleşimini ve geçerliliği belirler; GA_SM_ALT
+        h.update(f"sm {kutle.SM_ARALIK}".encode())        # ortam değişkeniyle değişebildiği için imzaya girer
         if os.environ.get("GA_HD_EK_G"):                  # HD FPV ek kütlesi: ayrı önbellek
             h.update(f"hd {float(os.environ['GA_HD_EK_G'])}".encode())
         _IMZA.append(h.hexdigest()[:12])
@@ -158,6 +161,13 @@ def _onbellek_yolu(x, z):
 GOVDE_HW_MAX = float(os.environ.get("GA_GOVDE_HW", "0")) or None   # merkez gövde yükseklik/genişlik üst sınırı
 DR_ZETA_MIN = float(os.environ.get("GA_DR_ZETA", "0")) or None     # dutch roll sönümü alt sınırı (13 m/s – seyir arası en kötü)
 FPV = bool(os.environ.get("GA_FPV"))                                # HD FPV (kamera + verici) burna sığmalı (yerlesim.py)
+# Yatış kararlılığı payı: C_lβ < 0 tek başına −0.007 gibi neredeyse nötr tasarımları geçiriyordu (tt15 g200 genel lideri,
+# Λo 35° + aşağı kıvrık uç). Chupito −0.017; GA_CLB_MAX verilirse C_lβ ≤ GA_CLB_MAX istenir (ör. −0.015).
+CLB_MAX = float(os.environ.get("GA_CLB_MAX", "0")) or None
+# Gövde firar oku: merkez gövdenin firarı kökte c0'dan kırılmada xk+ck'ya iner; c0 çok büyük, yk dar olunca gövde firar
+# kenarının gerisine iğne gibi uzar (tt15 g200 liderleri: ~255 mm, ok ~79°). Firar oku atan((c0 − xk − ck)/yk) ≤
+# GA_GOVDE_FIRAR_OK derece istenir (Chupito ~28°).
+GOVDE_FIRAR_OK = float(os.environ.get("GA_GOVDE_FIRAR_OK", "0")) or None
 _H_CH = []                                                          # (kök kalınlığı / 2·yk); ortam değişkeni: işçiler de görür
 
 
@@ -175,6 +185,17 @@ def _govde_hw(arg):
         d["gecerli"] = False
     if DR_ZETA_MIN and d.get("zeta_dr") is not None and d["zeta_dr"] < DR_ZETA_MIN:
         d["neden"] = list(d.get("neden", [])) + [f"dutch roll ζ < {DR_ZETA_MIN}"]
+        d["gecerli"] = False
+    c0, yk, xk, ck = (float(x[_AD.index(k)]) for k in ("c0", "yk", "xk", "ck"))
+    uz = c0 - xk - ck                                     # gövde firarının kırılma firarı gerisine uzantısı, mm
+    d = dict(d, govde_firar_ok=float(np.degrees(np.arctan2(uz, yk))))
+    if GOVDE_FIRAR_OK and d["govde_firar_ok"] > GOVDE_FIRAR_OK:
+        d["firar_acik"] = (uz - np.tan(np.radians(GOVDE_FIRAR_OK)) * yk) / c0
+        d["neden"] = list(d.get("neden", [])) + [f"gövde firar oku > {GOVDE_FIRAR_OK:g}°"]
+        d["gecerli"] = False
+    if CLB_MAX and d.get("Clb") is not None and CLB_MAX < d["Clb"] < 0:
+        d["clb_acik"] = (d["Clb"] - CLB_MAX) / abs(CLB_MAX)
+        d["neden"] = list(d.get("neden", [])) + [f"C_lβ > {CLB_MAX:g} (yatış kararlılığı payı)"]
         d["gecerli"] = False
     if FPV and "t_dk" in d:
         import yerlesim
@@ -436,7 +457,7 @@ ANAHTARLAR = (["nesil"] + [k for k, _ in SUREKLI] + [k for k, _ in KESIKLI]
                  "Clb", "spiral", "elevon_seyir", "LD_seyir", "t_dk", "menzil_km", "Vs", "Rmin", "CLmax", "Emax",
                  "LDmax", "CL_Emax", "CL_LDmax", "hacim_oran", "kalinlik_oran", "govde_hw", "zeta_dr", "wn_dr", "V_dr", "ek_ihlal", "eps_uc", "balast_g",
                  "Winglet_alan_m2", "Winglet_AR", "Winglet_veter_mm", "Ust_kuyruk_alan_m2", "Ust_kuyruk_AR",
-                 "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm", "fpv_acik"])   # yeni sütunlar SONA (dal eski kaydı kopyalar)
+                 "Ust_kuyruk_veter_mm", "Alt_kuyruk_alan_m2", "Alt_kuyruk_AR", "Alt_kuyruk_veter_mm", "fpv_acik", "govde_firar_ok"])   # yeni sütunlar SONA (dal eski kaydı kopyalar)
 
 
 # --- yakınsama ve durdurma ---
@@ -540,7 +561,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
-            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "cst2": bool(os.environ.get("GA_CST2")), "govde_hw_max": GOVDE_HW_MAX, "dr_zeta_min": DR_ZETA_MIN, "fpv": FPV, "hd_ek_g": float(os.environ.get("GA_HD_EK_G", "0")),
+            "nabiz_sure": NABIZ_SURE, "idea_pay": IDEA_PAY, "idea_esik": IDEA_ESIK, "on_eleme": ON_ELEME, "cst": bool(os.environ.get("GA_CST")), "cst2": bool(os.environ.get("GA_CST2")), "govde_hw_max": GOVDE_HW_MAX, "dr_zeta_min": DR_ZETA_MIN, "fpv": FPV, "clb_max": CLB_MAX, "govde_firar_ok": GOVDE_FIRAR_OK, "hd_ek_g": float(os.environ.get("GA_HD_EK_G", "0")),
             "aralik": {k: [float(LO[i]), float(HI[i])] for i, k in enumerate(_AD)}}
     rng = np.random.default_rng(tohum)
     goc_havuz = None

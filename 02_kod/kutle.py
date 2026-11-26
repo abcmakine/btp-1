@@ -47,7 +47,7 @@ KUTLE_CHUPITO = 650.0          # g, BATARYASIZ (boş) uçuşa hazır kütle: yap
 MOTOR_ARKA = 15.0              # mm, motor+pervane CG'si kök firarının arkasında
 RHO_EK = 300.0                 # g/m²: %9 kalın profilli hafif köpük kuyruk (EPP ~30 kg/m³ × 0.68·t + kaplama/takviye);
                                # kalınlık çarpanıyla ölçeklenir (0012 için 4/3); kanattan çok hafif (kiriş, servo, kablo yok)
-SM_ARALIK = (0.05, 0.15)       # kabul edilen statik marj aralığı (MAC oranı). Alt sınır %5 → %4 → %5 (10 Kasım): tt15'te GA
+SM_ARALIK = (float(os.environ.get("GA_SM_ALT", "0.05")), 0.15)       # kabul edilen statik marj aralığı (MAC oranı). Alt sınır %5 → %4 → %5 (10 Kasım): tt15'te GA
 # SM'yi 0.04'e dayadı; kısa periyot ωn ~5 rad/s'ye iniyor ve MAC ≈ 250 mm'de 5 mm CG yapım hatası 0.02 MAC ediyor.
 # tt15 arşivinde 0.05 sınırının bedeli genel PI'da %1.7.
 SM_HEDEF = 0.08

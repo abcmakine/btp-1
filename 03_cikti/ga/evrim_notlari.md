@@ -488,3 +488,25 @@ Tohum ortalaması: HV deb 0.1211, nabız 0.1220, IDEA 0.1202.
 - Düşük SM'nin gerçek bedeli: kısa periyot ωn ~5 rad/s (SM 0.08'de 8–13); MAC ≈ 250 mm → 5 mm CG hatası = 0.02 MAC.
 - tt15 arşivi SM eşiğine göre en iyi PI: SM ≥ 0.04 → 0.651 (155 dk); SM ≥ 0.05 → 0.640 (163 dk, 155 km, Λo 16°; süre lideri ailesi); SM ≥ 0.06 → 0.631 (142 dk, Λo 33°, SM 0.08 — başka aile). Tasarımlar ya SM 0.08 hedefine ulaşıyor ya batarya en öndeyken 0.04–0.06'da kalıyor.
 - KARAR (10 Kasım): SM alt sınırı 0.04 → 0.05 (kutle.SM_ARALIK). Model imzası değişti: sonraki koşular yeni önbellekle başlar.
+
+## tt15 200. nesil: görünüş incelemesi ve iki yeni kısıt (26 Kasım)
+
+tt15, 100. nesil kontrol noktasından aynı ayarlarla (SM ≥ 0.04, `GA_SM_ALT=0.04`) 200. nesle sürdürüldü: HV 0.0904 → 0.1101,
+genel PI 0.651 → 0.682, en iyi süre 163.5 → 169.3 dk. Son 50 nesilde PI artışı +0.011'e indi (100–150: +0.020).
+Liderler (`izleme_temel_tarama_15/liderler.png`, 100. nesil: `liderler_g100.png`):
+
+- Süre/menzil liderleri 100. nesildeki aileyle aynı (Λo 15°, martı kanat); `ck` alt, dihedral2 üst sınırda.
+- Genel ve irtifa liderleri Λo = 35° (üst sınır) + aşağı kıvrık uç ailesine geçti; **C_lβ ≈ −0.007** (Chupito −0.017).
+  Kısıt yalnız C_lβ < 0 olduğundan yatışta neredeyse nötr tasarımlar PI'yı irtifa/dönüşte büyütüyor.
+- Bütün liderlerde c0 ≈ 550–570 mm, yk ≈ 49 mm, kırılma firarı xk + ck ≈ 300 mm: gövde firar kenarının ~255 mm gerisine
+  iğne gibi uzuyor (gövde firar oku ~79°; Chupito ~28°). Hacim ve nötr nokta için kullanılan, içine yerleşim yapılamayan uzantı.
+
+Eklenen kısıtlar (ga.py, önbelleğe dokunmadan değerlendirme sonrası; varsayılan kapalı):
+- `GA_CLB_MAX`: C_lβ ≤ değer (önerilen −0.015, Chupito düzeyi; −0.03 Chupito'yu da eleyeceği için seçilmedi).
+- `GA_GOVDE_FIRAR_OK`: gövde firar oku atan((c0 − xk − ck)/yk) ≤ değer, derece (önerilen 45°). CSV'ye `govde_firar_ok` sütunu.
+- Düzeltme: SM aralığı model imzasına girdi. `GA_SM_ALT` imzada yoktu; tt15'in 101–200. nesilleri (SM 0.04) varsayılan
+  imzanın önbelleğine yazılmıştı, SM 0.05 koşusu onları okurdu. Yeni imza `fa691a55c547` (SM 0.05).
+
+tt15 200. nesil nüfusu SM ≥ 0.05 + C_lβ ≤ −0.015 + firar oku ≤ 45° ile yeniden değerlendirildi: **0/200 geçerli**
+(SM düşük 135, firar oku 130, C_lβ payı 13). 30°/45°/60° ve −0.01/−0.015/−0.02 eşiklerinin hiçbirinde süre lideri ailesinden
+geçen yok. Nüfus iki kısıtta da yanlış ailede yoğunlaştığı için tt15'ten dal yerine sıfırdan koşu (tt16) daha temiz.
