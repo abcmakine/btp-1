@@ -13,6 +13,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 import ga
+import yollar
 import ga_izle as gi
 
 if __name__ == "__main__":
@@ -54,7 +55,7 @@ if __name__ == "__main__":
                       "Lo": r["Lo"], "dihedral3": r["dihedral3"], "kutle_kuyruklu": r["kutle_g"],
                       "kutle_kuyruksuz": d.get("kutle_g"), "t_kuyruksuz": d.get("t_dk"), "t_kuyruklu": r["t_dk"],
                       "neden": "; ".join(d.get("neden", []))})
-    yol = os.path.join(ga.KLASOR, f"kuyruksuz_{a.ad}.csv")
+    yol = os.path.join(yollar.kosu_klasoru(a.ad) or ga.KLASOR, f"kuyruksuz_{a.ad}.csv")
     with open(yol, "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, satir[0].keys()); wr.writeheader(); wr.writerows(satir)
     gec = [s for s in satir if s["PI_kuyruksuz"] != ""]

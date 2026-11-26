@@ -12,7 +12,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 kok = os.path.join(os.path.dirname(__file__), "..")
 klasor = os.path.join(kok, "01_referans", "peregrine", "stl_parcalar")
-cikti = sys.argv[1] if len(sys.argv) > 1 else os.path.join(kok, "03_cikti", "stl_parcalar_onizleme.png")
+cikti = sys.argv[1] if len(sys.argv) > 1 else os.path.join(kok, "03_cikti", "figurler", "geometri", "stl_parcalar_onizleme.png")
 
 yollar = sorted(glob.glob(os.path.join(klasor, "*.stl")))
 fig = plt.figure(figsize=(16, 12))

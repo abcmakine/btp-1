@@ -21,6 +21,7 @@ import numpy as np
 from scipy.stats import qmc
 
 import ga
+import yollar
 import ga_izle as gi
 import performans_uk as pu
 import ucan_kanat_param as uk
@@ -32,7 +33,7 @@ KISITLAR = [("CG", "ulaşılamayan CG / SM"), ("iç hacim", "iç hacim"), ("C_n�
 
 
 def tara(n, isci, ad, tohum=11):
-    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    yol = yollar.dosya(ad, ".csv")
     if os.path.exists(yol):
         os.remove(yol)
     rng = np.random.default_rng(tohum)
@@ -73,7 +74,7 @@ def cesitli_baslangic(ad, N, tohum=1):
 
 def analiz(ad):
     R = gi.oku(ad)
-    cikti = os.path.join(ga.KLASOR, f"izleme_{ad}"); os.makedirs(cikti, exist_ok=True)
+    cikti = yollar.izleme(ad); os.makedirs(cikti, exist_ok=True)
     n = len(R); V = [r for r in R if r["gecerli"]]
     oz = {"n": n, "gecerli": len(V)}
     for anahtar, et in KISITLAR:
@@ -150,7 +151,7 @@ def kisit_haritasi(ad, n_gen=10):
     ax.flat[0].legend(fontsize=7); ax.flat[0].set_ylabel("elenme oranı (%)")
     fig.suptitle(f"Kısıtları en çok belirleyen {n_gen} gen: gen değeri boyunca elenme oranı ({len(R)} örnek)")
     fig.tight_layout()
-    yol = os.path.join(ga.KLASOR, f"izleme_{ad}", "kisit_haritasi.png")
+    yol = os.path.join(yollar.izleme(ad), "kisit_haritasi.png")
     fig.savefig(yol, dpi=105); plt.close(fig)
     return yol, {k: round(etki[k][0], 1) for k in sec}
 
@@ -168,7 +169,7 @@ def nesil0_yaz(kaynak, N, ad, tohum=1):
     d = np.linalg.norm(U - U[sec[0]], axis=1)
     while len(sec) < min(N, len(U)):
         i = int(np.argmax(d)); sec.append(i); d = np.minimum(d, np.linalg.norm(U - U[i], axis=1))
-    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    yol = yollar.dosya(ad, ".csv")
     with open(yol, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, ga.ANAHTARLAR, extrasaction="ignore")
         w.writeheader()
@@ -184,7 +185,7 @@ def yeniden_degerlendir(ad, isci=6):
     Z = [np.array([ga.KESIKLI[i][1].index(r.get(ga.KESIKLI[i][0]) or "naca0009") for i in range(len(ga.KESIKLI))]) for r in R]
     with ProcessPoolExecutor(isci) as ex:
         D = list(ex.map(ga._degerlendir, zip(X, Z)))
-    yol = os.path.join(ga.KLASOR, ad + ".csv"); os.remove(yol)
+    yol = yollar.dosya(ad, ".csv"); os.remove(yol)
     for r, x, z, d in zip(R, X, Z, D):
         ga.kaydet(yol, int(r["nesil"]), x, z, d)
     return sum(bool(d.get("gecerli")) for d in D), len(D)
@@ -210,7 +211,7 @@ def genis_tohum(kaynak, ad, n=240, genler=("c0", "ck", "lam"), isci=6, tohum=5):
         if not uk.gecerli(dict(zip(uk.ADLAR, x[:len(uk.ADLAR)]))):
             continue
         X.append(x); Z.append(np.array([ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(len(ga.KESIKLI))]))
-    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    yol = yollar.dosya(ad, ".csv")
     if os.path.exists(yol):
         os.remove(yol)
     D = []
@@ -236,7 +237,7 @@ def rastgele_nesil0(N=100, ad="nesil0_rastgele", isci=6, parti=600, tohum=31, en
     """Tamamen rastgele 0. nesil: tüm gen uzayından (sürekli genler LHS, profiller rastgele) parti parti örnekleyip
     N geçerli tasarım birikene kadar değerlendirir; hiçbir havuz ya da önceki koşu kullanılmaz. Geometrik kısıtlara
     takılanlar AVL'ye gönderilmeden elenir (sayıları günlüğe yazılır). Değerlendirilen tüm tasarımlar kayda girer."""
-    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    yol = yollar.dosya(ad, ".csv")
     if os.path.exists(yol):
         os.remove(yol)
     rng = np.random.default_rng(tohum)
@@ -261,7 +262,7 @@ def clb_kisiti_uygula(ad):
     """Sonradan eklenen C_lβ ≥ CLB_MIN kısıtını mevcut kayda uygular (C_lβ değerleri kayıtta olduğundan sonuç yeniden
     değerlendirmeyle aynıdır): ihlal edenler geçersiz sayılır, nedeni ve ihlal derecesi eklenir."""
     import csv
-    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    yol = yollar.dosya(ad, ".csv")
     R = list(csv.DictReader(open(yol, encoding="utf-8")))
     alan = list(R[0].keys())
     n = 0
@@ -291,7 +292,7 @@ def havuz_yenile(kaynak="havuz6", ad="havuz7", isci=6):
     R = [R[i] for i in sorted(ix)]
     X = [np.clip(np.array([r[k] for k, _ in ga.SUREKLI]), ga.LO, ga.HI) for r in R]
     Z = [np.array([ga.KESIKLI[i][1].index(r[ga.KESIKLI[i][0]]) for i in range(len(ga.KESIKLI))]) for r in R]
-    yol = os.path.join(ga.KLASOR, ad + ".csv")
+    yol = yollar.dosya(ad, ".csv")
     if os.path.exists(yol):
         os.remove(yol)
     D = []

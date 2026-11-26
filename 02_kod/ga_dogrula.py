@@ -15,6 +15,7 @@ import numpy as np
 from scipy.stats import spearmanr
 
 import ga
+import yollar
 import ga_izle
 import performans_uk as pu
 
@@ -52,7 +53,7 @@ def calistir(ad, nc, sm, isci):
             s["PI_" + sen + "_yuksek"] = ga_izle.pi_hesap(d, ref, w) if "t_dk" in d else np.nan
         s["tasarim"] = ga_izle._kimlik(r)
         sat.append(s)
-    yol = os.path.join(ga.KLASOR, f"{ad}_dogrulama.csv")
+    yol = yollar.dosya(ad, "_dogrulama.csv")
     with open(yol, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, list(sat[0])); w.writeheader(); w.writerows(sat)
     ozet = {"n": len(sat), "yuksekte_gecerli": sum(bool(s["gecerli_yuksek"]) for s in sat)}
@@ -62,7 +63,7 @@ def calistir(ad, nc, sm, isci):
         ozet[k] = {"ort_fark_%": float(np.mean((b[m] - a[m]) / a[m]) * 100),
                    "en_buyuk_fark_%": float(np.max(np.abs((b[m] - a[m]) / a[m])) * 100),
                    "spearman": float(spearmanr(a[m], b[m]).statistic)}
-    json.dump(ozet, open(os.path.join(ga.KLASOR, f"{ad}_dogrulama_ozet.json"), "w"), indent=1)
+    json.dump(ozet, open(yollar.dosya(ad, "_dogrulama_ozet.json"), "w"), indent=1)
     return ozet
 
 

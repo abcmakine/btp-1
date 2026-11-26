@@ -17,6 +17,7 @@ import numpy as np
 
 import ga
 import ga_izle as gi
+import yollar
 import performans_uk as pu
 import tasarim_3b as t3
 
@@ -89,7 +90,7 @@ def rapor(ad, nesil=None, senaryo="genel", n=10):
                   else "anhedral" if r["Γort"] < -3 else "polihedral" if r["p3"] > r["p1"] + 4 else "düz" for r in E)
     L.append("  önden biçim: " + ", ".join(f"{b} ×{c}" for b, c in bic.most_common()))
     metin = "\n".join(L)
-    cikti = os.path.join(gi.KLASOR, f"izleme_{ad}"); os.makedirs(cikti, exist_ok=True)
+    cikti = yollar.izleme(ad); os.makedirs(cikti, exist_ok=True)
     open(os.path.join(cikti, f"nesil_{g}.txt"), "w", encoding="utf-8").write(metin)
     T = [("Chupito", pu.au.chupito_param(), pu.au.KESIT_CHUPITO, "0.7")] + \
         [(f"{i+1}. PI {r['PI']:.3f}: {r['t_dk']:.0f} dk, {r['menzil_km']:.0f} km, V_s {r['Vs']:.1f}, R_min {r['Rmin']:.1f}",)

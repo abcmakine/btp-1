@@ -13,7 +13,7 @@ import performans_uk as pu
 import tasarim_3b as t3
 from montaj import KOK
 
-CIKTI = os.path.join(KOK, "03_cikti", "rapor")
+CIKTI = os.path.join(KOK, "03_cikti", "figurler", "rapor")
 
 
 def paneller(r):

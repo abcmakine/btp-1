@@ -69,6 +69,6 @@ if __name__ == "__main__":
         ax.set_title(f"x={x:.1f}  veter={veter:.1f}  kalinlik={kal:.1f}  t/c=%{100 * kal / veter:.1f}", fontsize=8)
         ax.tick_params(labelsize=6)
     fig.tight_layout()
-    yol = os.path.join(KOK, "03_cikti", "kanat_kesitleri.png")
+    yol = os.path.join(KOK, "03_cikti", "figurler", "geometri", "kanat_kesitleri.png")
     fig.savefig(yol, dpi=100)
     print(yol)

@@ -21,6 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import ucan_kanat_param as uk
+import yollar
 from montaj import KOK
 
 KLASOR = os.path.join(KOK, "03_cikti", "ga")
@@ -29,7 +30,7 @@ AMAC = [("t_dk", "uçuş süresi (dk)", 1), ("menzil_km", "menzil (km)", 1), ("V
 
 
 def oku(ad):
-    R = list(csv.DictReader(open(os.path.join(KLASOR, ad + ".csv"), encoding="utf-8")))
+    R = list(csv.DictReader(open(yollar.dosya(ad, ".csv"), encoding="utf-8")))
     for r in R:
         for k, v in r.items():
             try:
@@ -202,7 +203,7 @@ def genler(R, cikti):
 def _sureler(ad):
     """GA günlüğünden nesil sonu süreleri (s): 'nesil g/N: ..., T s'."""
     import re
-    yol = os.path.join(KLASOR, ad + "_log.txt")
+    yol = yollar.dosya(ad, "_log.txt")
     if not os.path.exists(yol):
         return {}
     return {int(m.group(1)): float(m.group(2)) for m in
@@ -316,7 +317,7 @@ def tasarimlar_3b(R, ref, cikti):
 
 
 def ciz(ad="veri_seti", bitti=False, ucb=True):
-    cikti = os.path.join(KLASOR, f"izleme_{ad}")
+    cikti = yollar.izleme(ad)
     os.makedirs(cikti, exist_ok=True)
     R = oku(ad)
     ref = ref_degerler(R)
@@ -344,7 +345,7 @@ def ciz(ad="veri_seti", bitti=False, ucb=True):
 def izle(ad, aralik=60):
     """GA koşarken veri setini düzenli okuyup kayıt ve sayfayı yeniler; koşu bitince (son nüfus dosyası) durur."""
     import time
-    son = os.path.join(KLASOR, ad + "_son_nufus.json")
+    son = yollar.dosya(ad, "_son_nufus.json")
     while True:
         bitti = os.path.exists(son)
         ciz(ad, bitti)
@@ -362,4 +363,4 @@ if __name__ == "__main__":
     if a.izle:
         izle(a.ad)
     else:
-        print(ciz(a.ad, bitti=os.path.exists(os.path.join(KLASOR, a.ad + "_son_nufus.json"))))
+        print(ciz(a.ad, bitti=os.path.exists(yollar.dosya(a.ad, "_son_nufus.json"))))
