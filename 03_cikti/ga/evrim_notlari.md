@@ -563,8 +563,42 @@ Fiziksel yorum:
 - Cephe statik marjın alt sınırında (0.04–0.045; Chupito 0.071): trim sürüklemesi azalıyor, yunuslama kararlılığı ve CG
   toleransı daralıyor → tt16'da SM ≥ 0.05. Düşük hız ailesinde C_lβ ≈ −0.007 (yatışta nötre yakın) → tt16'da C_lβ ≤ −0.015.
 - Planformlarda gövde firarı kırılma firarının ~255 mm gerisine uzanıyor (firar oku ~79°, Chupito 37°): hacim ve nötr
-  nokta için kullanılan, içine yerleşim yapılamayan uzantı → tt16'da firar oku ≤ 45°. tt16 bitince aynı betikle
-  (`--ad temel_tarama_16 --sm_alt 0.05`) karşılaştırma yenilenecek.
+  nokta için kullanılan, içine yerleşim yapılamayan uzantı → tt16'da firar oku ≤ 45°. tt16 ile yenilenen
+  karşılaştırma aşağıda.
+
+### Madde 4 — tt16 ile yenileme (27 Kasım; tt15 + SM ≥ 0.05, C_lβ ≤ −0.015, gövde firar oku ≤ 45°, 200 nesil)
+Aynı betik (`--ad temel_tarama_16 --sm_alt 0.05`); `03_cikti/figurler/pareto_temel_tarama_16/`,
+`03_cikti/tablolar/pareto_temel_tarama_16_{secilen,cephe}.csv`. tt16 200. nesilde HV 0.0994 (tt15 0.110), genel PI
+0.666 (tt15 0.682). 9199 geçerli tasarımın 4B cephesi 148 tasarım; 52'si Chupito'ya dört amaçta birden baskın (tt15
+72/133). Genel lider tt16'da irtifa lideri ve diz noktasıyla aynı tasarım.
+
+| | Chupito | süre lideri | genel = irtifa = diz | dönüş lideri | Chupito'ya baskın, en benzer |
+|---|---|---|---|---|---|
+| S (m²) / AR | 0.152 / 4.1 | 0.109 / 5.7 | 0.121 / 5.2 | 0.193 / 3.2 | 0.135 / 4.6 |
+| kütle (g) / W/S (g/dm²) | 1181 / 78 | 1035 / 95 | 1076 / 89 | 1350 / 70 | 1125 / 84 |
+| Λo / gövde firar oku | −8.7° / 37° | 28° / 39° | 27° / 24° | 23° / −40° | 16° / −15° |
+| C_L seyir / P seyir / L/D seyir | 0.385 / 47 W / 12.6 | 0.473 / 37 W / 14.5 | 0.478 / 40 W / 13.5 | 0.411 / 53 W / 11.6 | 0.439 / 42 W / 13.4 |
+| C_L,max | 0.86 | 0.87 | 1.09 | 1.34 | 1.10 |
+| SM / C_nβ / C_lβ / ζ_DR | 0.071 / 0.035 / −0.020 / 0.068 | 0.080 / 0.036 / −0.018 / 0.059 | 0.080 / 0.033 / −0.016 / 0.051 | 0.063 / 0.039 / −0.017 / 0.051 | 0.080 / 0.031 / −0.016 / 0.056 |
+| süre / menzil / V_s / R_min | 132 dk / 125 km / 12.0 / 15.6 | 169 / 159 / 13.2 / 18.8 | 161 / 144 / 11.4 / 14.1 | 118 / 103 / 9.2 / 9.0 | 149 / 138 / 11.0 / 13.1 |
+| PI genel | 0.528 | 0.619 | 0.666 | 0.610 | 0.647 |
+
+tt15'e göre fiziksel değişim:
+- Üç yeni kısıt üç sınır davranışını kaldırdı. SM cephede 0.05–0.10, medyan 0.08 (= kutle.SM_HEDEF: CG yerleşimi
+  hedefe oturabiliyor; alt sınırda yalnız 2 tasarım; tt15'te cephe 0.04–0.045'e dayanmıştı). Gövde firar oku medyanı
+  17° (tt15'te liderlerde ~79°); dönüş lideri ve Chupito-benzeri tasarımda firar ileri yatık (−40°, −15°), yani gövde
+  arkası kanat firarıyla hizalanıyor, Chupito'ya daha yakın bir planform. C_lβ cephede −0.015 sınırında yoğun (19/148
+  tasarım −0.017'den büyük): yatış kararlılığı hâlâ aktif bir kısıt; tt15'teki düşük hız ailesi (C_lβ ≈ −0.007)
+  artık geçersiz.
+- Bedeli: süre ucu korunuyor (169 dk, tt15 168), düşük hız/irtifa ucu daralıyor: genel lider 154 → 161 dk ama V_s
+  10.6 → 11.4 m/s, R_min 12.2 → 14.1 m; genel PI 0.682 → 0.666 (%2.3). Firar uzantısı kalkınca nötr nokta öne
+  geliyor; aynı SM için CG öne alınıyor, trim C_L'si ve C_L,max kullanımı sınırlanıyor (genel liderde C_L,max 1.19 → 1.09).
+- Ok açısı 15–33° (medyan 25°); tt15'teki iki ayrı aile (~15° ve 35°) birleşti. Chupito'nun öne oku yine yok.
+- Seyir yorumu değişmedi: cephe tasarımları ~17–18 m/s'de C_L 0.44–0.48 ile (L/D)max'ta; Chupito 0.385 ile altında.
+  V_s–R_min yine tek eğri üzerinde (4 amaç pratikte 3).
+- Sonuç: tt16 cephesi tt15'inkinden biraz geride ama üretilebilir/uçurulabilir tasarımlardan oluşuyor; önerilen
+  geometri olarak genel lider (S 0.121 m², AR 5.2, Λo 27°, 1076 g; Chupito'ya göre +22 % süre, +15 % menzil,
+  −5 % V_s, −9 % R_min) ve Chupito-benzeri baskın tasarım (S 0.135 m², AR 4.6, Λo 16°) ayrıntılı incelemeye adaylar.
 
 ### Madde 2a — mevcut koşulardan parametre etkisi
 Betik `02_kod/parametre_etkisi.py`; `03_cikti/figurler/parametre_etkisi/{kosular,deney1}.png`,

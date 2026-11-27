@@ -26,6 +26,26 @@ import ucan_kanat_param as uk
 from montaj import KOK
 
 KLASOR = os.path.join(KOK, "03_cikti", "ga")
+_KLASOR0 = KLASOR
+
+
+def _kl(ad):
+    """Koşunun çıktı klasörü. Varsayılan: yollar.py düzeni (03_cikti/ga/kosular/<ad>/ ya da koşunun mevcut deneyler/,
+    iptal/ klasörü); KLASOR dışarıdan değiştirildiyse (ör. vekil_ga) eski düz düzen: KLASOR/<ad>.csv, KLASOR/yedek_<ad>/."""
+    if KLASOR != _KLASOR0:
+        return KLASOR
+    import yollar
+    return yollar.kosu_klasoru(ad) or os.path.join(KLASOR, "kosular", ad)
+
+
+def _dosya(ad, ek):
+    return os.path.join(_kl(ad), ad + ek)
+
+
+def _yedek(ad):
+    return os.path.join(KLASOR, "yedek_" + ad) if KLASOR != _KLASOR0 else os.path.join(_kl(ad), "yedek")
+
+
 TARAMA = os.path.join(KOK, "03_cikti", "profil_tarama")
 BURULMA_ARALIK = [(-3, 3), (-6, 2), (-8, 2)]               # kırılma, uç başı, uç (derece; kök 0°)
 DIHEDRAL_ARALIK = [(-3, 3), (-15, 15), (-5, 60)]            # merkez, dış kanadın ilk paneli, uç kıvrımı (derece);
@@ -514,14 +534,14 @@ def durgun_mu(gecmis):
 
 def _durum_yaz(ad, g, X, Z, F, V, rng, ayar):
     """Nesil sonu kontrol noktası: kaldığı yerden devam (--devam) için nüfus, rastgele üreteç durumu ve ayarlar."""
-    yol = os.path.join(KLASOR, ad + "_durum.json")
+    yol = _dosya(ad, "_durum.json")
     json.dump({"nesil": g, "X": np.asarray(X).tolist(), "Z": np.asarray(Z).tolist(), "F": np.asarray(F).tolist(),
                "V": np.asarray(V).tolist(), "rng": rng.bit_generator.state, "ayar": ayar}, open(yol + ".tmp", "w"))
     os.replace(yol + ".tmp", yol)
     if g % YEDEK_ARALIK == 0:                          # yedek: kontrol noktası üzerine yazılsa da bu nesle dönülebilir
         import shutil
-        os.makedirs(os.path.join(KLASOR, "yedek_" + ad), exist_ok=True)
-        shutil.copyfile(yol, os.path.join(KLASOR, "yedek_" + ad, f"durum_{g}.json"))
+        os.makedirs(_yedek(ad), exist_ok=True)
+        shutil.copyfile(yol, os.path.join(_yedek(ad), f"durum_{g}.json"))
 
 
 YEDEK_ARALIK = 5
@@ -531,15 +551,16 @@ def _dal_kur(kaynak, g, ad):
     """Deney dalı: kaynak koşunun g. nesil kontrol noktası (g yoksa son nokta) ve o nesle kadarki kaydı <ad> adıyla
     kopyalanır; dal oradan kendi tohumu ve ayarlarıyla sürer (hipervolüm aynı geçmişten hesaplanır)."""
     import csv
-    yol = (os.path.join(KLASOR, f"yedek_{kaynak}", f"durum_{g}.json") if g is not None
-           else os.path.join(KLASOR, kaynak + "_durum.json"))
+    yol = (os.path.join(_yedek(kaynak), f"durum_{g}.json") if g is not None
+           else _dosya(kaynak, "_durum.json"))
     S = json.load(open(yol))
     g = int(S["nesil"])
     S["ayar"]["gecmis"] = [h for h in S["ayar"].get("gecmis", []) if h[0] <= g]
     S["ayar"]["dal"] = {"kaynak": kaynak, "nesil": g}
-    json.dump(S, open(os.path.join(KLASOR, ad + "_durum.json"), "w"))
-    with open(os.path.join(KLASOR, kaynak + ".csv"), newline="", encoding="utf-8") as fi, \
-            open(os.path.join(KLASOR, ad + ".csv"), "w", newline="", encoding="utf-8") as fo:
+    os.makedirs(_kl(ad), exist_ok=True)
+    json.dump(S, open(_dosya(ad, "_durum.json"), "w"))
+    with open(_dosya(kaynak, ".csv"), newline="", encoding="utf-8") as fi, \
+            open(_dosya(ad, ".csv"), "w", newline="", encoding="utf-8") as fo:
         r, w = csv.reader(fi), csv.writer(fo)
         bas = next(r)
         w.writerow(ANAHTARLAR if ANAHTARLAR[:len(bas)] == bas else bas)     # eski başlık önekse yeni sütunlar eklenir
@@ -556,8 +577,8 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
     devam: <ad>_durum.json'daki son nesilden 'nesil' kadar daha ilerler (kayıt silinmez; ayarlar, ör. mutasyon ve
     göç oranı, aradaki yorumdan sonra değiştirilebilir). Her nesil sonunda kontrol noktası yazılır."""
     amac = (lambda d: np.zeros(4) if ihlal(d) == 0 else np.full(4, np.inf)) if mod == "cesitlilik" else amaclar
-    os.makedirs(KLASOR, exist_ok=True)
-    yol = os.path.join(KLASOR, ad + ".csv")
+    os.makedirs(_kl(ad), exist_ok=True)
+    yol = _dosya(ad, ".csv")
     ayar = {"nufus": nufus, "tohum": tohum, "baslangic": baslangic, "mod": mod, "nesil0": nesil0, "chupito": chupito,
             "faz_a": FAZ_A, "operator": OPERATOR, "sbx_eta": SBX_ETA, "mut_eta": MUT_ETA, "modul_mut": MODUL_MUT, "nis_k": NIS_K, "nis_sigma": NIS_SIGMA,
             "MUTASYON_K": MUTASYON_K, "GOC_ORAN": GOC_ORAN, "eps_nabiz": EPS_NABIZ, "nabiz_aralik": NABIZ_ARALIK,
@@ -569,7 +590,7 @@ def calistir(nufus, nesil, isci, tohum=1, ad="veri_seti", baslangic=None, mod="p
         _dal_kur(dal, dal_nesil, ad)
         devam = True
     if devam:
-        S = json.load(open(os.path.join(KLASOR, ad + "_durum.json")))
+        S = json.load(open(_dosya(ad, "_durum.json")))
         g0 = int(S["nesil"]); X, Z = np.array(S["X"]), np.array(S["Z"]).astype(int)
         F, V = np.array(S["F"], float), np.array(S["V"], float)
         if not dal:
@@ -691,7 +712,7 @@ _OE = {}
 def _oe_yukle(ad):
     X, Z, y = [], [], []
     for a in dict.fromkeys(ON_KAYNAK + [ad]):
-        f = os.path.join(KLASOR, a + ".csv")
+        f = os.path.join(KLASOR, a + ".csv") if KLASOR != _KLASOR0 else _dosya(a, ".csv")
         if not os.path.exists(f):
             continue
         g_min = 101 if a.startswith("deney1_") else 0          # dallar 0–100'ü temel_tarama_10'dan kopyalar
@@ -830,7 +851,7 @@ def _nesiller(ex, g0, nesil, nufus, X, Z, D, F, V, rng, goc_havuz, amac, yol, ad
                 except Exception as e:
                     print("izleme hatası:", e, flush=True)
     json.dump({"X": X.tolist(), "Z": Z.tolist(), "F": F.tolist(), "V": V.tolist()},
-              open(os.path.join(KLASOR, ad + "_son_nufus.json"), "w"))
+              open(_dosya(ad, "_son_nufus.json"), "w"))
     return X, Z, F, V
 
 

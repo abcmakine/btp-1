@@ -15,10 +15,6 @@ __pycache__/
 03_cikti/ga/elv_log.txt
 03_cikti/ga/onbellek/
 
-# ga.py _oe_yukle düz yoldan okuyor: tt16 bitip ga.py yollar.py ile güncellenene kadar sabit bağlar (hardlink)
-03_cikti/ga/temel_tarama_10.csv
-03_cikti/ga/temel_tarama_11.csv
-03_cikti/ga/deney1_*.csv
 # ANN vekil: modeller ve büyük koşu kayıtları (yeniden üretilebilir); doğrulama CSV'leri ve durum.json izlenir
 03_cikti/vekil/*.joblib
 03_cikti/ga/deneyler/vekil_*/**/yedek_*/

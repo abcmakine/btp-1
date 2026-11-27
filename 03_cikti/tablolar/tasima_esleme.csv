@@ -134,3 +134,8 @@ kanat_kesitleri.png,figurler\geometri\kanat_kesitleri.png
 stl_parcalar_onizleme.png,figurler\geometri\stl_parcalar_onizleme.png
 rapor\dihedral_ornekleri.png,figurler\rapor\dihedral_ornekleri.png
 rapor\havuz_ornekleri.png,figurler\rapor\havuz_ornekleri.png
+ga\temel_tarama_16.csv,ga\kosular\temel_tarama_16\temel_tarama_16.csv
+ga\temel_tarama_16_durum.json,ga\kosular\temel_tarama_16\temel_tarama_16_durum.json
+ga\temel_tarama_16_log.txt,ga\kosular\temel_tarama_16\temel_tarama_16_log.txt
+ga\temel_tarama_16_son_nufus.json,ga\kosular\temel_tarama_16\temel_tarama_16_son_nufus.json
+ga\yedek_temel_tarama_16,ga\kosular\temel_tarama_16\yedek

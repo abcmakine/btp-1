@@ -1,4 +1,4 @@
-"""EvaluationLogViewer: GA değerlendirme kayıtlarını (03_cikti/ga/<koşu>.csv) inceleyen masaüstü uygulaması.
+"""EvaluationLogViewer: GA değerlendirme kayıtlarını (03_cikti/ga/kosular/<koşu>/<koşu>.csv, deneyler/…) inceleyen masaüstü uygulaması.
 
 Sekmeler:
   Tasarım     : seçilen tasarımın 3B görünüşleri (üstten, önden, eğik; eğik görünüş fareyle döndürülür), istenirse
@@ -30,6 +30,7 @@ os.environ.setdefault("GA_CST", "1")      # profil listelerinde CST v1 (cst*) ve
 os.environ.setdefault("GA_CST2", "1")     # tt12+ kayıtları ve Chupito karşılaştırması aynı listelerle okunur
 import ga
 import ga_izle as gi
+import yollar
 import performans_uk as pu
 import tasarim_3b as t3
 
@@ -129,7 +130,7 @@ class EvaluationLogViewer(tk.Tk):
             YENILEME_MS = 5000
             self.kosu.set(ad); self.oto.set(True); self.yukle(); self._oto()
         elif kosular:                                     # ad verilmezse en son yazılan kayıt
-            son = max(kosular, key=lambda k: os.path.getmtime(os.path.join(gi.KLASOR, k + ".csv")))
+            son = max(kosular, key=lambda k: os.path.getmtime(yollar.dosya(k, ".csv")))
             self.kosu.set(ad if ad in kosular else son)
             self.yukle()
 
@@ -233,8 +234,7 @@ class EvaluationLogViewer(tk.Tk):
 
     def _kosular(self):
         dogal = lambda s: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", s)]   # temel_tarama_10, 9'dan sonra
-        return sorted((f[:-4] for f in os.listdir(gi.KLASOR)
-                       if f.endswith(".csv") and not f.endswith(("_dogrulama.csv",)) and "duman" not in f), key=dogal)
+        return sorted((k for k in yollar.kosular() if "duman" not in k), key=dogal)   # kosular/, deneyler/ ve düz düzen
 
     # ---------- veri ----------
     def yukle(self, zorla=False):
@@ -242,7 +242,7 @@ class EvaluationLogViewer(tk.Tk):
         if not ad:
             return
         self.kosu["values"] = self._kosular()
-        yol = os.path.join(gi.KLASOR, ad + ".csv")
+        yol = yollar.dosya(ad, ".csv")
         if not os.path.exists(yol):
             self.durum.config(text=f"{ad}: kayıt bekleniyor…")
             return
@@ -257,7 +257,7 @@ class EvaluationLogViewer(tk.Tk):
             return
         self.ref = gi.ref_degerler(self.R)
         try:                                             # koşunun kısıt ayarları (gövde h/w, dutch roll, alt kuyruk)
-            ayar = json.load(open(os.path.join(gi.KLASOR, ad + "_durum.json"), encoding="utf-8")).get("ayar", {})
+            ayar = json.load(open(yollar.dosya(ad, "_durum.json"), encoding="utf-8")).get("ayar", {})
         except (OSError, ValueError):
             ayar = {}
         ESIK.update(govde_hw=ayar.get("govde_hw_max"), zeta=ayar.get("dr_zeta_min"),
@@ -277,7 +277,7 @@ class EvaluationLogViewer(tk.Tk):
                              if V else None)
         G = sorted({int(r["nesil"]) for r in self.R})
         self.nesil["values"] = ["tümü"] + [str(g) for g in G]
-        bitti = os.path.exists(os.path.join(gi.KLASOR, ad + "_son_nufus.json"))
+        bitti = os.path.exists(yollar.dosya(ad, "_son_nufus.json"))
         self.durum.config(text=f"{ad}: {len(self.R)} tasarım, {len(V)} geçerli, Pareto {len(self.pareto_set)}, "
                                f"son nesil {G[-1] if G else '-'}{'' if bitti else ' (sürüyor)'}"
                                + (f" | ★ genel en iyi: satır {self.genel_en_iyi} (PI "
