@@ -614,3 +614,23 @@ figürler `03_cikti/figurler/vekil/`. Modeller `03_cikti/vekil/*.joblib` (git d�
   medyan uzaklık 0.048) ulaşıyor; ancak kısıt sınırlarındaki hatası yüzünden vekil tek başına güvenilir optimum
   vermiyor, AVL doğrulaması şart. Vekili GA'da ön eleme (kNN yerine) ya da başlangıç nüfusu olarak kullanmak daha
   gerçekçi. DNN derinliğini artırmak tek başına çözüm değil (sorun veri yoğunluğu ve kısıt sınırı).
+
+### Madde 2b — kontrollü parametre deneyi (ANN vekil üstünde)
+Betik `02_kod/vekil_parametre.py`; `03_cikti/tablolar/vekil_parametre{,_ozet}.csv`,
+`03_cikti/figurler/parametre_etkisi/vekil_parametre.png`; koşular `03_cikti/ga/deneyler/vekil_parametre_i3/`.
+Problem tt15 (kutu, kısıtlar, ayarlar), değerlendirici uyarlamalı örneklemenin i3 vekili (AVL yerine ~0.1 ms/tasarım:
+bir koşu ~4–8 dk; aynı deney AVL ile ~75 × 20 000 değerlendirme olurdu). Tek değişken (one-at-a-time), 15 varyant × 5
+tohum (201–205), eşit bütçe 20 000 değerlendirme. Ölçüt: vekile göre geçerli arşivin HV'si ve en iyi genel PI.
+Mutlak değerler AVL'den sapar; yalnız varyantların birbirine göre farkı yorumlanır. HV @20 000, baz 0.0762 ± 0.0045:
+- **Çaprazlama operatörü en etkili parametre:** gen gen SBX (modül çaprazlama yok) HV −%33, genel PI −%8.8 (p 0.008,
+  5'e 5'te ulaşılabilen en küçük p). 5000 değerlendirmede de en geride. Mevcut koşulardan (madde 2a, tt4 → tt6)
+  çıkan sonuçla aynı.
+- Blok mutasyonu oranı: %10 → +%13, %40 → +%9.6 (ikisinde de p 0.032); iki yönde de artış olması bazın bu tohumlarda
+  düşük kaldığını da düşündürüyor; %20'nin en iyi olmadığı söylenebilir, yön belirsiz.
+- Nüfus 100 (200 nesil): 5000'de HV 0.055 vs 0.041 (erken hızlı, madde 2a ile aynı), 20 000'de +%7.7 (p 0.55).
+- Mutasyon η 20: −%8.7 (p 0.056, daha az keşif zararlı); η 5: +%2. SBX η 5/20: +%6.7/+%1.2. Niş σ 0.4/1.2: +%1.7/−%3.3;
+  nişte ≤ 10: ~0. Rezerv %10: +%4.8. ε nabzı yok: +%9 (p 0.15). Ön eleme yok: −%3.6 (p 0.55; vekilde ön elemenin
+  kazancı değerlendirme maliyeti olmadığı için küçük kalıyor).
+- Genel PI'da modül çaprazlama dışındaki bütün farklar ±%3.3 içinde (tohum std ~%2–4).
+- 15 karşılaştırma için çoklu sınama düzeltmesiyle yalnız çaprazlama operatörü kesin; diğerleri 5 tohumla
+  ayırt edilemiyor. Sonuç: GA, çaprazlama dışındaki ayarlara karşı dayanıklı (robust); mevcut ayarlar makul.
