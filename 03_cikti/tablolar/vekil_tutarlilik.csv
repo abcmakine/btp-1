@@ -32,15 +32,15 @@ AVL eleme nedeni: gövde h/w > 0.9,7
 AVL eleme nedeni: dutch roll ζ < 0.05,3
 AVL eleme nedeni: geometri,3
 AVL eleme nedeni: C_lβ < -0.15 (aşırı yatış kararlılığı),2
-"tt15, 100. nesil (eşit bütçe): cephe HV",0.09043
-"tt15, 100. nesil (eşit bütçe): AVL'li vekil tasarımlarının HV'si",0.07504
-"tt15, 100. nesil (eşit bütçe): birleşik HV (tt15 + vekil)",0.09046
+"tt15, 100. nesil (eşit bütçe): cephe HV",0.087
+"tt15, 100. nesil (eşit bütçe): AVL'li vekil tasarımlarının HV'si",0.07159
+"tt15, 100. nesil (eşit bütçe): birleşik HV (tt15 + vekil)",0.08707
 "tt15, 100. nesil (eşit bütçe): vekil tasarımlarından tt15 cephesince baskılanan",14/17
 "tt15, 100. nesil (eşit bütçe): tt15 cephesinden vekil tasarımlarınca baskılanan",3/86
-"tt15, 100. nesil (eşit bütçe): vekil tasarımının tt15 cephesine uzaklığı, medyan (normalize)",0.0484
-"tt15, 200. nesil: cephe HV",0.11007
-"tt15, 200. nesil: AVL'li vekil tasarımlarının HV'si",0.07504
-"tt15, 200. nesil: birleşik HV (tt15 + vekil)",0.11007
+"tt15, 100. nesil (eşit bütçe): vekil tasarımının tt15 cephesine uzaklığı, medyan (normalize)",0.0477
+"tt15, 200. nesil: cephe HV",0.10558
+"tt15, 200. nesil: AVL'li vekil tasarımlarının HV'si",0.07159
+"tt15, 200. nesil: birleşik HV (tt15 + vekil)",0.10558
 "tt15, 200. nesil: vekil tasarımlarından tt15 cephesince baskılanan",17/17
 "tt15, 200. nesil: tt15 cephesinden vekil tasarımlarınca baskılanan",0/142
-"tt15, 200. nesil: vekil tasarımının tt15 cephesine uzaklığı, medyan (normalize)",0.0916
+"tt15, 200. nesil: vekil tasarımının tt15 cephesine uzaklığı, medyan (normalize)",0.0914

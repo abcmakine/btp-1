@@ -22,6 +22,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import yollar
 
 
+def chupito_degerlendir(ga, xc, zc):
+    """Chupito, koşunun ayarlarıyla. Gen kodlamasında kök kütüphanesi Chupito'nun simetrik kökünü (KESIT_CHUPITO,
+    NACA 0009) içermediği için kök profili çözümden sonra değiştirilir; önbellek (gen anahtarlı) atlanır."""
+    import tempfile
+    import performans_uk as pu
+    coz0, yol0 = ga.coz, ga._onbellek_yolu
+    gecici = os.path.join(tempfile.mkdtemp(prefix="chupito_"), "ch.json")
+
+    def coz(x, z):
+        P, K = coz0(x, z)
+        K["profil"][0] = pu.au.KESIT_CHUPITO["profil"][0]
+        return P, K
+    ga.coz, ga._onbellek_yolu = coz, (lambda x, z: gecici)
+    try:
+        return ga._degerlendir((xc, zc))
+    finally:
+        ga.coz, ga._onbellek_yolu = coz0, yol0
+
+
 def ortam_kur(ayar):
     """GA modülü yüklenmeden önce koşunun ortam değişkenleri (kütüphane ve kısıtlar modül yüklenirken okunur)."""
     E = {"GA_CST2": "1" if ayar.get("cst2") else "", "GA_CST": "1" if ayar.get("cst") else "",
@@ -83,10 +102,11 @@ def main(ad, sm_alt):
 
     # Chupito: koşunun ayarlarıyla, aynı model
     xc, zc = ga.chupito_genleri()
-    ch = ga._degerlendir((xc, zc))
+    ch = chupito_degerlendir(ga, xc, zc)
     ch = {**dict(zip(ga._AD, map(float, xc))), **{k: v for k, v in ch.items() if not isinstance(v, (list, dict))},
           "nesil": -1, "neden": "; ".join(ch.get("neden", [])),
-          **{ga.KESIKLI[i][0]: ga.KESIKLI[i][1][int(zc[i])] for i in range(4)}}
+          **{ga.KESIKLI[i][0]: ga.KESIKLI[i][1][int(zc[i])] for i in range(4)},
+          "profil_kok": pu.au.KESIT_CHUPITO["profil"][0]}
     ch = turet(ch, ga)
 
     # seçilen tasarımlar

@@ -1,811 +1,811 @@
 kosu,nesil,degerlendirme,hv,genel_pi,gecerli_oran,gecerli_yayilim,degisen
 temel_tarama_2,0,100,nan,nan,0.0,nan,ε ≤ 0.1 (tt1: sınırsız ε)
-temel_tarama_2,1,200,nan,0.344372927180434,0.01,nan,ε ≤ 0.1 (tt1: sınırsız ε)
-temel_tarama_2,2,300,nan,0.344372927180434,0.02,0.004444539124571291,ε ≤ 0.1 (tt1: sınırsız ε)
-temel_tarama_2,3,400,nan,0.4046908550575733,0.02,0.0092354020260664,ε ≤ 0.1 (tt1: sınırsız ε)
-temel_tarama_2,4,500,nan,0.40725253435737196,0.14,0.018811089382244135,ε ≤ 0.1 (tt1: sınırsız ε)
-temel_tarama_2,5,600,0.00699,0.4149969511936311,0.27,0.024796522875174472,ε ≤ 0.1 (tt1: sınırsız ε)
+temel_tarama_2,1,200,nan,0.33890147874241044,0.01,nan,ε ≤ 0.1 (tt1: sınırsız ε)
+temel_tarama_2,2,300,nan,0.33890147874241044,0.02,0.004444539124571291,ε ≤ 0.1 (tt1: sınırsız ε)
+temel_tarama_2,3,400,nan,0.39864986393800994,0.02,0.0092354020260664,ε ≤ 0.1 (tt1: sınırsız ε)
+temel_tarama_2,4,500,nan,0.4011516945142095,0.14,0.018811089382244135,ε ≤ 0.1 (tt1: sınırsız ε)
+temel_tarama_2,5,600,0.00654,0.4089066958545886,0.27,0.024796522875174472,ε ≤ 0.1 (tt1: sınırsız ε)
 temel_tarama_3,0,100,nan,nan,0.0,nan,+ çeşitlilik rezervi %30
-temel_tarama_3,1,200,nan,0.344372927180434,0.01,nan,+ çeşitlilik rezervi %30
-temel_tarama_3,2,300,nan,0.344372927180434,0.0,nan,+ çeşitlilik rezervi %30
-temel_tarama_3,3,400,nan,0.3489504756869295,0.01,nan,+ çeşitlilik rezervi %30
-temel_tarama_3,4,500,nan,0.3952839221311059,0.03,0.01130303520833934,+ çeşitlilik rezervi %30
-temel_tarama_3,5,600,0.00818,0.40372127768642735,0.1,0.019509495795316658,+ çeşitlilik rezervi %30
-temel_tarama_3,6,700,nan,0.43113336923642276,0.13,0.023219537439497208,+ çeşitlilik rezervi %30
-temel_tarama_3,7,800,nan,0.43113336923642276,0.24,0.025943745432573682,+ çeşitlilik rezervi %30
-temel_tarama_3,8,900,nan,0.43113336923642276,0.22,0.027628960277341224,+ çeşitlilik rezervi %30
-temel_tarama_3,9,1000,nan,0.43113336923642276,0.31,0.03145361719166139,+ çeşitlilik rezervi %30
-temel_tarama_3,10,1100,0.01354,0.4495257621915014,0.3,0.031277856275918316,+ çeşitlilik rezervi %30
+temel_tarama_3,1,200,nan,0.33890147874241044,0.01,nan,+ çeşitlilik rezervi %30
+temel_tarama_3,2,300,nan,0.33890147874241044,0.0,nan,+ çeşitlilik rezervi %30
+temel_tarama_3,3,400,nan,0.3434191650513381,0.01,nan,+ çeşitlilik rezervi %30
+temel_tarama_3,4,500,nan,0.3892871155148008,0.03,0.01130303520833934,+ çeşitlilik rezervi %30
+temel_tarama_3,5,600,0.00764,0.39763266911819806,0.1,0.019509495795316658,+ çeşitlilik rezervi %30
+temel_tarama_3,6,700,nan,0.4254228499711874,0.13,0.023219537439497208,+ çeşitlilik rezervi %30
+temel_tarama_3,7,800,nan,0.4254228499711874,0.24,0.025943745432573682,+ çeşitlilik rezervi %30
+temel_tarama_3,8,900,nan,0.4254228499711874,0.22,0.027628960277341224,+ çeşitlilik rezervi %30
+temel_tarama_3,9,1000,nan,0.4254228499711874,0.31,0.03145361719166139,+ çeşitlilik rezervi %30
+temel_tarama_3,10,1100,0.0127,0.4437443290655051,0.3,0.031277856275918316,+ çeşitlilik rezervi %30
 temel_tarama_4,0,100,nan,nan,0.0,nan,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,1,200,nan,0.344372927180434,0.01,nan,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,2,300,nan,0.344372927180434,0.0,nan,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,3,400,nan,0.3489504756869295,0.01,nan,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,4,500,nan,0.3952839221311059,0.03,0.010824387170462262,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,5,600,0.00581,0.3989605879006541,0.06,0.01641180588577402,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,6,700,nan,0.3989605879006541,0.07,0.020683439304674922,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,7,800,nan,0.3989605879006541,0.09,0.017283267602901116,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,8,900,nan,0.416595305994402,0.09,0.02323042749929053,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,9,1000,nan,0.42153655176717175,0.08,0.09526210191141327,"+ temizleme (nişte ≤ 15, σ 0.6)"
-temel_tarama_4,10,1100,0.02236,0.5244836498246677,0.1,0.12686818122713023,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,1,200,nan,0.33890147874241044,0.01,nan,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,2,300,nan,0.33890147874241044,0.0,nan,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,3,400,nan,0.3434191650513381,0.01,nan,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,4,500,nan,0.3892871155148008,0.03,0.010824387170462262,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,5,600,0.00541,0.39292010115302106,0.06,0.01641180588577402,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,6,700,nan,0.39292010115302106,0.07,0.020683439304674922,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,7,800,nan,0.39292010115302106,0.09,0.017283267602901116,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,8,900,nan,0.41047883238566535,0.09,0.02323042749929053,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,9,1000,nan,0.41542348671446777,0.08,0.09526210191141327,"+ temizleme (nişte ≤ 15, σ 0.6)"
+temel_tarama_4,10,1100,0.0212,0.5189130913367479,0.1,0.12686818122713023,"+ temizleme (nişte ≤ 15, σ 0.6)"
 temel_tarama_6,0,100,nan,nan,0.0,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
 temel_tarama_6,1,200,nan,nan,0.0,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
 temel_tarama_6,2,300,nan,nan,0.0,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,3,400,nan,0.48800994023025396,0.01,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,4,500,nan,0.4889554816114444,0.01,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,5,600,0.01774,0.4889554816114444,0.01,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,6,700,nan,0.4889554816114444,0.04,0.15340536904239774,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,7,800,nan,0.4889554816114444,0.02,0.11147930831753376,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,8,900,nan,0.49083885976475083,0.11,0.19735769122942023,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,9,1000,nan,0.4941146353199,0.11,0.21231381006811192,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,10,1100,0.02998,0.5185804953782615,0.23,0.21105497841966742,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,11,1200,nan,0.5398954185314461,0.29,0.21621572706196715,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,12,1300,nan,0.557687479459151,0.27,0.20759178972140815,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,13,1400,nan,0.557687479459151,0.31,0.20340270025365062,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,14,1500,nan,0.557687479459151,0.39,0.20166476562363583,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,15,1600,0.04385,0.557687479459151,0.31,0.21206649350139092,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,16,1700,nan,0.557687479459151,0.37,0.18891432613437972,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,17,1800,nan,0.557687479459151,0.37,0.1795904672198938,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,18,1900,nan,0.5741731198062964,0.42,0.1853934697946076,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,19,2000,nan,0.5936298193477484,0.5,0.1679622955625552,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,20,2100,0.05998,0.5972657372054228,0.35,0.15531668102223575,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,21,2200,nan,0.6224874413571111,0.48,0.14992013784032007,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,22,2300,nan,0.6224874413571111,0.47,0.15110762615725556,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,23,2400,nan,0.6224874413571111,0.41,0.1652552092660513,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_6,24,2500,0.06891,0.6224874413571111,0.46,0.15081004300845371,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
-temel_tarama_7,25,2600,0.06878,0.6226409319026854,0.44,0.13184070195635036,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,26,2700,nan,0.6226409319026854,0.25,0.16429862127567357,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,27,2800,nan,0.6227471565585743,0.33,0.1621537987246497,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,28,2900,nan,0.6227471565585743,0.37,0.15733637195479475,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,29,3000,nan,0.6400185718330782,0.45,0.15018136329884238,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,30,3100,0.07888,0.6400185718330782,0.41,0.158289761145586,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,31,3200,nan,0.6400185718330782,0.37,0.15003205619109658,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,32,3300,nan,0.6453589654804072,0.5,0.16271982913433508,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,33,3400,nan,0.6453589654804072,0.36,0.14473749881567113,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,34,3500,nan,0.6497520092347442,0.41,0.16254002066875065,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,35,3600,0.08819,0.6497520092347442,0.32,0.14675638367764776,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,36,3700,nan,0.6497520092347442,0.3,0.15990691510866314,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,37,3800,nan,0.6497520092347442,0.38,0.1536402144239739,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,38,3900,nan,0.6497520092347442,0.45,0.16001600725277534,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,39,4000,nan,0.6497520092347442,0.4,0.15565125584417666,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,40,4100,0.09416,0.660395996166232,0.37,0.1569078504495415,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
-temel_tarama_7,41,4200,0.095,0.660395996166232,0.32,0.15812410470940846,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_6,3,400,nan,0.4826062986910978,0.01,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,4,500,nan,0.4835228695298428,0.01,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,5,600,0.01686,0.4835228695298428,0.01,nan,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,6,700,nan,0.4835228695298428,0.04,0.15340536904239774,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,7,800,nan,0.4835228695298428,0.02,0.11147930831753376,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,8,900,nan,0.48527432522480685,0.11,0.19735769122942023,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,9,1000,nan,0.48835831673784613,0.11,0.21231381006811192,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,10,1100,0.02821,0.5130240404444252,0.23,0.21105497841966742,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,11,1200,nan,0.5338752793146937,0.29,0.21621572706196715,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,12,1300,nan,0.5513801916247941,0.27,0.20759178972140815,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,13,1400,nan,0.5513801916247941,0.31,0.20340270025365062,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,14,1500,nan,0.5513801916247941,0.39,0.20166476562363583,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,15,1600,0.04193,0.5513801916247941,0.31,0.21206649350139092,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,16,1700,nan,0.5513801916247941,0.37,0.18891432613437972,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,17,1800,nan,0.5513801916247941,0.37,0.1795904672198938,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,18,1900,nan,0.566472322685132,0.42,0.1853934697946076,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,19,2000,nan,0.5871393803131797,0.5,0.1679622955625552,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,20,2100,0.05748,0.589907545861253,0.35,0.15531668102223575,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,21,2200,nan,0.6150014733231773,0.48,0.14992013784032007,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,22,2300,nan,0.6150014733231773,0.47,0.15110762615725556,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,23,2400,nan,0.6150014733231773,0.41,0.1652552092660513,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_6,24,2500,0.06594,0.6150014733231773,0.46,0.15081004300845371,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10"
+temel_tarama_7,25,2600,0.06558,0.6151067339291889,0.44,0.13184070195635036,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,26,2700,nan,0.6151067339291889,0.25,0.16429862127567357,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,27,2800,nan,0.6156282744208599,0.33,0.1621537987246497,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,28,2900,nan,0.6156282744208599,0.37,0.15733637195479475,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,29,3000,nan,0.6327160022494146,0.45,0.15018136329884238,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,30,3100,0.0754,0.6327160022494146,0.41,0.158289761145586,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,31,3200,nan,0.6327160022494146,0.37,0.15003205619109658,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,32,3300,nan,0.6382105179061888,0.5,0.16271982913433508,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,33,3400,nan,0.6382105179061888,0.36,0.14473749881567113,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,34,3500,nan,0.6424936105778777,0.41,0.16254002066875065,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,35,3600,0.08449,0.6424936105778777,0.32,0.14675638367764776,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,36,3700,nan,0.6424936105778777,0.3,0.15990691510866314,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,37,3800,nan,0.6424936105778777,0.38,0.1536402144239739,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,38,3900,nan,0.6424936105778777,0.45,0.16001600725277534,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,39,4000,nan,0.6424936105778777,0.4,0.15565125584417666,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,40,4100,0.09045,0.6529564336448179,0.37,0.1569078504495415,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
+temel_tarama_7,41,4200,0.09129,0.6529564336448179,0.32,0.15812410470940846,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)"
 temel_tarama_8,0,100,nan,nan,0.0,nan,"tt7 ayarları, 0'dan, tohum 37"
 temel_tarama_8,1,200,nan,nan,0.0,nan,"tt7 ayarları, 0'dan, tohum 37"
 temel_tarama_8,2,300,nan,nan,0.0,nan,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,3,400,nan,0.34960208427036954,0.01,nan,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,4,500,nan,0.5471054097387877,0.05,0.2150453386352708,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,5,600,0.02924,0.5471054097387877,0.11,0.18659586167855985,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,6,700,nan,0.5471054097387877,0.14,0.2087260170170763,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,7,800,nan,0.5471054097387877,0.17,0.1807183438764938,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,8,900,nan,0.5471054097387877,0.26,0.1949788970918025,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,9,1000,nan,0.5471054097387877,0.28,0.19179750031544093,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,10,1100,0.03605,0.5471054097387877,0.3,0.21481816493297412,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,11,1200,nan,0.5471054097387877,0.3,0.20355932708368665,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,12,1300,nan,0.5471054097387877,0.24,0.21257141015099237,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,13,1400,nan,0.557487923720593,0.3,0.2063048378797732,"tt7 ayarları, 0'dan, tohum 37"
-temel_tarama_8,14,1500,0.04134,0.5693997546089129,0.24,0.21781952152808196,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,3,400,nan,0.34449398810051385,0.01,nan,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,4,500,nan,0.5405844186299025,0.05,0.2150453386352708,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,5,600,0.02754,0.5405844186299025,0.11,0.18659586167855985,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,6,700,nan,0.5405844186299025,0.14,0.2087260170170763,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,7,800,nan,0.5405844186299025,0.17,0.1807183438764938,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,8,900,nan,0.5405844186299025,0.26,0.1949788970918025,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,9,1000,nan,0.5405844186299025,0.28,0.19179750031544093,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,10,1100,0.03431,0.5405844186299025,0.3,0.21481816493297412,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,11,1200,nan,0.5405844186299025,0.3,0.20355932708368665,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,12,1300,nan,0.5405844186299025,0.24,0.21257141015099237,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,13,1400,nan,0.5509426374012572,0.3,0.2063048378797732,"tt7 ayarları, 0'dan, tohum 37"
+temel_tarama_8,14,1500,0.03937,0.5628061731447652,0.24,0.21781952152808196,"tt7 ayarları, 0'dan, tohum 37"
 temel_tarama_9,0,100,nan,nan,0.0,nan,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
 temel_tarama_9,1,200,nan,nan,0.0,nan,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,2,300,nan,0.3330380356655638,0.01,nan,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,3,400,nan,0.4035107655574586,0.02,0.0985316382938221,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,4,500,nan,0.41874834434126534,0.05,0.19384418025181102,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,5,600,0.01179,0.4471524091422126,0.09,0.21573548114130733,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,6,700,nan,0.4471524091422126,0.14,0.20994863760331076,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,7,800,nan,0.4471524091422126,0.22,0.21284028109069525,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,8,900,nan,0.4770924841077118,0.25,0.21007216001407145,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,9,1000,nan,0.4770924841077118,0.3,0.21594738980150038,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,10,1100,0.02149,0.4783069982234558,0.3,0.2090999912079339,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,11,1200,nan,0.48539660558496145,0.31,0.21204674418370675,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,12,1300,nan,0.5524671004493495,0.44,0.22597226180297195,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,13,1400,nan,0.5524671004493495,0.36,0.2197362870839342,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,14,1500,nan,0.5545349604722327,0.33,0.22684351434313615,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,15,1600,0.03716,0.5545349604722327,0.31,0.20199444602076772,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,16,1700,nan,0.5615395523465432,0.38,0.21434934782050255,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,17,1800,nan,0.5870207541060741,0.31,0.21788773539183956,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
-temel_tarama_9,18,1900,0.05179,0.6205085966822175,0.37,0.21071713711461354,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,2,300,nan,0.3277055261996726,0.01,nan,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,3,400,nan,0.3974442248234694,0.02,0.0985316382938221,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,4,500,nan,0.4124327928165659,0.05,0.19384418025181102,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,5,600,0.01122,0.44101264847340943,0.09,0.21573548114130733,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,6,700,nan,0.44101264847340943,0.14,0.20994863760331076,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,7,800,nan,0.44101264847340943,0.22,0.21284028109069525,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,8,900,nan,0.4704820227391267,0.25,0.21007216001407145,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,9,1000,nan,0.4704820227391267,0.3,0.21594738980150038,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,10,1100,0.02038,0.4725171953389268,0.3,0.2090999912079339,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,11,1200,nan,0.47895712208189645,0.31,0.21204674418370675,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,12,1300,nan,0.5458580013220142,0.44,0.22597226180297195,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,13,1400,nan,0.5458580013220142,0.36,0.2197362870839342,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,14,1500,nan,0.5472493485674774,0.33,0.22684351434313615,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,15,1600,0.03529,0.5472493485674774,0.31,0.20199444602076772,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,16,1700,nan,0.5548536923489282,0.38,0.21434934782050255,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,17,1800,nan,0.5801048098673429,0.31,0.21788773539183956,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
+temel_tarama_9,18,1900,0.04959,0.6136416215201079,0.37,0.21071713711461354,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53"
 temel_tarama_10,0,200,nan,nan,0.0,nan,"nüfus 100 → 200, tohum 61"
 temel_tarama_10,1,400,nan,nan,0.0,nan,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,2,600,nan,0.43637642917203634,0.005,nan,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,3,800,nan,0.43637642917203634,0.0,nan,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,4,1000,nan,0.43637642917203634,0.0,nan,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,5,1200,0.0196,0.5122217875752256,0.03,0.22226951583156226,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,6,1400,nan,0.5277924518563479,0.045,0.2094118343536909,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,7,1600,nan,0.5384011190664317,0.08,0.23487667431943163,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,8,1800,nan,0.5384011190664317,0.14,0.24206190391005963,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,9,2000,nan,0.556777323858781,0.23,0.23052952790192033,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,10,2200,0.04232,0.556777323858781,0.38,0.23621043121323873,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,11,2400,nan,0.559186792415828,0.285,0.22719355052819384,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,12,2600,nan,0.5611686744930848,0.29,0.22552236926861596,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,13,2800,nan,0.5611686744930848,0.285,0.22921473550488253,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,14,3000,nan,0.5611686744930848,0.31,0.2272077369714525,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,15,3200,0.05112,0.5984024162135932,0.31,0.22048349688641194,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,16,3400,nan,0.5984024162135932,0.3,0.22093935240435167,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,17,3600,nan,0.5984024162135932,0.42,0.21938624725407072,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,18,3800,nan,0.5984024162135932,0.36,0.2122046372072391,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,19,4000,nan,0.5998584822553944,0.335,0.20608479802387514,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,20,4200,0.05812,0.603696565691247,0.335,0.20690400874869438,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,21,4400,nan,0.603696565691247,0.3,0.19973454055688053,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,22,4600,nan,0.603696565691247,0.355,0.20342821151519552,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,23,4800,nan,0.603696565691247,0.335,0.2061820842497451,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,24,5000,nan,0.6104306867551494,0.38,0.20894473367961885,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,25,5200,0.06471,0.6104306867551494,0.3,0.20069927578988098,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,26,5400,nan,0.6172029501621503,0.335,0.20384634024513218,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,27,5600,nan,0.6323053987100332,0.33,0.20345077412392096,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,28,5800,nan,0.6323053987100332,0.37,0.19794409855540418,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,29,6000,nan,0.6323053987100332,0.285,0.1974858337049281,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,30,6200,0.07744,0.6323053987100332,0.34,0.19908978373126135,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,31,6400,nan,0.6323053987100332,0.37,0.1971838414337916,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,32,6600,nan,0.6445151244755574,0.33,0.20018415333130432,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,33,6800,nan,0.6532115376486465,0.31,0.19778514058464997,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,34,7000,nan,0.6532115376486465,0.265,0.20959389263384973,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,35,7200,0.08498,0.6532115376486465,0.22,0.1992323792782072,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,36,7400,nan,0.6532115376486465,0.345,0.2066676473807581,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,37,7600,nan,0.6532115376486465,0.275,0.2015544668063189,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,38,7800,nan,0.6532115376486465,0.325,0.19410990595313435,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,39,8000,nan,0.6532115376486465,0.33,0.20330385617420635,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,40,8200,0.08851,0.6532115376486465,0.38,0.20692519776275548,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,41,8400,nan,0.6532115376486465,0.335,0.20178405469283092,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,42,8600,nan,0.6532115376486465,0.36,0.20085961710859432,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,43,8800,nan,0.660155067737862,0.32,0.20965897133039776,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,44,9000,nan,0.660155067737862,0.315,0.20345629841064844,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,45,9200,0.09372,0.660155067737862,0.335,0.20039025489817203,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,46,9400,nan,0.6620884965027168,0.295,0.206064346168175,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,47,9600,nan,0.6635826801022154,0.365,0.20691520090636667,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,48,9800,nan,0.6635826801022154,0.325,0.21708858354627147,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,49,10000,nan,0.6635826801022154,0.32,0.21354540827273275,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,50,10200,0.09815,0.6651367199414073,0.37,0.20790196777125036,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,51,10400,nan,0.66650069165311,0.32,0.20155073534911017,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,52,10600,nan,0.6719343306533448,0.3,0.21159077791910044,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,53,10800,nan,0.6788703782287715,0.29,0.1999773446847212,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,54,11000,nan,0.682742023939036,0.27,0.2034850991480966,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,55,11200,0.10217,0.682742023939036,0.295,0.20500678693235114,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,56,11400,nan,0.682742023939036,0.33,0.20374901932510364,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,57,11600,nan,0.6838948521729137,0.33,0.20003795781558864,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,58,11800,nan,0.6838948521729137,0.225,0.1955322928673749,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,59,12000,nan,0.6873867443439132,0.235,0.20294060623948001,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,60,12200,0.10606,0.6873867443439132,0.285,0.2069669859364521,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,61,12400,nan,0.6873867443439132,0.295,0.2014406401188174,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,62,12600,nan,0.6894673612893221,0.31,0.1978543569092815,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,63,12800,nan,0.6894673612893221,0.215,0.2019158378813916,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,64,13000,nan,0.6894673612893221,0.28,0.2064495260988242,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,65,13200,0.10865,0.6910864405994857,0.25,0.1961916013804526,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,66,13400,nan,0.6910864405994857,0.24,0.1960150769761031,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,67,13600,nan,0.6910864405994857,0.27,0.1961725847480525,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,68,13800,nan,0.6910864405994857,0.235,0.20511037851540648,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,69,14000,nan,0.6910864405994857,0.225,0.19298467459076057,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,70,14200,0.10953,0.6910864405994857,0.2,0.20684313649282765,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,71,14400,nan,0.6911828428765172,0.215,0.19718994717101127,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,72,14600,nan,0.6911828428765172,0.295,0.20194831134576363,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,73,14800,nan,0.6911828428765172,0.24,0.2004577530364972,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,74,15000,nan,0.6911828428765172,0.21,0.21448872333674268,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,75,15200,0.1118,0.6911828428765172,0.2,0.2050938362638015,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,76,15400,nan,0.6911828428765172,0.225,0.20160832624095354,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,77,15600,nan,0.6911828428765172,0.22,0.20717382145496188,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,78,15800,nan,0.6911828428765172,0.235,0.2079279364048429,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,79,16000,nan,0.6926334026740295,0.245,0.20097067057441498,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,80,16200,0.11333,0.6926334026740295,0.165,0.20518588759793296,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,81,16400,nan,0.6926334026740295,0.165,0.20802905558454157,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,82,16600,nan,0.6990028509086561,0.23,0.20311746258092525,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,83,16800,nan,0.6990028509086561,0.275,0.2040696387955788,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,84,17000,nan,0.6990028509086561,0.18,0.2122186618118213,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,85,17200,0.11501,0.6990028509086561,0.185,0.20340213632509035,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,86,17400,nan,0.6990028509086561,0.225,0.20792623328375776,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,87,17600,nan,0.6990028509086561,0.285,0.20268822585219531,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,88,17800,nan,0.6990028509086561,0.2,0.19728427758536812,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,89,18000,nan,0.6990028509086561,0.26,0.20766269460843678,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,90,18200,0.11617,0.6990028509086561,0.18,0.1925942545536041,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,91,18400,nan,0.6990028509086561,0.245,0.1990222779497654,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,92,18600,nan,0.6990028509086561,0.215,0.19666370967073724,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,93,18800,nan,0.7013800499198518,0.275,0.20035750013923834,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,94,19000,nan,0.7013957970662498,0.24,0.19732367373873844,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,95,19200,0.11713,0.7013957970662498,0.19,0.19824542413767451,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,96,19400,nan,0.7013957970662498,0.245,0.20334440065196052,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,97,19600,nan,0.7013957970662498,0.245,0.20875062111720835,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,98,19800,nan,0.7013957970662498,0.23,0.20168143267997854,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,99,20000,nan,0.7013957970662498,0.235,0.204937558699343,"nüfus 100 → 200, tohum 61"
-temel_tarama_10,100,20200,0.11824,0.7013957970662498,0.22,0.2011135819973117,"nüfus 100 → 200, tohum 61"
-temel_tarama_11,0,200,0.02487,0.5499999483078456,0.01,0.15898767391850957,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,1,400,nan,0.5499999483078456,0.01,0.17880222542992,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,2,600,nan,0.5530023798846999,0.045,0.21966584400004488,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,3,800,nan,0.5530023798846999,0.07,0.23824168359513173,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,4,1000,nan,0.5717961051985557,0.09,0.23163880982055463,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,5,1200,0.03879,0.5717961051985557,0.16,0.23957464594956374,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,6,1400,nan,0.5717961051985557,0.205,0.23147888625879356,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,7,1600,nan,0.5927305642119847,0.24,0.23268519690738368,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,8,1800,nan,0.5927305642119847,0.275,0.230462738322238,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,9,2000,nan,0.5927305642119847,0.245,0.23066896766635475,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,10,2200,0.05203,0.5927305642119847,0.38,0.22626858892083002,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,11,2400,nan,0.5927305642119847,0.335,0.22311994790953776,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,12,2600,nan,0.5927305642119847,0.345,0.21812289095465215,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,13,2800,nan,0.5995948316973188,0.345,0.21878389709535231,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,14,3000,nan,0.5995948316973188,0.385,0.22463914056870418,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,15,3200,0.0631,0.6102468054796265,0.38,0.21558978847295393,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,16,3400,nan,0.6102468054796265,0.35,0.22210195144267958,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,17,3600,nan,0.6178667642387751,0.365,0.22095920092902263,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,18,3800,nan,0.6178667642387751,0.35,0.22472870050688237,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,19,4000,nan,0.6178667642387751,0.34,0.2249641259965888,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,20,4200,0.07181,0.6229509547971201,0.36,0.22254457675476289,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,21,4400,nan,0.6388278485676393,0.4,0.21692968953765948,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,22,4600,nan,0.6388278485676393,0.335,0.21851624578158493,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,23,4800,nan,0.6388278485676393,0.36,0.22600474164530213,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,24,5000,nan,0.6400832162153911,0.39,0.20770704217978825,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,25,5200,0.08309,0.6494068904624344,0.365,0.2201400334060196,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,26,5400,nan,0.6494068904624344,0.355,0.22148841832168104,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,27,5600,nan,0.6555466918448177,0.48,0.21834298288858997,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,28,5800,nan,0.6555466918448177,0.435,0.22655190134886352,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,29,6000,nan,0.6555466918448177,0.355,0.22403465012263674,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,30,6200,0.09174,0.6555466918448177,0.44,0.22148903431248718,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,31,6400,nan,0.6572316906340318,0.425,0.21361252448809884,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,32,6600,nan,0.660528623339835,0.49,0.219356108643129,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,33,6800,nan,0.660528623339835,0.445,0.21003861324937081,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,34,7000,nan,0.6690593480199343,0.43,0.20883842544911752,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,35,7200,0.09808,0.6690593480199343,0.445,0.2038769439618891,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,36,7400,nan,0.6704636865404987,0.46,0.19341658316416335,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,37,7600,nan,0.6741421730662992,0.375,0.20380902756957542,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,38,7800,nan,0.6786563713898148,0.4,0.195226571333619,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,39,8000,nan,0.6786563713898148,0.415,0.20677300313025798,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,40,8200,0.10473,0.6786563713898148,0.41,0.2039932699555198,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,41,8400,nan,0.6786563713898148,0.375,0.20239879414223833,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,42,8600,nan,0.683598362595025,0.42,0.19280705270241474,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,43,8800,nan,0.683598362595025,0.48,0.1941541337187294,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,44,9000,nan,0.683598362595025,0.425,0.19494101716493364,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,45,9200,0.1085,0.683598362595025,0.4,0.18816101534129318,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,46,9400,nan,0.683598362595025,0.39,0.1848150302961004,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,47,9600,nan,0.683598362595025,0.375,0.1924043790513743,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,48,9800,nan,0.6848297952085663,0.4,0.1912570717186212,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,49,10000,nan,0.6848297952085663,0.37,0.19237829550244306,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,50,10200,0.11031,0.6848297952085663,0.4,0.19427879384748667,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,51,10400,nan,0.6850646575232093,0.41,0.19304627245306819,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,52,10600,nan,0.6852167018996015,0.405,0.19399930537697882,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,53,10800,nan,0.6852167018996015,0.375,0.19590898669707402,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,54,11000,nan,0.6852167018996015,0.39,0.1882188596493963,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,55,11200,0.11196,0.6852167018996015,0.4,0.20267622792063283,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,56,11400,nan,0.6852167018996015,0.35,0.19685436363869277,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,57,11600,nan,0.6854566565499169,0.355,0.19265089124131674,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,58,11800,nan,0.6937421194555031,0.43,0.19969052958070801,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,59,12000,nan,0.6937421194555031,0.435,0.1892176331495959,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,60,12200,0.1139,0.6937421194555031,0.305,0.1822428522211337,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,61,12400,nan,0.6937421194555031,0.335,0.2041892387856664,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,62,12600,nan,0.6937421194555031,0.07,0.19364410469715848,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,63,12800,nan,0.6937421194555031,0.415,0.1898974100357583,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,64,13000,nan,0.6937421194555031,0.385,0.17707188251232261,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,65,13200,0.11472,0.6937421194555031,0.345,0.19766405181950572,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,66,13400,nan,0.6937421194555031,0.395,0.1962186126375276,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,67,13600,nan,0.6937421194555031,0.35,0.1798672191806317,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,68,13800,nan,0.6937421194555031,0.405,0.19646887076845138,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,69,14000,nan,0.6937421194555031,0.385,0.18516816028767766,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,70,14200,0.11596,0.6937421194555031,0.42,0.1865355862204062,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,71,14400,nan,0.6937421194555031,0.37,0.19145789988814352,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,72,14600,nan,0.6937421194555031,0.35,0.18447458246254894,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,73,14800,nan,0.6937421194555031,0.38,0.17896388769740665,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,74,15000,nan,0.6937421194555031,0.39,0.17327008457562146,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,75,15200,0.11681,0.6947919020125704,0.425,0.17653806570867125,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,76,15400,nan,0.6947919020125704,0.35,0.17185845636069247,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,77,15600,nan,0.6947919020125704,0.36,0.17946987655173166,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,78,15800,nan,0.6947919020125704,0.32,0.1754652557103851,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,79,16000,nan,0.6947919020125704,0.325,0.17277162128108015,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,80,16200,0.1174,0.6947919020125704,0.37,0.16193775433478766,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,81,16400,nan,0.6947919020125704,0.33,0.16793095146009324,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,82,16600,nan,0.6947919020125704,0.31,0.17891555195756162,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,83,16800,nan,0.6947919020125704,0.335,0.18129489641914237,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,84,17000,nan,0.6947919020125704,0.39,0.181163625359927,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,85,17200,0.11763,0.6947919020125704,0.34,0.18854819602239278,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,86,17400,nan,0.6947919020125704,0.335,0.18865976943213977,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,87,17600,nan,0.6947919020125704,0.415,0.1741628099779953,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,88,17800,nan,0.6947919020125704,0.285,0.1745791984126634,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,89,18000,nan,0.6947919020125704,0.4,0.18123439854378573,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,90,18200,0.1182,0.6976209589051057,0.28,0.18328981015657136,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,91,18400,nan,0.6987071242681128,0.355,0.18775142411920223,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,92,18600,nan,0.6987071242681128,0.265,0.1906752152424309,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,93,18800,nan,0.6987071242681128,0.38,0.18267993569093838,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,94,19000,nan,0.6987071242681128,0.37,0.18028112943274954,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,95,19200,0.1187,0.6987071242681128,0.355,0.19400990353786582,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,96,19400,nan,0.6987071242681128,0.295,0.18080311992740292,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,97,19600,nan,0.6987071242681128,0.32,0.18573843040980417,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,98,19800,nan,0.6987071242681128,0.385,0.18707142007135455,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,99,20000,nan,0.6996479443988306,0.285,0.17700395451683568,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_11,100,20200,0.11909,0.6996479443988306,0.36,0.19163398616944713,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
-temel_tarama_12,0,200,0.02944,0.5499999483078456,0.015,0.19851430706128034,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,1,400,nan,0.5499999483078456,0.0,nan,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,2,600,nan,0.5499999483078456,0.03,0.2699087472531082,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,3,800,nan,0.5499999483078456,0.065,0.23973320370887327,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,4,1000,nan,0.5499999483078456,0.12,0.25310179929988685,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,5,1200,0.03559,0.5499999483078456,0.165,0.25527308396869697,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,6,1400,nan,0.5499999483078456,0.2,0.2479369442939872,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,7,1600,nan,0.5628756580873742,0.315,0.23913026100750656,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,8,1800,nan,0.5682444137551833,0.295,0.23938953034550897,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,9,2000,nan,0.5843876979818203,0.275,0.24348421313046464,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,10,2200,0.05036,0.5843876979818203,0.285,0.23740990137755305,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,11,2400,nan,0.5910764466433869,0.3,0.24046878048657372,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,12,2600,nan,0.6126840178388987,0.265,0.2362270305421566,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,13,2800,nan,0.6126840178388987,0.305,0.23013575444115594,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,14,3000,nan,0.6126840178388987,0.335,0.23126547345301376,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,15,3200,0.06395,0.6206004201579762,0.275,0.228378684297166,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,16,3400,nan,0.6229784806940406,0.35,0.22932364253848,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,17,3600,nan,0.625630093837777,0.36,0.22644767326671514,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,18,3800,nan,0.6355966424051166,0.365,0.22527236264977743,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,19,4000,nan,0.6355966424051166,0.375,0.22766144310722058,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,20,4200,0.07765,0.6355966424051166,0.355,0.22582114845213352,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,21,4400,nan,0.6361006017720399,0.395,0.23235348505497075,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,22,4600,nan,0.6402058785399418,0.33,0.22862350557236247,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,23,4800,nan,0.6402058785399418,0.37,0.23112285393836435,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,24,5000,nan,0.6537237818045665,0.345,0.22866758831906955,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,25,5200,0.08607,0.6537237818045665,0.385,0.2344783215788118,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,26,5400,nan,0.6537237818045665,0.29,0.22371544208254018,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,27,5600,nan,0.6537237818045665,0.395,0.22430798248260705,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,28,5800,nan,0.6537237818045665,0.38,0.22326025499949934,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,29,6000,nan,0.6697669833453164,0.355,0.2295967097653501,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,30,6200,0.09262,0.6697669833453164,0.39,0.22048404894689327,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,31,6400,nan,0.6697669833453164,0.29,0.21135195758323613,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,32,6600,nan,0.6697669833453164,0.4,0.22442060438611003,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,33,6800,nan,0.6697669833453164,0.295,0.22685242844911474,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,34,7000,nan,0.6697669833453164,0.42,0.2255274266994848,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,35,7200,0.09578,0.6697669833453164,0.28,0.22501361434997036,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,36,7400,nan,0.6732932462017169,0.395,0.2230812230524572,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,37,7600,nan,0.6774261509003859,0.325,0.218727649939666,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,38,7800,nan,0.68195846102909,0.345,0.21141240985079107,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,39,8000,nan,0.686936032558187,0.355,0.2203699937248679,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,40,8200,0.10244,0.686936032558187,0.345,0.21697480290946777,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,41,8400,nan,0.6876905989501618,0.365,0.21746885842462946,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,42,8600,nan,0.6876905989501618,0.265,0.2182195403060189,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,43,8800,nan,0.6956209184039834,0.355,0.20576057427342215,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,44,9000,nan,0.6956209184039834,0.34,0.2159046743755542,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,45,9200,0.10754,0.6956209184039834,0.39,0.21289466445130606,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,46,9400,nan,0.6956209184039834,0.355,0.20890725540527805,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,47,9600,nan,0.6956209184039834,0.325,0.2069342828700925,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,48,9800,nan,0.6956209184039834,0.295,0.20666408706405953,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,49,10000,nan,0.6956209184039834,0.345,0.21260328510695703,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,50,10200,0.11257,0.6956209184039834,0.37,0.20683786117327174,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,51,10400,nan,0.6980727651358097,0.425,0.20338626146344954,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,52,10600,nan,0.6980727651358097,0.37,0.20171584279197147,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,53,10800,nan,0.6998611700764481,0.39,0.20009551345800153,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,54,11000,nan,0.6998611700764481,0.345,0.2115514754009124,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,55,11200,0.11544,0.6998611700764481,0.315,0.20690634193055407,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,56,11400,nan,0.6998611700764481,0.365,0.19559276373513293,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,57,11600,nan,0.7018023423533735,0.395,0.19838918627801808,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,58,11800,nan,0.7018023423533735,0.36,0.19931482290085525,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,59,12000,nan,0.7018860493808627,0.355,0.20677880111648697,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,60,12200,0.11778,0.7018860493808627,0.36,0.20096867015029393,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,61,12400,nan,0.7018860493808627,0.375,0.19311476458353138,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,62,12600,nan,0.7022186558701236,0.375,0.19579442704359745,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,63,12800,nan,0.7022186558701236,0.335,0.19800195441397142,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,64,13000,nan,0.706809400985751,0.31,0.1909269290865027,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,65,13200,0.12157,0.706809400985751,0.345,0.18540177994382148,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,66,13400,nan,0.706809400985751,0.365,0.1825667243694909,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,67,13600,nan,0.706809400985751,0.285,0.1966469311095797,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,68,13800,nan,0.706809400985751,0.265,0.1946838898298727,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,69,14000,nan,0.706809400985751,0.325,0.20415853918632196,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,70,14200,0.12268,0.706809400985751,0.355,0.20102250504242167,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,71,14400,nan,0.7083475569710099,0.32,0.19127718726524479,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,72,14600,nan,0.718823721601513,0.365,0.18757140672316813,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,73,14800,nan,0.718823721601513,0.335,0.1957884455118059,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,74,15000,nan,0.718823721601513,0.435,0.19358951903647895,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,75,15200,0.12539,0.718823721601513,0.365,0.1952048912365702,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,76,15400,nan,0.718823721601513,0.335,0.19230932416181065,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,77,15600,nan,0.718823721601513,0.3,0.18905785577417047,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,78,15800,nan,0.718823721601513,0.3,0.19536480847944498,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,79,16000,nan,0.718823721601513,0.28,0.19975005054932007,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,80,16200,0.12678,0.718823721601513,0.235,0.18831172873438182,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,81,16400,nan,0.718823721601513,0.33,0.20107015784481003,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,82,16600,nan,0.718823721601513,0.24,0.18855857214959507,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,83,16800,nan,0.718823721601513,0.245,0.18945814041659245,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,84,17000,nan,0.7192620762548265,0.35,0.19782717483082532,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,85,17200,0.12864,0.7192620762548265,0.36,0.1915900102962336,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,86,17400,nan,0.7192620762548265,0.315,0.1787909541684116,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,87,17600,nan,0.7192620762548265,0.3,0.19308643834310837,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,88,17800,nan,0.7192620762548265,0.345,0.18873239564090463,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,89,18000,nan,0.7192620762548265,0.31,0.19682676036517002,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,90,18200,0.12951,0.7192620762548265,0.32,0.19742061533770752,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,91,18400,nan,0.7192620762548265,0.275,0.18837704112557785,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,92,18600,nan,0.7192620762548265,0.22,0.18336598110452657,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,93,18800,nan,0.7192620762548265,0.195,0.18693585507706403,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,94,19000,nan,0.7192620762548265,0.305,0.1978638286054141,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,95,19200,0.13094,0.7192620762548265,0.27,0.19525795579550392,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,96,19400,nan,0.7192620762548265,0.26,0.20910080503575226,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,97,19600,nan,0.7192620762548265,0.28,0.19230396196205976,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,98,19800,nan,0.7192620762548265,0.265,0.21774766538524767,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,99,20000,nan,0.7192620762548265,0.31,0.20667855083224954,+ CST v1 profilleri (algoritma aynı)
-temel_tarama_12,100,20200,0.13174,0.7192620762548265,0.24,0.18527299374423503,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_10,2,600,nan,0.43096965814238586,0.005,nan,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,3,800,nan,0.43096965814238586,0.0,nan,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,4,1000,nan,0.43096965814238586,0.0,nan,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,5,1200,0.0186,0.5061430178361066,0.03,0.22226951583156226,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,6,1400,nan,0.5220162771387089,0.045,0.2094118343536909,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,7,1600,nan,0.5321108176318502,0.08,0.23487667431943163,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,8,1800,nan,0.5321108176318502,0.14,0.24206190391005963,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,9,2000,nan,0.5498265387236573,0.23,0.23052952790192033,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,10,2200,0.04024,0.5498265387236573,0.38,0.23621043121323873,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,11,2400,nan,0.5531696572268772,0.285,0.22719355052819384,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,12,2600,nan,0.5551462836533136,0.29,0.22552236926861596,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,13,2800,nan,0.5551462836533136,0.285,0.22921473550488253,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,14,3000,nan,0.5551462836533136,0.31,0.2272077369714525,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,15,3200,0.04883,0.5915871604696141,0.31,0.22048349688641194,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,16,3400,nan,0.5915871604696141,0.3,0.22093935240435167,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,17,3600,nan,0.5915871604696141,0.42,0.21938624725407072,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,18,3800,nan,0.5915871604696141,0.36,0.2122046372072391,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,19,4000,nan,0.5928593508383899,0.335,0.20608479802387514,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,20,4200,0.05561,0.59670047509598,0.335,0.20690400874869438,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,21,4400,nan,0.59670047509598,0.3,0.19973454055688053,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,22,4600,nan,0.59670047509598,0.355,0.20342821151519552,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,23,4800,nan,0.59670047509598,0.335,0.2061820842497451,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,24,5000,nan,0.6035252500817523,0.38,0.20894473367961885,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,25,5200,0.06212,0.6035252500817523,0.3,0.20069927578988098,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,26,5400,nan,0.6101045703608463,0.335,0.20384634024513218,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,27,5600,nan,0.626042515473605,0.33,0.20345077412392096,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,28,5800,nan,0.626042515473605,0.37,0.19794409855540418,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,29,6000,nan,0.626042515473605,0.285,0.1974858337049281,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,30,6200,0.07416,0.626042515473605,0.34,0.19908978373126135,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,31,6400,nan,0.626042515473605,0.37,0.1971838414337916,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,32,6600,nan,0.6372590598324304,0.33,0.20018415333130432,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,33,6800,nan,0.6458370195654835,0.31,0.19778514058464997,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,34,7000,nan,0.6458370195654835,0.265,0.20959389263384973,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,35,7200,0.08157,0.6458370195654835,0.22,0.1992323792782072,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,36,7400,nan,0.6458370195654835,0.345,0.2066676473807581,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,37,7600,nan,0.6458370195654835,0.275,0.2015544668063189,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,38,7800,nan,0.6458370195654835,0.325,0.19410990595313435,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,39,8000,nan,0.6458370195654835,0.33,0.20330385617420635,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,40,8200,0.08523,0.6458370195654835,0.38,0.20692519776275548,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,41,8400,nan,0.6458370195654835,0.335,0.20178405469283092,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,42,8600,nan,0.6458370195654835,0.36,0.20085961710859432,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,43,8800,nan,0.6529086780570355,0.32,0.20965897133039776,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,44,9000,nan,0.6529086780570355,0.315,0.20345629841064844,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,45,9200,0.09006,0.6529086780570355,0.335,0.20039025489817203,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,46,9400,nan,0.6546987197651216,0.295,0.206064346168175,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,47,9600,nan,0.6574041739753844,0.365,0.20691520090636667,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,48,9800,nan,0.6574041739753844,0.325,0.21708858354627147,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,49,10000,nan,0.6574041739753844,0.32,0.21354540827273275,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,50,10200,0.09436,0.6575003888437787,0.37,0.20790196777125036,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,51,10400,nan,0.6588046297406118,0.32,0.20155073534911017,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,52,10600,nan,0.6646961910484439,0.3,0.21159077791910044,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,53,10800,nan,0.6723023037639699,0.29,0.1999773446847212,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,54,11000,nan,0.6760843382707609,0.27,0.2034850991480966,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,55,11200,0.09811,0.6760843382707609,0.295,0.20500678693235114,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,56,11400,nan,0.6760843382707609,0.33,0.20374901932510364,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,57,11600,nan,0.6772060067802699,0.33,0.20003795781558864,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,58,11800,nan,0.6772060067802699,0.225,0.1955322928673749,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,59,12000,nan,0.6805023197240673,0.235,0.20294060623948001,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,60,12200,0.10201,0.6805023197240673,0.285,0.2069669859364521,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,61,12400,nan,0.6805023197240673,0.295,0.2014406401188174,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,62,12600,nan,0.6821761682600573,0.31,0.1978543569092815,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,63,12800,nan,0.6821761682600573,0.215,0.2019158378813916,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,64,13000,nan,0.6821761682600573,0.28,0.2064495260988242,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,65,13200,0.10436,0.6837308279695862,0.25,0.1961916013804526,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,66,13400,nan,0.6837308279695862,0.24,0.1960150769761031,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,67,13600,nan,0.6837308279695862,0.27,0.1961725847480525,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,68,13800,nan,0.6837308279695862,0.235,0.20511037851540648,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,69,14000,nan,0.6837308279695862,0.225,0.19298467459076057,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,70,14200,0.10529,0.6837308279695862,0.2,0.20684313649282765,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,71,14400,nan,0.684060576212435,0.215,0.19718994717101127,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,72,14600,nan,0.684060576212435,0.295,0.20194831134576363,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,73,14800,nan,0.6843474150289864,0.24,0.2004577530364972,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,74,15000,nan,0.6843474150289864,0.21,0.21448872333674268,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,75,15200,0.10774,0.6843474150289864,0.2,0.2050938362638015,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,76,15400,nan,0.6843474150289864,0.225,0.20160832624095354,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,77,15600,nan,0.6843474150289864,0.22,0.20717382145496188,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,78,15800,nan,0.6843474150289864,0.235,0.2079279364048429,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,79,16000,nan,0.6858371492984588,0.245,0.20097067057441498,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,80,16200,0.10927,0.6858371492984588,0.165,0.20518588759793296,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,81,16400,nan,0.6858371492984588,0.165,0.20802905558454157,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,82,16600,nan,0.6922254523705996,0.23,0.20311746258092525,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,83,16800,nan,0.6922254523705996,0.275,0.2040696387955788,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,84,17000,nan,0.6922254523705996,0.18,0.2122186618118213,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,85,17200,0.11056,0.6922254523705996,0.185,0.20340213632509035,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,86,17400,nan,0.6922254523705996,0.225,0.20792623328375776,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,87,17600,nan,0.6922254523705996,0.285,0.20268822585219531,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,88,17800,nan,0.6922254523705996,0.2,0.19728427758536812,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,89,18000,nan,0.6922254523705996,0.26,0.20766269460843678,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,90,18200,0.11168,0.6922254523705996,0.18,0.1925942545536041,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,91,18400,nan,0.6922254523705996,0.245,0.1990222779497654,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,92,18600,nan,0.6922254523705996,0.215,0.19666370967073724,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,93,18800,nan,0.6943236867499827,0.275,0.20035750013923834,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,94,19000,nan,0.6943375840827536,0.24,0.19732367373873844,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,95,19200,0.11266,0.6943375840827536,0.19,0.19824542413767451,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,96,19400,nan,0.6943375840827536,0.245,0.20334440065196052,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,97,19600,nan,0.6943375840827536,0.245,0.20875062111720835,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,98,19800,nan,0.6943375840827536,0.23,0.20168143267997854,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,99,20000,nan,0.6943375840827536,0.235,0.204937558699343,"nüfus 100 → 200, tohum 61"
+temel_tarama_10,100,20200,0.11377,0.6943375840827536,0.22,0.2011135819973117,"nüfus 100 → 200, tohum 61"
+temel_tarama_11,0,200,0.02349,0.5435790843070221,0.01,0.15898767391850957,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,1,400,nan,0.5435790843070221,0.01,0.17880222542992,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,2,600,nan,0.546551491546274,0.045,0.21966584400004488,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,3,800,nan,0.546551491546274,0.07,0.23824168359513173,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,4,1000,nan,0.5654886168688879,0.09,0.23163880982055463,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,5,1200,0.03683,0.5654886168688879,0.16,0.23957464594956374,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,6,1400,nan,0.5654886168688879,0.205,0.23147888625879356,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,7,1600,nan,0.5864372405211904,0.24,0.23268519690738368,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,8,1800,nan,0.5864372405211904,0.275,0.230462738322238,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,9,2000,nan,0.5864372405211904,0.245,0.23066896766635475,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,10,2200,0.04978,0.5864372405211904,0.38,0.22626858892083002,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,11,2400,nan,0.5864372405211904,0.335,0.22311994790953776,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,12,2600,nan,0.5864372405211904,0.345,0.21812289095465215,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,13,2800,nan,0.5933360335380315,0.345,0.21878389709535231,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,14,3000,nan,0.5933360335380315,0.385,0.22463914056870418,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,15,3200,0.06049,0.6032319716003121,0.38,0.21558978847295393,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,16,3400,nan,0.6032319716003121,0.35,0.22210195144267958,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,17,3600,nan,0.6115669334373475,0.365,0.22095920092902263,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,18,3800,nan,0.6115669334373475,0.35,0.22472870050688237,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,19,4000,nan,0.6115669334373475,0.34,0.2249641259965888,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,20,4200,0.06877,0.6161581728733284,0.36,0.22254457675476289,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,21,4400,nan,0.6324339868341534,0.4,0.21692968953765948,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,22,4600,nan,0.6324339868341534,0.335,0.21851624578158493,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,23,4800,nan,0.6324339868341534,0.36,0.22600474164530213,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,24,5000,nan,0.6336492743904597,0.39,0.20770704217978825,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,25,5200,0.07947,0.6427813811051615,0.365,0.2201400334060196,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,26,5400,nan,0.6427813811051615,0.355,0.22148841832168104,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,27,5600,nan,0.6489552669110092,0.48,0.21834298288858997,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,28,5800,nan,0.6489552669110092,0.435,0.22655190134886352,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,29,6000,nan,0.6489552669110092,0.355,0.22403465012263674,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,30,6200,0.08808,0.6489552669110092,0.44,0.22148903431248718,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,31,6400,nan,0.6502979637597953,0.425,0.21361252448809884,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,32,6600,nan,0.6536255818369832,0.49,0.219356108643129,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,33,6800,nan,0.6536255818369832,0.445,0.21003861324937081,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,34,7000,nan,0.6621346157191624,0.43,0.20883842544911752,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,35,7200,0.09422,0.6621346157191624,0.445,0.2038769439618891,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,36,7400,nan,0.6634990586704166,0.46,0.19341658316416335,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,37,7600,nan,0.6674213899066932,0.375,0.20380902756957542,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,38,7800,nan,0.6711132738695947,0.4,0.195226571333619,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,39,8000,nan,0.6711132738695947,0.415,0.20677300313025798,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,40,8200,0.10058,0.6711132738695947,0.41,0.2039932699555198,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,41,8400,nan,0.6714781600527175,0.375,0.20239879414223833,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,42,8600,nan,0.6761577754479604,0.42,0.19280705270241474,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,43,8800,nan,0.6761577754479604,0.48,0.1941541337187294,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,44,9000,nan,0.6761577754479604,0.425,0.19494101716493364,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,45,9200,0.10408,0.6761577754479604,0.4,0.18816101534129318,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,46,9400,nan,0.6761577754479604,0.39,0.1848150302961004,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,47,9600,nan,0.6761577754479604,0.375,0.1924043790513743,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,48,9800,nan,0.677719953262353,0.4,0.1912570717186212,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,49,10000,nan,0.677719953262353,0.37,0.19237829550244306,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,50,10200,0.10584,0.677719953262353,0.4,0.19427879384748667,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,51,10400,nan,0.6780044035777844,0.41,0.19304627245306819,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,52,10600,nan,0.6781980816171663,0.405,0.19399930537697882,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,53,10800,nan,0.6781980816171663,0.375,0.19590898669707402,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,54,11000,nan,0.6781980816171663,0.39,0.1882188596493963,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,55,11200,0.10726,0.6781980816171663,0.4,0.20267622792063283,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,56,11400,nan,0.6781980816171663,0.35,0.19685436363869277,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,57,11600,nan,0.6784359055227577,0.355,0.19265089124131674,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,58,11800,nan,0.6867192028720905,0.43,0.19969052958070801,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,59,12000,nan,0.6867192028720905,0.435,0.1892176331495959,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,60,12200,0.10924,0.6867192028720905,0.305,0.1822428522211337,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,61,12400,nan,0.6867192028720905,0.335,0.2041892387856664,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,62,12600,nan,0.6867192028720905,0.07,0.19364410469715848,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,63,12800,nan,0.6867192028720905,0.415,0.1898974100357583,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,64,13000,nan,0.6867192028720905,0.385,0.17707188251232261,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,65,13200,0.11018,0.6867192028720905,0.345,0.19766405181950572,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,66,13400,nan,0.6867192028720905,0.395,0.1962186126375276,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,67,13600,nan,0.6867192028720905,0.35,0.1798672191806317,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,68,13800,nan,0.6867192028720905,0.405,0.19646887076845138,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,69,14000,nan,0.6867192028720905,0.385,0.18516816028767766,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,70,14200,0.11139,0.6867192028720905,0.42,0.1865355862204062,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,71,14400,nan,0.6867192028720905,0.37,0.19145789988814352,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,72,14600,nan,0.6867192028720905,0.35,0.18447458246254894,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,73,14800,nan,0.6867192028720905,0.38,0.17896388769740665,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,74,15000,nan,0.6867192028720905,0.39,0.17327008457562146,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,75,15200,0.11233,0.6876324080603807,0.425,0.17653806570867125,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,76,15400,nan,0.6876324080603807,0.35,0.17185845636069247,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,77,15600,nan,0.6876324080603807,0.36,0.17946987655173166,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,78,15800,nan,0.6876324080603807,0.32,0.1754652557103851,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,79,16000,nan,0.6876324080603807,0.325,0.17277162128108015,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,80,16200,0.11281,0.6876324080603807,0.37,0.16193775433478766,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,81,16400,nan,0.6876324080603807,0.33,0.16793095146009324,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,82,16600,nan,0.6876324080603807,0.31,0.17891555195756162,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,83,16800,nan,0.6876324080603807,0.335,0.18129489641914237,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,84,17000,nan,0.6876324080603807,0.39,0.181163625359927,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,85,17200,0.11324,0.6876324080603807,0.34,0.18854819602239278,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,86,17400,nan,0.6876324080603807,0.335,0.18865976943213977,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,87,17600,nan,0.6876324080603807,0.415,0.1741628099779953,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,88,17800,nan,0.6876324080603807,0.285,0.1745791984126634,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,89,18000,nan,0.6876324080603807,0.4,0.18123439854378573,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,90,18200,0.11357,0.6902369616199935,0.28,0.18328981015657136,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,91,18400,nan,0.6912909026279885,0.355,0.18775142411920223,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,92,18600,nan,0.6912909026279885,0.265,0.1906752152424309,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,93,18800,nan,0.6912909026279885,0.38,0.18267993569093838,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,94,19000,nan,0.6912909026279885,0.37,0.18028112943274954,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,95,19200,0.11429,0.6914414871369571,0.355,0.19400990353786582,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,96,19400,nan,0.6914414871369571,0.295,0.18080311992740292,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,97,19600,nan,0.6914414871369571,0.32,0.18573843040980417,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,98,19800,nan,0.6914414871369571,0.385,0.18707142007135455,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,99,20000,nan,0.6922310083813027,0.285,0.17700395451683568,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_11,100,20200,0.11461,0.6922310083813027,0.36,0.19163398616944713,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046"
+temel_tarama_12,0,200,0.0278,0.5435790843070221,0.015,0.19851430706128034,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,1,400,nan,0.5435790843070221,0.0,nan,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,2,600,nan,0.5435790843070221,0.03,0.2699087472531082,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,3,800,nan,0.5435790843070221,0.065,0.23973320370887327,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,4,1000,nan,0.5435790843070221,0.12,0.25310179929988685,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,5,1200,0.03377,0.5435790843070221,0.165,0.25527308396869697,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,6,1400,nan,0.5435790843070221,0.2,0.2479369442939872,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,7,1600,nan,0.5566407825838009,0.315,0.23913026100750656,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,8,1800,nan,0.5619117588188765,0.295,0.23938953034550897,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,9,2000,nan,0.5781680468978055,0.275,0.24348421313046464,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,10,2200,0.04815,0.5781680468978055,0.285,0.23740990137755305,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,11,2400,nan,0.5848047835164475,0.3,0.24046878048657372,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,12,2600,nan,0.6061565928667867,0.265,0.2362270305421566,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,13,2800,nan,0.6061565928667867,0.305,0.23013575444115594,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,14,3000,nan,0.6061565928667867,0.335,0.23126547345301376,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,15,3200,0.06119,0.6139865495147196,0.275,0.228378684297166,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,16,3400,nan,0.6163228765574286,0.35,0.22932364253848,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,17,3600,nan,0.6196054637579618,0.36,0.22644767326671514,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,18,3800,nan,0.6292060152388278,0.365,0.22527236264977743,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,19,4000,nan,0.6292060152388278,0.375,0.22766144310722058,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,20,4200,0.07439,0.6292060152388278,0.355,0.22582114845213352,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,21,4400,nan,0.6293664464251008,0.395,0.23235348505497075,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,22,4600,nan,0.6337509664002282,0.33,0.22862350557236247,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,23,4800,nan,0.6337509664002282,0.37,0.23112285393836435,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,24,5000,nan,0.6473270046187471,0.345,0.22866758831906955,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,25,5200,0.08262,0.6473270046187471,0.385,0.2344783215788118,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,26,5400,nan,0.6473270046187471,0.29,0.22371544208254018,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,27,5600,nan,0.6473270046187471,0.395,0.22430798248260705,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,28,5800,nan,0.6473270046187471,0.38,0.22326025499949934,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,29,6000,nan,0.6628349168409631,0.355,0.2295967097653501,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,30,6200,0.08907,0.6628349168409631,0.39,0.22048404894689327,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,31,6400,nan,0.6628349168409631,0.29,0.21135195758323613,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,32,6600,nan,0.6628349168409631,0.4,0.22442060438611003,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,33,6800,nan,0.6628349168409631,0.295,0.22685242844911474,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,34,7000,nan,0.6628349168409631,0.42,0.2255274266994848,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,35,7200,0.09213,0.6628349168409631,0.28,0.22501361434997036,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,36,7400,nan,0.6663328194276666,0.395,0.2230812230524572,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,37,7600,nan,0.6704231477229017,0.325,0.218727649939666,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,38,7800,nan,0.675041512906336,0.345,0.21141240985079107,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,39,8000,nan,0.6799500570186304,0.355,0.2203699937248679,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,40,8200,0.09819,0.6799500570186304,0.345,0.21697480290946777,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,41,8400,nan,0.6803911230611035,0.365,0.21746885842462946,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,42,8600,nan,0.6803911230611035,0.265,0.2182195403060189,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,43,8800,nan,0.6883024773136981,0.355,0.20576057427342215,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,44,9000,nan,0.6883024773136981,0.34,0.2159046743755542,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,45,9200,0.10319,0.6883024773136981,0.39,0.21289466445130606,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,46,9400,nan,0.6883024773136981,0.355,0.20890725540527805,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,47,9600,nan,0.6883024773136981,0.325,0.2069342828700925,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,48,9800,nan,0.6883024773136981,0.295,0.20666408706405953,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,49,10000,nan,0.6883024773136981,0.345,0.21260328510695703,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,50,10200,0.10844,0.6883024773136981,0.37,0.20683786117327174,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,51,10400,nan,0.6907049109020464,0.425,0.20338626146344954,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,52,10600,nan,0.6907049109020464,0.37,0.20171584279197147,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,53,10800,nan,0.69204751186857,0.39,0.20009551345800153,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,54,11000,nan,0.69204751186857,0.345,0.2115514754009124,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,55,11200,0.11124,0.69204751186857,0.315,0.20690634193055407,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,56,11400,nan,0.69204751186857,0.365,0.19559276373513293,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,57,11600,nan,0.693968567426257,0.395,0.19838918627801808,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,58,11800,nan,0.693968567426257,0.36,0.19931482290085525,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,59,12000,nan,0.6946014186148841,0.355,0.20677880111648697,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,60,12200,0.11332,0.6946014186148841,0.36,0.20096867015029393,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,61,12400,nan,0.6946014186148841,0.375,0.19311476458353138,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,62,12600,nan,0.6948666884722495,0.375,0.19579442704359745,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,63,12800,nan,0.6948666884722495,0.335,0.19800195441397142,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,64,13000,nan,0.6990189573128492,0.31,0.1909269290865027,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,65,13200,0.11705,0.6990189573128492,0.345,0.18540177994382148,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,66,13400,nan,0.6990189573128492,0.365,0.1825667243694909,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,67,13600,nan,0.6990189573128492,0.285,0.1966469311095797,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,68,13800,nan,0.6990189573128492,0.265,0.1946838898298727,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,69,14000,nan,0.6990189573128492,0.325,0.20415853918632196,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,70,14200,0.1183,0.6990189573128492,0.355,0.20102250504242167,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,71,14400,nan,0.7010097519251189,0.32,0.19127718726524479,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,72,14600,nan,0.7114078717329073,0.365,0.18757140672316813,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,73,14800,nan,0.7114078717329073,0.335,0.1957884455118059,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,74,15000,nan,0.7114078717329073,0.435,0.19358951903647895,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,75,15200,0.12062,0.7114078717329073,0.365,0.1952048912365702,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,76,15400,nan,0.7114078717329073,0.335,0.19230932416181065,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,77,15600,nan,0.7114078717329073,0.3,0.18905785577417047,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,78,15800,nan,0.7114078717329073,0.3,0.19536480847944498,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,79,16000,nan,0.7114078717329073,0.28,0.19975005054932007,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,80,16200,0.12182,0.7114078717329073,0.235,0.18831172873438182,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,81,16400,nan,0.7114078717329073,0.33,0.20107015784481003,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,82,16600,nan,0.7114078717329073,0.24,0.18855857214959507,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,83,16800,nan,0.7114078717329073,0.245,0.18945814041659245,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,84,17000,nan,0.7114078717329073,0.35,0.19782717483082532,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,85,17200,0.12365,0.7114078717329073,0.36,0.1915900102962336,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,86,17400,nan,0.7114078717329073,0.315,0.1787909541684116,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,87,17600,nan,0.7114078717329073,0.3,0.19308643834310837,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,88,17800,nan,0.7114078717329073,0.345,0.18873239564090463,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,89,18000,nan,0.7114078717329073,0.31,0.19682676036517002,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,90,18200,0.1245,0.7114078717329073,0.32,0.19742061533770752,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,91,18400,nan,0.7114078717329073,0.275,0.18837704112557785,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,92,18600,nan,0.7114078717329073,0.22,0.18336598110452657,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,93,18800,nan,0.7114078717329073,0.195,0.18693585507706403,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,94,19000,nan,0.7114078717329073,0.305,0.1978638286054141,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,95,19200,0.12589,0.7114078717329073,0.27,0.19525795579550392,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,96,19400,nan,0.7114078717329073,0.26,0.20910080503575226,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,97,19600,nan,0.7114078717329073,0.28,0.19230396196205976,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,98,19800,nan,0.7114078717329073,0.265,0.21774766538524767,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,99,20000,nan,0.7114078717329073,0.31,0.20667855083224954,+ CST v1 profilleri (algoritma aynı)
+temel_tarama_12,100,20200,0.12665,0.7114078717329073,0.24,0.18527299374423503,+ CST v1 profilleri (algoritma aynı)
 temel_tarama_13,0,200,nan,nan,0.0,nan,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,1,400,nan,0.416666248467435,0.005,nan,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,2,600,nan,0.45146768348471356,0.015,0.19717119708885647,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,3,800,nan,0.4589579864172641,0.01,0.17834863513579488,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,4,1000,nan,0.5099358288297227,0.045,0.2541855082410417,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,5,1200,0.03148,0.5348098458918136,0.065,0.237740783413571,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,6,1400,nan,0.5348374815571654,0.195,0.2491259928135909,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,7,1600,nan,0.5528526505010897,0.205,0.2452376158014154,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,8,1800,nan,0.5759235799755237,0.35,0.2468544994869292,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,9,2000,nan,0.5773311532142666,0.31,0.24305397684911004,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,10,2200,0.05229,0.5894974035890892,0.31,0.24578760953233947,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,11,2400,nan,0.5894974035890892,0.33,0.239839683766712,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,12,2600,nan,0.5945564574415123,0.285,0.23781572641895116,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,13,2800,nan,0.6004169619382747,0.31,0.23539721288063759,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,14,3000,nan,0.6004169619382747,0.37,0.23303120807316136,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,15,3200,0.06434,0.6092891768997662,0.36,0.23217572325288235,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,16,3400,nan,0.6092891768997662,0.29,0.22582695611927178,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,17,3600,nan,0.6126903007887182,0.305,0.2227256388960939,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,18,3800,nan,0.6126903007887182,0.275,0.22512872288126853,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,19,4000,nan,0.615699588026205,0.26,0.21879885457336634,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,20,4200,0.07399,0.6242731437907565,0.295,0.22752044499491622,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,21,4400,nan,0.6285171693953208,0.345,0.220754924647577,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,22,4600,nan,0.6339709997369638,0.35,0.2161158116320932,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,23,4800,nan,0.6339709997369638,0.285,0.21600177842119064,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,24,5000,nan,0.6514960756372035,0.385,0.21670066474023147,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,25,5200,0.08582,0.6552777849278733,0.335,0.21404283942920335,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,26,5400,nan,0.6584640245712062,0.34,0.21173944801712458,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,27,5600,nan,0.6584640245712062,0.385,0.21261364634218882,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,28,5800,nan,0.6628845643876667,0.35,0.21067779006882886,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,29,6000,nan,0.6628845643876667,0.31,0.2156546247978239,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,30,6200,0.09232,0.6628845643876667,0.355,0.20968302424708307,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,31,6400,nan,0.6628845643876667,0.335,0.20238280977213277,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,32,6600,nan,0.6753933482602147,0.345,0.19903790774679742,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,33,6800,nan,0.6778907532962253,0.315,0.18876834319816302,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,34,7000,nan,0.6778907532962253,0.345,0.19980203528453067,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,35,7200,0.09909,0.6778907532962253,0.315,0.19013932963794472,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,36,7400,nan,0.6778907532962253,0.36,0.1920664497135056,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,37,7600,nan,0.6778907532962253,0.335,0.18870353600478357,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,38,7800,nan,0.6778907532962253,0.34,0.1778810886534954,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,39,8000,nan,0.6810289223510605,0.39,0.18337458549276026,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,40,8200,0.10795,0.6810289223510605,0.425,0.18134464019876603,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,41,8400,nan,0.6810289223510605,0.32,0.17816500032373064,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,42,8600,nan,0.6896584004285777,0.34,0.17913110649462158,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,43,8800,nan,0.6896584004285777,0.33,0.17772928782254563,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,44,9000,nan,0.6896584004285777,0.325,0.1841285272670871,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,45,9200,0.11379,0.6896584004285777,0.345,0.18444337290991206,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,46,9400,nan,0.7013674096342789,0.36,0.18075513775977395,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,47,9600,nan,0.7013674096342789,0.32,0.1722997478563784,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,48,9800,nan,0.7013674096342789,0.325,0.17977269819036712,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,49,10000,nan,0.7013674096342789,0.38,0.17772529672314596,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,50,10200,0.11766,0.7013674096342789,0.295,0.18295801671603612,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,51,10400,nan,0.7013674096342789,0.365,0.17282454929862084,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,52,10600,nan,0.7013674096342789,0.315,0.1801984401599875,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,53,10800,nan,0.7013674096342789,0.37,0.16453535711304904,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,54,11000,nan,0.7013674096342789,0.355,0.18206791029414607,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,55,11200,0.11962,0.7013674096342789,0.365,0.16576203613060134,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,56,11400,nan,0.7013674096342789,0.33,0.17519232393993883,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,57,11600,nan,0.707737893946763,0.315,0.1683015384607595,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,58,11800,nan,0.707737893946763,0.295,0.17652504246829426,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,59,12000,nan,0.707737893946763,0.385,0.16977540055717694,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,60,12200,0.12281,0.707737893946763,0.375,0.16604814543399846,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,61,12400,nan,0.7086940014377759,0.41,0.15809551849856204,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,62,12600,nan,0.7086940014377759,0.35,0.15806061628850834,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,63,12800,nan,0.7086940014377759,0.37,0.16761190697441433,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,64,13000,nan,0.7086940014377759,0.32,0.16355525742296398,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,65,13200,0.12488,0.7086940014377759,0.3,0.16455363022722627,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,66,13400,nan,0.7086940014377759,0.415,0.1679892261015434,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,67,13600,nan,0.7086940014377759,0.365,0.16568945944208388,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,68,13800,nan,0.7086940014377759,0.325,0.17459562099720302,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,69,14000,nan,0.7089173225977049,0.42,0.1777584415955943,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,70,14200,0.12809,0.7094406429845211,0.4,0.15610305811170516,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,71,14400,nan,0.7094406429845211,0.365,0.15196023058899125,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,72,14600,nan,0.712755957711432,0.3,0.17074724464993005,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,73,14800,nan,0.712755957711432,0.39,0.16054331998100066,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,74,15000,nan,0.712755957711432,0.265,0.15489674634116088,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,75,15200,0.12933,0.712755957711432,0.36,0.15611554704573496,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,76,15400,nan,0.7158778417200136,0.35,0.1665204676621845,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,77,15600,nan,0.7158778417200136,0.245,0.17570138635776797,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,78,15800,nan,0.7158778417200136,0.345,0.16181555213467907,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,79,16000,nan,0.7158778417200136,0.345,0.16837115006839679,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,80,16200,0.13024,0.7158778417200136,0.31,0.15599632934730676,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,81,16400,nan,0.7158778417200136,0.32,0.16207226374285105,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,82,16600,nan,0.7158778417200136,0.24,0.14345743790628984,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,83,16800,nan,0.7158778417200136,0.36,0.16505285969188507,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,84,17000,nan,0.7158778417200136,0.35,0.1614885940152763,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,85,17200,0.13151,0.7158778417200136,0.36,0.174311769394109,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,86,17400,nan,0.7158778417200136,0.285,0.18181671576080358,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,87,17600,nan,0.7158778417200136,0.32,0.17455880056423284,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,88,17800,nan,0.7158778417200136,0.335,0.16132027668663143,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,89,18000,nan,0.7158778417200136,0.265,0.16364560678296974,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,90,18200,0.13316,0.7174059921193308,0.315,0.16349170028314347,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,91,18400,nan,0.7174059921193308,0.305,0.1734851567086733,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,92,18600,nan,0.7174059921193308,0.255,0.1688897513416003,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,93,18800,nan,0.7174059921193308,0.35,0.16211229035276306,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,94,19000,nan,0.7174059921193308,0.29,0.1556107340477973,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,95,19200,0.13482,0.7183946831378469,0.34,0.1516814476714694,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,96,19400,nan,0.7183946831378469,0.385,0.1703948428762489,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,97,19600,nan,0.7183946831378469,0.315,0.1706051033288023,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,98,19800,nan,0.7183946831378469,0.225,0.15607039334426367,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,99,20000,nan,0.7206971374975627,0.315,0.17541877127428748,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
-temel_tarama_13,100,20200,0.13562,0.7206971374975627,0.32,0.15324343783567626,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,1,400,nan,0.4114361374496221,0.005,nan,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,2,600,nan,0.44563006717790354,0.015,0.19717119708885647,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,3,800,nan,0.4525411092718697,0.01,0.17834863513579488,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,4,1000,nan,0.5030749990482561,0.045,0.2541855082410417,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,5,1200,0.02993,0.5287440151874732,0.065,0.237740783413571,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,6,1400,nan,0.5289002448572876,0.195,0.2491259928135909,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,7,1600,nan,0.5466100432466806,0.205,0.2452376158014154,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,8,1800,nan,0.5702109551334138,0.35,0.2468544994869292,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,9,2000,nan,0.5712212761773197,0.31,0.24305397684911004,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,10,2200,0.04989,0.5831157159508676,0.31,0.24578760953233947,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,11,2400,nan,0.5831157159508676,0.33,0.239839683766712,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,12,2600,nan,0.5881624602248675,0.285,0.23781572641895116,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,13,2800,nan,0.5935819137944461,0.31,0.23539721288063759,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,14,3000,nan,0.5935819137944461,0.37,0.23303120807316136,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,15,3200,0.06138,0.6030200152098179,0.36,0.23217572325288235,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,16,3400,nan,0.6030200152098179,0.29,0.22582695611927178,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,17,3600,nan,0.6058884613415029,0.305,0.2227256388960939,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,18,3800,nan,0.6058884613415029,0.275,0.22512872288126853,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,19,4000,nan,0.6084892715073708,0.26,0.21879885457336634,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,20,4200,0.07087,0.6181988792716537,0.295,0.22752044499491622,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,21,4400,nan,0.6222994364082618,0.345,0.220754924647577,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,22,4600,nan,0.626977256878255,0.35,0.2161158116320932,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,23,4800,nan,0.626977256878255,0.285,0.21600177842119064,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,24,5000,nan,0.6445277690837339,0.385,0.21670066474023147,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,25,5200,0.08235,0.6479456810736901,0.335,0.21404283942920335,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,26,5400,nan,0.6511081415520034,0.34,0.21173944801712458,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,27,5600,nan,0.6511081415520034,0.385,0.21261364634218882,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,28,5800,nan,0.6555860197549862,0.35,0.21067779006882886,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,29,6000,nan,0.6555860197549862,0.31,0.2156546247978239,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,30,6200,0.0886,0.6555860197549862,0.355,0.20968302424708307,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,31,6400,nan,0.6555860197549862,0.335,0.20238280977213277,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,32,6600,nan,0.6684183851546636,0.345,0.19903790774679742,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,33,6800,nan,0.6709983785684914,0.315,0.18876834319816302,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,34,7000,nan,0.6709983785684914,0.345,0.19980203528453067,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,35,7200,0.09502,0.6709983785684914,0.315,0.19013932963794472,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,36,7400,nan,0.6709983785684914,0.36,0.1920664497135056,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,37,7600,nan,0.6709983785684914,0.335,0.18870353600478357,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,38,7800,nan,0.6709983785684914,0.34,0.1778810886534954,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,39,8000,nan,0.673326454062558,0.39,0.18337458549276026,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,40,8200,0.10361,0.673326454062558,0.425,0.18134464019876603,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,41,8400,nan,0.673326454062558,0.32,0.17816500032373064,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,42,8600,nan,0.6821381369657697,0.34,0.17913110649462158,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,43,8800,nan,0.6821381369657697,0.33,0.17772928782254563,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,44,9000,nan,0.6821381369657697,0.325,0.1841285272670871,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,45,9200,0.10929,0.6821381369657697,0.345,0.18444337290991206,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,46,9400,nan,0.693676811124132,0.36,0.18075513775977395,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,47,9600,nan,0.693676811124132,0.32,0.1722997478563784,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,48,9800,nan,0.693676811124132,0.325,0.17977269819036712,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,49,10000,nan,0.693676811124132,0.38,0.17772529672314596,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,50,10200,0.11275,0.693676811124132,0.295,0.18295801671603612,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,51,10400,nan,0.693676811124132,0.365,0.17282454929862084,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,52,10600,nan,0.693676811124132,0.315,0.1801984401599875,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,53,10800,nan,0.693676811124132,0.37,0.16453535711304904,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,54,11000,nan,0.693676811124132,0.355,0.18206791029414607,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,55,11200,0.11489,0.693676811124132,0.365,0.16576203613060134,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,56,11400,nan,0.693676811124132,0.33,0.17519232393993883,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,57,11600,nan,0.7001397972897727,0.315,0.1683015384607595,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,58,11800,nan,0.7001397972897727,0.295,0.17652504246829426,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,59,12000,nan,0.7001397972897727,0.385,0.16977540055717694,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,60,12200,0.11818,0.7001397972897727,0.375,0.16604814543399846,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,61,12400,nan,0.7010978089947573,0.41,0.15809551849856204,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,62,12600,nan,0.7010978089947573,0.35,0.15806061628850834,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,63,12800,nan,0.7010978089947573,0.37,0.16761190697441433,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,64,13000,nan,0.7010978089947573,0.32,0.16355525742296398,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,65,13200,0.1198,0.7010978089947573,0.3,0.16455363022722627,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,66,13400,nan,0.7010978089947573,0.415,0.1679892261015434,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,67,13600,nan,0.7010978089947573,0.365,0.16568945944208388,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,68,13800,nan,0.7010978089947573,0.325,0.17459562099720302,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,69,14000,nan,0.7013057281025346,0.42,0.1777584415955943,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,70,14200,0.12325,0.7016765600012418,0.4,0.15610305811170516,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,71,14400,nan,0.7016765600012418,0.365,0.15196023058899125,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,72,14600,nan,0.7053435692959453,0.3,0.17074724464993005,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,73,14800,nan,0.7053435692959453,0.39,0.16054331998100066,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,74,15000,nan,0.7053435692959453,0.265,0.15489674634116088,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,75,15200,0.12455,0.7053435692959453,0.36,0.15611554704573496,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,76,15400,nan,0.7085107222526528,0.35,0.1665204676621845,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,77,15600,nan,0.7085107222526528,0.245,0.17570138635776797,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,78,15800,nan,0.7085107222526528,0.345,0.16181555213467907,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,79,16000,nan,0.7085107222526528,0.345,0.16837115006839679,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,80,16200,0.12557,0.7085107222526528,0.31,0.15599632934730676,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,81,16400,nan,0.7085107222526528,0.32,0.16207226374285105,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,82,16600,nan,0.7085107222526528,0.24,0.14345743790628984,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,83,16800,nan,0.7085107222526528,0.36,0.16505285969188507,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,84,17000,nan,0.7085107222526528,0.35,0.1614885940152763,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,85,17200,0.12698,0.7085107222526528,0.36,0.174311769394109,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,86,17400,nan,0.7085107222526528,0.285,0.18181671576080358,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,87,17600,nan,0.7085107222526528,0.32,0.17455880056423284,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,88,17800,nan,0.7085107222526528,0.335,0.16132027668663143,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,89,18000,nan,0.7085107222526528,0.265,0.16364560678296974,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,90,18200,0.12832,0.7095736743508764,0.315,0.16349170028314347,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,91,18400,nan,0.7095736743508764,0.305,0.1734851567086733,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,92,18600,nan,0.7095736743508764,0.255,0.1688897513416003,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,93,18800,nan,0.709820461987755,0.35,0.16211229035276306,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,94,19000,nan,0.709820461987755,0.29,0.1556107340477973,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,95,19200,0.12992,0.7107704697984925,0.34,0.1516814476714694,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,96,19400,nan,0.7107704697984925,0.385,0.1703948428762489,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,97,19600,nan,0.7107704697984925,0.315,0.1706051033288023,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,98,19800,nan,0.7107704697984925,0.225,0.15607039334426367,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,99,20000,nan,0.7133391528323623,0.315,0.17541877127428748,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
+temel_tarama_13,100,20200,0.1307,0.7133391528323623,0.32,0.15324343783567626,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)"
 temel_tarama_14,0,200,nan,nan,0.0,nan,+ ζ_DR ≥ 0.05
-temel_tarama_14,1,400,nan,0.2641932636912497,0.005,nan,+ ζ_DR ≥ 0.05
-temel_tarama_14,2,600,nan,0.5083033367353403,0.01,0.12148735706983856,+ ζ_DR ≥ 0.05
-temel_tarama_14,3,800,nan,0.5188886813375101,0.015,0.12732788627214384,+ ζ_DR ≥ 0.05
-temel_tarama_14,4,1000,nan,0.5188886813375101,0.04,0.21596289226255463,+ ζ_DR ≥ 0.05
-temel_tarama_14,5,1200,0.02863,0.5188886813375101,0.04,0.22930159617425674,+ ζ_DR ≥ 0.05
-temel_tarama_14,6,1400,nan,0.5445261497509635,0.08,0.2173038957165349,+ ζ_DR ≥ 0.05
-temel_tarama_14,7,1600,nan,0.5603965130437426,0.11,0.21928715463034817,+ ζ_DR ≥ 0.05
-temel_tarama_14,8,1800,nan,0.5603965130437426,0.215,0.22556942021842938,+ ζ_DR ≥ 0.05
-temel_tarama_14,9,2000,nan,0.5699269229531225,0.28,0.227561120675931,+ ζ_DR ≥ 0.05
-temel_tarama_14,10,2200,0.03987,0.5699269229531225,0.245,0.21712905069330118,+ ζ_DR ≥ 0.05
-temel_tarama_14,11,2400,nan,0.5699269229531225,0.23,0.21025607816513597,+ ζ_DR ≥ 0.05
-temel_tarama_14,12,2600,nan,0.6087582237132076,0.29,0.21069942625704693,+ ζ_DR ≥ 0.05
-temel_tarama_14,13,2800,nan,0.6087582237132076,0.275,0.21133949364320403,+ ζ_DR ≥ 0.05
-temel_tarama_14,14,3000,nan,0.6087582237132076,0.27,0.2021075060062121,+ ζ_DR ≥ 0.05
-temel_tarama_14,15,3200,0.05417,0.6087582237132076,0.295,0.20169386405698475,+ ζ_DR ≥ 0.05
-temel_tarama_14,16,3400,nan,0.6101731376526707,0.29,0.1971919148303687,+ ζ_DR ≥ 0.05
-temel_tarama_14,17,3600,nan,0.6101731376526707,0.27,0.1912704012994238,+ ζ_DR ≥ 0.05
-temel_tarama_14,18,3800,nan,0.6101731376526707,0.275,0.19828067115362907,+ ζ_DR ≥ 0.05
-temel_tarama_14,19,4000,nan,0.6251126113859196,0.31,0.20340548030620711,+ ζ_DR ≥ 0.05
-temel_tarama_14,20,4200,0.06549,0.6251126113859196,0.31,0.1908327379445379,+ ζ_DR ≥ 0.05
-temel_tarama_14,21,4400,nan,0.6251126113859196,0.325,0.18959791107738497,+ ζ_DR ≥ 0.05
-temel_tarama_14,22,4600,nan,0.641180799834096,0.36,0.19036611102019155,+ ζ_DR ≥ 0.05
-temel_tarama_14,23,4800,nan,0.641180799834096,0.23,0.18570203958455997,+ ζ_DR ≥ 0.05
-temel_tarama_14,24,5000,nan,0.641180799834096,0.315,0.19044226199839315,+ ζ_DR ≥ 0.05
-temel_tarama_14,25,5200,0.07186,0.641180799834096,0.32,0.18968442411337705,+ ζ_DR ≥ 0.05
-temel_tarama_14,26,5400,nan,0.641180799834096,0.365,0.18414413659717108,+ ζ_DR ≥ 0.05
-temel_tarama_14,27,5600,nan,0.641180799834096,0.28,0.19216962378578,+ ζ_DR ≥ 0.05
-temel_tarama_14,28,5800,nan,0.6485001283827978,0.31,0.18881826495178133,+ ζ_DR ≥ 0.05
-temel_tarama_14,29,6000,nan,0.6485001283827978,0.315,0.17927163832574647,+ ζ_DR ≥ 0.05
-temel_tarama_14,30,6200,0.07477,0.6485001283827978,0.31,0.1722065305073845,+ ζ_DR ≥ 0.05
-temel_tarama_14,31,6400,nan,0.6485001283827978,0.29,0.18279685531791526,+ ζ_DR ≥ 0.05
-temel_tarama_14,32,6600,nan,0.6485001283827978,0.275,0.1808793347619053,+ ζ_DR ≥ 0.05
-temel_tarama_14,33,6800,nan,0.6485001283827978,0.275,0.1815526793655767,+ ζ_DR ≥ 0.05
-temel_tarama_14,34,7000,nan,0.6485001283827978,0.28,0.17982078136080673,+ ζ_DR ≥ 0.05
-temel_tarama_14,35,7200,0.07881,0.6485001283827978,0.3,0.1846321314503395,+ ζ_DR ≥ 0.05
-temel_tarama_14,36,7400,nan,0.6485001283827978,0.295,0.17003982375472995,+ ζ_DR ≥ 0.05
-temel_tarama_14,37,7600,nan,0.6485001283827978,0.27,0.16713123580472095,+ ζ_DR ≥ 0.05
-temel_tarama_14,38,7800,nan,0.6485001283827978,0.2,0.17405580301959928,+ ζ_DR ≥ 0.05
-temel_tarama_14,39,8000,nan,0.6485001283827978,0.285,0.1874947501526771,+ ζ_DR ≥ 0.05
-temel_tarama_14,40,8200,0.08383,0.6485001283827978,0.26,0.17897643361399404,+ ζ_DR ≥ 0.05
-temel_tarama_14,41,8400,nan,0.6485001283827978,0.2,0.17717878281651492,+ ζ_DR ≥ 0.05
-temel_tarama_14,42,8600,nan,0.6485001283827978,0.21,0.17384935730805018,+ ζ_DR ≥ 0.05
-temel_tarama_14,43,8800,nan,0.6485001283827978,0.235,0.18155288677336867,+ ζ_DR ≥ 0.05
-temel_tarama_14,44,9000,nan,0.6485001283827978,0.205,0.18542538102731992,+ ζ_DR ≥ 0.05
-temel_tarama_14,45,9200,0.08472,0.6485001283827978,0.21,0.18814881347151644,+ ζ_DR ≥ 0.05
-temel_tarama_14,46,9400,nan,0.6485001283827978,0.255,0.1753379296566968,+ ζ_DR ≥ 0.05
-temel_tarama_14,47,9600,nan,0.6485001283827978,0.245,0.17504737040130383,+ ζ_DR ≥ 0.05
-temel_tarama_14,48,9800,nan,0.6485001283827978,0.22,0.16083490517856722,+ ζ_DR ≥ 0.05
-temel_tarama_14,49,10000,nan,0.6485001283827978,0.295,0.1722680028255898,+ ζ_DR ≥ 0.05
-temel_tarama_14,50,10200,0.08628,0.6485001283827978,0.225,0.17760999856446347,+ ζ_DR ≥ 0.05
-temel_tarama_14,51,10400,nan,0.6485001283827978,0.29,0.1653736443927516,+ ζ_DR ≥ 0.05
-temel_tarama_14,52,10600,nan,0.6502509664126643,0.24,0.16251564292615275,+ ζ_DR ≥ 0.05
-temel_tarama_14,53,10800,nan,0.6502509664126643,0.255,0.18184424922232764,+ ζ_DR ≥ 0.05
-temel_tarama_14,54,11000,nan,0.6502509664126643,0.205,0.1770978886678218,+ ζ_DR ≥ 0.05
-temel_tarama_14,55,11200,0.08998,0.6502509664126643,0.21,0.17818446694063847,+ ζ_DR ≥ 0.05
-temel_tarama_14,56,11400,nan,0.6502509664126643,0.2,0.17049048527139063,+ ζ_DR ≥ 0.05
-temel_tarama_14,57,11600,nan,0.650836520484998,0.245,0.171889094427302,+ ζ_DR ≥ 0.05
-temel_tarama_14,58,11800,nan,0.650836520484998,0.255,0.16761748517668454,+ ζ_DR ≥ 0.05
-temel_tarama_14,59,12000,nan,0.650836520484998,0.225,0.17648852133811155,+ ζ_DR ≥ 0.05
-temel_tarama_14,60,12200,0.0912,0.6537842843906084,0.26,0.17403478933754774,+ ζ_DR ≥ 0.05
-temel_tarama_14,61,12400,nan,0.6537842843906084,0.275,0.17644414574683057,+ ζ_DR ≥ 0.05
-temel_tarama_14,62,12600,nan,0.6537842843906084,0.23,0.17772801435294963,+ ζ_DR ≥ 0.05
-temel_tarama_14,63,12800,nan,0.6537928324198883,0.29,0.17390877511555983,+ ζ_DR ≥ 0.05
-temel_tarama_14,64,13000,nan,0.6537928324198883,0.26,0.1727435815176527,+ ζ_DR ≥ 0.05
-temel_tarama_14,65,13200,0.09522,0.6729260706456948,0.235,0.17127102614958917,+ ζ_DR ≥ 0.05
-temel_tarama_14,66,13400,nan,0.6729260706456948,0.205,0.17036323814102275,+ ζ_DR ≥ 0.05
-temel_tarama_14,67,13600,nan,0.6729260706456948,0.19,0.1699781429986236,+ ζ_DR ≥ 0.05
-temel_tarama_14,68,13800,nan,0.6729260706456948,0.19,0.16428770344366825,+ ζ_DR ≥ 0.05
-temel_tarama_14,69,14000,nan,0.6729260706456948,0.245,0.18402606972846794,+ ζ_DR ≥ 0.05
-temel_tarama_14,70,14200,0.09631,0.6729260706456948,0.16,0.16578433566037917,+ ζ_DR ≥ 0.05
-temel_tarama_14,71,14400,nan,0.6729260706456948,0.23,0.17525915345700746,+ ζ_DR ≥ 0.05
-temel_tarama_14,72,14600,nan,0.6729260706456948,0.225,0.17303050829520208,+ ζ_DR ≥ 0.05
-temel_tarama_14,73,14800,nan,0.6729260706456948,0.21,0.1692397348484246,+ ζ_DR ≥ 0.05
-temel_tarama_14,74,15000,nan,0.6729260706456948,0.22,0.17181082891507288,+ ζ_DR ≥ 0.05
-temel_tarama_14,75,15200,0.09816,0.6729260706456948,0.3,0.16256582760472127,+ ζ_DR ≥ 0.05
-temel_tarama_14,76,15400,nan,0.6729260706456948,0.29,0.17129680766938277,+ ζ_DR ≥ 0.05
-temel_tarama_14,77,15600,nan,0.6729260706456948,0.23,0.1730940279417837,+ ζ_DR ≥ 0.05
-temel_tarama_14,78,15800,nan,0.6729260706456948,0.255,0.17082924379803285,+ ζ_DR ≥ 0.05
-temel_tarama_14,79,16000,nan,0.6730776076920609,0.21,0.16985251817239927,+ ζ_DR ≥ 0.05
-temel_tarama_14,80,16200,0.10061,0.6730776076920609,0.225,0.1637331808862094,+ ζ_DR ≥ 0.05
-temel_tarama_14,81,16400,nan,0.6730776076920609,0.305,0.18358626921683804,+ ζ_DR ≥ 0.05
-temel_tarama_14,82,16600,nan,0.6730776076920609,0.225,0.16222682302025762,+ ζ_DR ≥ 0.05
-temel_tarama_14,83,16800,nan,0.6733944247800698,0.2,0.16894898531284258,+ ζ_DR ≥ 0.05
-temel_tarama_14,84,17000,nan,0.6733944247800698,0.315,0.16050412152213825,+ ζ_DR ≥ 0.05
-temel_tarama_14,85,17200,0.10174,0.6733944247800698,0.155,0.16339023687976298,+ ζ_DR ≥ 0.05
-temel_tarama_14,86,17400,nan,0.6733944247800698,0.175,0.1749605380258461,+ ζ_DR ≥ 0.05
-temel_tarama_14,87,17600,nan,0.6733944247800698,0.285,0.16222130829542827,+ ζ_DR ≥ 0.05
-temel_tarama_14,88,17800,nan,0.6733944247800698,0.235,0.1623817827629296,+ ζ_DR ≥ 0.05
-temel_tarama_14,89,18000,nan,0.6747510178101437,0.27,0.15980745847614464,+ ζ_DR ≥ 0.05
-temel_tarama_14,90,18200,0.10244,0.6747510178101437,0.22,0.1543262549733426,+ ζ_DR ≥ 0.05
-temel_tarama_14,91,18400,nan,0.6747510178101437,0.185,0.14363766851069726,+ ζ_DR ≥ 0.05
-temel_tarama_14,92,18600,nan,0.6747510178101437,0.27,0.15797199586418173,+ ζ_DR ≥ 0.05
-temel_tarama_14,93,18800,nan,0.6747510178101437,0.225,0.16184851829860453,+ ζ_DR ≥ 0.05
-temel_tarama_14,94,19000,nan,0.6880602052837745,0.245,0.17286061097704986,+ ζ_DR ≥ 0.05
-temel_tarama_14,95,19200,0.10412,0.6880602052837745,0.185,0.17568014058426784,+ ζ_DR ≥ 0.05
-temel_tarama_14,96,19400,nan,0.6880602052837745,0.26,0.15982635794783678,+ ζ_DR ≥ 0.05
-temel_tarama_14,97,19600,nan,0.6880602052837745,0.235,0.17225956089707337,+ ζ_DR ≥ 0.05
-temel_tarama_14,98,19800,nan,0.6880602052837745,0.16,0.163722779698273,+ ζ_DR ≥ 0.05
-temel_tarama_14,99,20000,nan,0.6880602052837745,0.18,0.15899894647274943,+ ζ_DR ≥ 0.05
-temel_tarama_14,100,20200,0.10507,0.6880602052837745,0.13,0.1578910603615488,+ ζ_DR ≥ 0.05
-temel_tarama_15,0,200,0.02181,0.5328867100720251,0.01,0.12381459222855462,"+ HD FPV, +13 g"
-temel_tarama_15,1,400,nan,0.5328867100720251,0.0,nan,"+ HD FPV, +13 g"
-temel_tarama_15,2,600,nan,0.5328867100720251,0.01,0.09831395366118167,"+ HD FPV, +13 g"
-temel_tarama_15,3,800,nan,0.5328867100720251,0.015,0.15821622553690304,"+ HD FPV, +13 g"
-temel_tarama_15,4,1000,nan,0.5328867100720251,0.03,0.20999606274589824,"+ HD FPV, +13 g"
-temel_tarama_15,5,1200,0.02542,0.5328867100720251,0.1,0.20720264057747034,"+ HD FPV, +13 g"
-temel_tarama_15,6,1400,nan,0.5328867100720251,0.17,0.21116319205674924,"+ HD FPV, +13 g"
-temel_tarama_15,7,1600,nan,0.5328867100720251,0.19,0.19921867017128161,"+ HD FPV, +13 g"
-temel_tarama_15,8,1800,nan,0.5328867100720251,0.24,0.20142903419643393,"+ HD FPV, +13 g"
-temel_tarama_15,9,2000,nan,0.5328867100720251,0.305,0.1953316337299072,"+ HD FPV, +13 g"
-temel_tarama_15,10,2200,0.03414,0.5328867100720251,0.26,0.20627160833628677,"+ HD FPV, +13 g"
-temel_tarama_15,11,2400,nan,0.5328867100720251,0.295,0.2037060425001482,"+ HD FPV, +13 g"
-temel_tarama_15,12,2600,nan,0.5357611342482892,0.305,0.20569004215864722,"+ HD FPV, +13 g"
-temel_tarama_15,13,2800,nan,0.5357611342482892,0.25,0.20414269297658133,"+ HD FPV, +13 g"
-temel_tarama_15,14,3000,nan,0.5357611342482892,0.295,0.2045127238580188,"+ HD FPV, +13 g"
-temel_tarama_15,15,3200,0.03921,0.5361468665154591,0.275,0.20335605660390874,"+ HD FPV, +13 g"
-temel_tarama_15,16,3400,nan,0.5464903838579277,0.335,0.20042921222735993,"+ HD FPV, +13 g"
-temel_tarama_15,17,3600,nan,0.5512346558755244,0.325,0.19944949408073506,"+ HD FPV, +13 g"
-temel_tarama_15,18,3800,nan,0.5512346558755244,0.245,0.19907718916594103,"+ HD FPV, +13 g"
-temel_tarama_15,19,4000,nan,0.5512346558755244,0.36,0.20121694625676909,"+ HD FPV, +13 g"
-temel_tarama_15,20,4200,0.04524,0.5512346558755244,0.25,0.20079455457183368,"+ HD FPV, +13 g"
-temel_tarama_15,21,4400,nan,0.5581319333071081,0.295,0.19987396124991053,"+ HD FPV, +13 g"
-temel_tarama_15,22,4600,nan,0.5888909213364721,0.28,0.19606606459789958,"+ HD FPV, +13 g"
-temel_tarama_15,23,4800,nan,0.5888909213364721,0.185,0.1950219800319978,"+ HD FPV, +13 g"
-temel_tarama_15,24,5000,nan,0.5888909213364721,0.275,0.1985920639725263,"+ HD FPV, +13 g"
-temel_tarama_15,25,5200,0.05096,0.5888909213364721,0.315,0.19934307906566393,"+ HD FPV, +13 g"
-temel_tarama_15,26,5400,nan,0.5888909213364721,0.29,0.19529452700833114,"+ HD FPV, +13 g"
-temel_tarama_15,27,5600,nan,0.5888909213364721,0.33,0.19463228464378912,"+ HD FPV, +13 g"
-temel_tarama_15,28,5800,nan,0.5888909213364721,0.335,0.19557631154385913,"+ HD FPV, +13 g"
-temel_tarama_15,29,6000,nan,0.5888909213364721,0.28,0.19410746316328947,"+ HD FPV, +13 g"
-temel_tarama_15,30,6200,0.05474,0.5888909213364721,0.285,0.1986926648123953,"+ HD FPV, +13 g"
-temel_tarama_15,31,6400,nan,0.5888909213364721,0.32,0.19372451235108218,"+ HD FPV, +13 g"
-temel_tarama_15,32,6600,nan,0.5888909213364721,0.285,0.19298425438583372,"+ HD FPV, +13 g"
-temel_tarama_15,33,6800,nan,0.5888909213364721,0.29,0.19439647983067396,"+ HD FPV, +13 g"
-temel_tarama_15,34,7000,nan,0.5888909213364721,0.29,0.19522418288530008,"+ HD FPV, +13 g"
-temel_tarama_15,35,7200,0.05762,0.5888909213364721,0.305,0.19732697450206307,"+ HD FPV, +13 g"
-temel_tarama_15,36,7400,nan,0.5888909213364721,0.295,0.1962539888115565,"+ HD FPV, +13 g"
-temel_tarama_15,37,7600,nan,0.5888909213364721,0.265,0.19853294135376512,"+ HD FPV, +13 g"
-temel_tarama_15,38,7800,nan,0.5888909213364721,0.185,0.19013844828832235,"+ HD FPV, +13 g"
-temel_tarama_15,39,8000,nan,0.5899033993312379,0.285,0.1931117741385911,"+ HD FPV, +13 g"
-temel_tarama_15,40,8200,0.06,0.5899033993312379,0.26,0.1951358796459431,"+ HD FPV, +13 g"
-temel_tarama_15,41,8400,nan,0.592903096812279,0.27,0.20155304573723695,"+ HD FPV, +13 g"
-temel_tarama_15,42,8600,nan,0.592903096812279,0.265,0.19512722508927313,"+ HD FPV, +13 g"
-temel_tarama_15,43,8800,nan,0.592903096812279,0.335,0.19648534635543127,"+ HD FPV, +13 g"
-temel_tarama_15,44,9000,nan,0.592903096812279,0.26,0.1907462574368736,"+ HD FPV, +13 g"
-temel_tarama_15,45,9200,0.06441,0.592903096812279,0.24,0.19031596129996958,"+ HD FPV, +13 g"
-temel_tarama_15,46,9400,nan,0.592903096812279,0.34,0.1839311202877695,"+ HD FPV, +13 g"
-temel_tarama_15,47,9600,nan,0.6266172274188107,0.33,0.18538307021018463,"+ HD FPV, +13 g"
-temel_tarama_15,48,9800,nan,0.6266172274188107,0.255,0.18985779296027652,"+ HD FPV, +13 g"
-temel_tarama_15,49,10000,nan,0.6266172274188107,0.23,0.189945612294926,"+ HD FPV, +13 g"
-temel_tarama_15,50,10200,0.06868,0.63194516790328,0.265,0.1862321831073197,"+ HD FPV, +13 g"
-temel_tarama_15,51,10400,nan,0.63194516790328,0.265,0.1852212322111746,"+ HD FPV, +13 g"
-temel_tarama_15,52,10600,nan,0.63194516790328,0.275,0.18863468210584236,"+ HD FPV, +13 g"
-temel_tarama_15,53,10800,nan,0.63194516790328,0.26,0.17736931931716154,"+ HD FPV, +13 g"
-temel_tarama_15,54,11000,nan,0.63194516790328,0.35,0.18383127073043395,"+ HD FPV, +13 g"
-temel_tarama_15,55,11200,0.072,0.63194516790328,0.345,0.18352888002815024,"+ HD FPV, +13 g"
-temel_tarama_15,56,11400,nan,0.63194516790328,0.335,0.18212458876327917,"+ HD FPV, +13 g"
-temel_tarama_15,57,11600,nan,0.63194516790328,0.3,0.1881900241901913,"+ HD FPV, +13 g"
-temel_tarama_15,58,11800,nan,0.63194516790328,0.285,0.181474142327311,"+ HD FPV, +13 g"
-temel_tarama_15,59,12000,nan,0.63194516790328,0.225,0.18207508946694445,"+ HD FPV, +13 g"
-temel_tarama_15,60,12200,0.07323,0.63194516790328,0.235,0.18671980819838235,"+ HD FPV, +13 g"
-temel_tarama_15,61,12400,nan,0.63194516790328,0.235,0.18546915666877567,"+ HD FPV, +13 g"
-temel_tarama_15,62,12600,nan,0.63194516790328,0.2,0.18368927819388983,"+ HD FPV, +13 g"
-temel_tarama_15,63,12800,nan,0.63194516790328,0.21,0.17691967001281553,"+ HD FPV, +13 g"
-temel_tarama_15,64,13000,nan,0.63194516790328,0.265,0.18291843496752588,"+ HD FPV, +13 g"
-temel_tarama_15,65,13200,0.07478,0.63194516790328,0.215,0.18372492424299594,"+ HD FPV, +13 g"
-temel_tarama_15,66,13400,nan,0.6511403439364127,0.25,0.18271023911854578,"+ HD FPV, +13 g"
-temel_tarama_15,67,13600,nan,0.6511403439364127,0.27,0.18386653770945466,"+ HD FPV, +13 g"
-temel_tarama_15,68,13800,nan,0.6511403439364127,0.28,0.18355127368327623,"+ HD FPV, +13 g"
-temel_tarama_15,69,14000,nan,0.6511403439364127,0.18,0.1853339903191676,"+ HD FPV, +13 g"
-temel_tarama_15,70,14200,0.07743,0.6511403439364127,0.275,0.18248073938237527,"+ HD FPV, +13 g"
-temel_tarama_15,71,14400,nan,0.6511403439364127,0.295,0.18890902461498538,"+ HD FPV, +13 g"
-temel_tarama_15,72,14600,nan,0.6511403439364127,0.22,0.18885046554496882,"+ HD FPV, +13 g"
-temel_tarama_15,73,14800,nan,0.6511403439364127,0.29,0.17392410556187846,"+ HD FPV, +13 g"
-temel_tarama_15,74,15000,nan,0.6511403439364127,0.295,0.18357477444965728,"+ HD FPV, +13 g"
-temel_tarama_15,75,15200,0.08222,0.6511403439364127,0.27,0.18773991428079648,"+ HD FPV, +13 g"
-temel_tarama_15,76,15400,nan,0.6511403439364127,0.245,0.18155967700939094,"+ HD FPV, +13 g"
-temel_tarama_15,77,15600,nan,0.6511403439364127,0.215,0.19081515673661964,"+ HD FPV, +13 g"
-temel_tarama_15,78,15800,nan,0.6511403439364127,0.24,0.182411757527641,"+ HD FPV, +13 g"
-temel_tarama_15,79,16000,nan,0.6511403439364127,0.24,0.17967694263189782,"+ HD FPV, +13 g"
-temel_tarama_15,80,16200,0.08416,0.6511403439364127,0.205,0.1816636321165038,"+ HD FPV, +13 g"
-temel_tarama_15,81,16400,nan,0.6511403439364127,0.245,0.1903828106510232,"+ HD FPV, +13 g"
-temel_tarama_15,82,16600,nan,0.6511403439364127,0.25,0.18558227292148444,"+ HD FPV, +13 g"
-temel_tarama_15,83,16800,nan,0.6511403439364127,0.15,0.18074599249915932,"+ HD FPV, +13 g"
-temel_tarama_15,84,17000,nan,0.6511403439364127,0.295,0.1879433048499156,"+ HD FPV, +13 g"
-temel_tarama_15,85,17200,0.08514,0.6511403439364127,0.22,0.18352371534803705,"+ HD FPV, +13 g"
-temel_tarama_15,86,17400,nan,0.6511403439364127,0.15,0.17638405612424005,"+ HD FPV, +13 g"
-temel_tarama_15,87,17600,nan,0.6511403439364127,0.15,0.1906024252770623,"+ HD FPV, +13 g"
-temel_tarama_15,88,17800,nan,0.6511403439364127,0.245,0.18262521272889592,"+ HD FPV, +13 g"
-temel_tarama_15,89,18000,nan,0.6511403439364127,0.21,0.18856974644948354,"+ HD FPV, +13 g"
-temel_tarama_15,90,18200,0.08559,0.6511403439364127,0.205,0.18220696115281104,"+ HD FPV, +13 g"
-temel_tarama_15,91,18400,nan,0.6511403439364127,0.195,0.1780272000894169,"+ HD FPV, +13 g"
-temel_tarama_15,92,18600,nan,0.6511403439364127,0.255,0.18713500465138075,"+ HD FPV, +13 g"
-temel_tarama_15,93,18800,nan,0.6511403439364127,0.23,0.1895373998454463,"+ HD FPV, +13 g"
-temel_tarama_15,94,19000,nan,0.6511403439364127,0.19,0.18200377214682928,"+ HD FPV, +13 g"
-temel_tarama_15,95,19200,0.08762,0.6511403439364127,0.17,0.1882274833310203,"+ HD FPV, +13 g"
-temel_tarama_15,96,19400,nan,0.6511403439364127,0.175,0.18507556895247987,"+ HD FPV, +13 g"
-temel_tarama_15,97,19600,nan,0.6511403439364127,0.2,0.1857774022486627,"+ HD FPV, +13 g"
-temel_tarama_15,98,19800,nan,0.6511403439364127,0.24,0.18091919249938784,"+ HD FPV, +13 g"
-temel_tarama_15,99,20000,nan,0.6511403439364127,0.195,0.1748627077522191,"+ HD FPV, +13 g"
-temel_tarama_15,100,20200,0.09043,0.6511403439364127,0.235,0.17839730065232381,"+ HD FPV, +13 g"
-temel_tarama_15,101,20400,nan,0.6511403439364127,0.16,0.16898801653797682,"+ HD FPV, +13 g"
-temel_tarama_15,102,20600,nan,0.6538518710614052,0.205,0.17447308374485568,"+ HD FPV, +13 g"
-temel_tarama_15,103,20800,nan,0.6538518710614052,0.195,0.17743114500241283,"+ HD FPV, +13 g"
-temel_tarama_15,104,21000,nan,0.6538518710614052,0.205,0.1791972511880894,"+ HD FPV, +13 g"
-temel_tarama_15,105,21200,0.09076,0.6538518710614052,0.225,0.17698257600894676,"+ HD FPV, +13 g"
-temel_tarama_15,106,21400,nan,0.6540644045596999,0.175,0.18510523662898656,"+ HD FPV, +13 g"
-temel_tarama_15,107,21600,nan,0.6540644045596999,0.18,0.17824794414060932,"+ HD FPV, +13 g"
-temel_tarama_15,108,21800,nan,0.6540644045596999,0.16,0.18651212992878938,"+ HD FPV, +13 g"
-temel_tarama_15,109,22000,nan,0.6540644045596999,0.215,0.17606150448212102,"+ HD FPV, +13 g"
-temel_tarama_15,110,22200,0.09201,0.6540644045596999,0.235,0.17534495112667406,"+ HD FPV, +13 g"
-temel_tarama_15,111,22400,nan,0.6540644045596999,0.165,0.18717421519362915,"+ HD FPV, +13 g"
-temel_tarama_15,112,22600,nan,0.6548803049811985,0.225,0.1663431917121332,"+ HD FPV, +13 g"
-temel_tarama_15,113,22800,nan,0.6548803049811985,0.18,0.1643570039638378,"+ HD FPV, +13 g"
-temel_tarama_15,114,23000,nan,0.6564542636469659,0.215,0.19479035655504526,"+ HD FPV, +13 g"
-temel_tarama_15,115,23200,0.09396,0.6564542636469659,0.175,0.17917730847051713,"+ HD FPV, +13 g"
-temel_tarama_15,116,23400,nan,0.6564542636469659,0.21,0.17696294146174602,"+ HD FPV, +13 g"
-temel_tarama_15,117,23600,nan,0.6564542636469659,0.18,0.17853136957243318,"+ HD FPV, +13 g"
-temel_tarama_15,118,23800,nan,0.6564542636469659,0.18,0.19530496747928092,"+ HD FPV, +13 g"
-temel_tarama_15,119,24000,nan,0.6564542636469659,0.185,0.17199705504315357,"+ HD FPV, +13 g"
-temel_tarama_15,120,24200,0.09505,0.6564542636469659,0.235,0.1795830834394016,"+ HD FPV, +13 g"
-temel_tarama_15,121,24400,nan,0.6564542636469659,0.165,0.1827734167172668,"+ HD FPV, +13 g"
-temel_tarama_15,122,24600,nan,0.6564542636469659,0.175,0.17922020524334373,"+ HD FPV, +13 g"
-temel_tarama_15,123,24800,nan,0.6564542636469659,0.2,0.18579782718264193,"+ HD FPV, +13 g"
-temel_tarama_15,124,25000,nan,0.6564542636469659,0.11,0.17153344008951965,"+ HD FPV, +13 g"
-temel_tarama_15,125,25200,0.0963,0.6564542636469659,0.195,0.181425750619933,"+ HD FPV, +13 g"
-temel_tarama_15,126,25400,nan,0.6564542636469659,0.15,0.17888408882864448,"+ HD FPV, +13 g"
-temel_tarama_15,127,25600,nan,0.6564542636469659,0.14,0.17264549258118425,"+ HD FPV, +13 g"
-temel_tarama_15,128,25800,nan,0.6564542636469659,0.175,0.18133023308489146,"+ HD FPV, +13 g"
-temel_tarama_15,129,26000,nan,0.6564542636469659,0.165,0.18564522036313155,"+ HD FPV, +13 g"
-temel_tarama_15,130,26200,0.09925,0.6635741140924769,0.21,0.1797657295405057,"+ HD FPV, +13 g"
-temel_tarama_15,131,26400,nan,0.6635741140924769,0.205,0.18424706619277223,"+ HD FPV, +13 g"
-temel_tarama_15,132,26600,nan,0.6635741140924769,0.21,0.18538737219262605,"+ HD FPV, +13 g"
-temel_tarama_15,133,26800,nan,0.6635741140924769,0.21,0.17126259327092316,"+ HD FPV, +13 g"
-temel_tarama_15,134,27000,nan,0.6635741140924769,0.185,0.17739544953094957,"+ HD FPV, +13 g"
-temel_tarama_15,135,27200,0.10119,0.6677199046922575,0.14,0.16975539529878958,"+ HD FPV, +13 g"
-temel_tarama_15,136,27400,nan,0.6677199046922575,0.19,0.16697206839665582,"+ HD FPV, +13 g"
-temel_tarama_15,137,27600,nan,0.6677199046922575,0.185,0.18130394895368118,"+ HD FPV, +13 g"
-temel_tarama_15,138,27800,nan,0.6677199046922575,0.185,0.18438169224433004,"+ HD FPV, +13 g"
-temel_tarama_15,139,28000,nan,0.6677199046922575,0.1,0.1800119222940236,"+ HD FPV, +13 g"
-temel_tarama_15,140,28200,0.10189,0.6677199046922575,0.135,0.19227931791267452,"+ HD FPV, +13 g"
-temel_tarama_15,141,28400,nan,0.6677199046922575,0.175,0.1876248500297577,"+ HD FPV, +13 g"
-temel_tarama_15,142,28600,nan,0.6713685463846744,0.14,0.17252396898769717,"+ HD FPV, +13 g"
-temel_tarama_15,143,28800,nan,0.6713685463846744,0.185,0.18558118553885658,"+ HD FPV, +13 g"
-temel_tarama_15,144,29000,nan,0.6713685463846744,0.225,0.19243730777398863,"+ HD FPV, +13 g"
-temel_tarama_15,145,29200,0.10321,0.6713685463846744,0.245,0.18869656957145028,"+ HD FPV, +13 g"
-temel_tarama_15,146,29400,nan,0.6713685463846744,0.1,0.1744508749936445,"+ HD FPV, +13 g"
-temel_tarama_15,147,29600,nan,0.6713685463846744,0.17,0.18758032139008093,"+ HD FPV, +13 g"
-temel_tarama_15,148,29800,nan,0.6713685463846744,0.15,0.20009810124384472,"+ HD FPV, +13 g"
-temel_tarama_15,149,30000,nan,0.6713685463846744,0.155,0.18522153484666584,"+ HD FPV, +13 g"
-temel_tarama_15,150,30200,0.10338,0.6713685463846744,0.135,0.1829183993150593,"+ HD FPV, +13 g"
-temel_tarama_15,151,30400,nan,0.6713685463846744,0.16,0.17723926057754566,"+ HD FPV, +13 g"
-temel_tarama_15,152,30600,nan,0.6713685463846744,0.155,0.1806460855867607,"+ HD FPV, +13 g"
-temel_tarama_15,153,30800,nan,0.6713685463846744,0.095,0.18318050137764333,"+ HD FPV, +13 g"
-temel_tarama_15,154,31000,nan,0.6713685463846744,0.14,0.1831363190998183,"+ HD FPV, +13 g"
-temel_tarama_15,155,31200,0.1043,0.6713685463846744,0.13,0.18464348325944546,"+ HD FPV, +13 g"
-temel_tarama_15,156,31400,nan,0.6736660513632688,0.19,0.1726585806779793,"+ HD FPV, +13 g"
-temel_tarama_15,157,31600,nan,0.6736660513632688,0.125,0.17054288487399874,"+ HD FPV, +13 g"
-temel_tarama_15,158,31800,nan,0.6736660513632688,0.175,0.17665051605633494,"+ HD FPV, +13 g"
-temel_tarama_15,159,32000,nan,0.6736660513632688,0.17,0.16620121202631158,"+ HD FPV, +13 g"
-temel_tarama_15,160,32200,0.10522,0.6736660513632688,0.14,0.17549018961592872,"+ HD FPV, +13 g"
-temel_tarama_15,161,32400,nan,0.6736660513632688,0.145,0.18320650289566656,"+ HD FPV, +13 g"
-temel_tarama_15,162,32600,nan,0.6752132103723397,0.14,0.18723705435930577,"+ HD FPV, +13 g"
-temel_tarama_15,163,32800,nan,0.6752132103723397,0.175,0.17181254335394683,"+ HD FPV, +13 g"
-temel_tarama_15,164,33000,nan,0.6752132103723397,0.175,0.1898743740323026,"+ HD FPV, +13 g"
-temel_tarama_15,165,33200,0.10563,0.6752132103723397,0.18,0.18246969151050488,"+ HD FPV, +13 g"
-temel_tarama_15,166,33400,nan,0.6752132103723397,0.21,0.18486452813195692,"+ HD FPV, +13 g"
-temel_tarama_15,167,33600,nan,0.6752132103723397,0.16,0.18510292286204066,"+ HD FPV, +13 g"
-temel_tarama_15,168,33800,nan,0.6801822411285557,0.165,0.17908059876667107,"+ HD FPV, +13 g"
-temel_tarama_15,169,34000,nan,0.6801822411285557,0.185,0.18236698544566668,"+ HD FPV, +13 g"
-temel_tarama_15,170,34200,0.10685,0.6801822411285557,0.16,0.18574228363192358,"+ HD FPV, +13 g"
-temel_tarama_15,171,34400,nan,0.6801822411285557,0.09,0.18257985527265497,"+ HD FPV, +13 g"
-temel_tarama_15,172,34600,nan,0.6801822411285557,0.165,0.18121397253499966,"+ HD FPV, +13 g"
-temel_tarama_15,173,34800,nan,0.6801822411285557,0.15,0.17811664752599968,"+ HD FPV, +13 g"
-temel_tarama_15,174,35000,nan,0.6801822411285557,0.14,0.18930213523842138,"+ HD FPV, +13 g"
-temel_tarama_15,175,35200,0.10756,0.6801822411285557,0.14,0.1819611963049487,"+ HD FPV, +13 g"
-temel_tarama_15,176,35400,nan,0.6801822411285557,0.165,0.18837740154551333,"+ HD FPV, +13 g"
-temel_tarama_15,177,35600,nan,0.6801822411285557,0.13,0.18643432740897173,"+ HD FPV, +13 g"
-temel_tarama_15,178,35800,nan,0.6801822411285557,0.145,0.17773302949101868,"+ HD FPV, +13 g"
-temel_tarama_15,179,36000,nan,0.6801822411285557,0.095,0.17767676996855433,"+ HD FPV, +13 g"
-temel_tarama_15,180,36200,0.1079,0.6801822411285557,0.145,0.17330420291370568,"+ HD FPV, +13 g"
-temel_tarama_15,181,36400,nan,0.6801822411285557,0.145,0.19032768480166143,"+ HD FPV, +13 g"
-temel_tarama_15,182,36600,nan,0.6801822411285557,0.17,0.18567987341475317,"+ HD FPV, +13 g"
-temel_tarama_15,183,36800,nan,0.6801822411285557,0.215,0.17888879189474904,"+ HD FPV, +13 g"
-temel_tarama_15,184,37000,nan,0.6801822411285557,0.135,0.18695312232261552,"+ HD FPV, +13 g"
-temel_tarama_15,185,37200,0.1085,0.6801822411285557,0.16,0.19266134012074518,"+ HD FPV, +13 g"
-temel_tarama_15,186,37400,nan,0.6801822411285557,0.155,0.17839211538191427,"+ HD FPV, +13 g"
-temel_tarama_15,187,37600,nan,0.6801822411285557,0.155,0.18718913408785434,"+ HD FPV, +13 g"
-temel_tarama_15,188,37800,nan,0.6806084545331237,0.17,0.17670987272213748,"+ HD FPV, +13 g"
-temel_tarama_15,189,38000,nan,0.6806084545331237,0.17,0.1820336335298526,"+ HD FPV, +13 g"
-temel_tarama_15,190,38200,0.1092,0.6806084545331237,0.14,0.17524624370464648,"+ HD FPV, +13 g"
-temel_tarama_15,191,38400,nan,0.6806084545331237,0.13,0.18739476461865995,"+ HD FPV, +13 g"
-temel_tarama_15,192,38600,nan,0.6806084545331237,0.125,0.17369823732413,"+ HD FPV, +13 g"
-temel_tarama_15,193,38800,nan,0.6806084545331237,0.12,0.1714123991024545,"+ HD FPV, +13 g"
-temel_tarama_15,194,39000,nan,0.6806084545331237,0.165,0.1735251218888088,"+ HD FPV, +13 g"
-temel_tarama_15,195,39200,0.10949,0.6806084545331237,0.185,0.18291894378095847,"+ HD FPV, +13 g"
-temel_tarama_15,196,39400,nan,0.6819272124517519,0.13,0.18049751703291614,"+ HD FPV, +13 g"
-temel_tarama_15,197,39600,nan,0.6819272124517519,0.105,0.18575881764510374,"+ HD FPV, +13 g"
-temel_tarama_15,198,39800,nan,0.6819272124517519,0.155,0.1719495343683531,"+ HD FPV, +13 g"
-temel_tarama_15,199,40200,nan,0.6819272124517519,0.175,0.18595715676801827,"+ HD FPV, +13 g"
-temel_tarama_15,200,40400,0.11007,0.6819272124517519,0.13,0.16195092590343044,"+ HD FPV, +13 g"
+temel_tarama_14,1,400,nan,0.25815461898779063,0.005,nan,+ ζ_DR ≥ 0.05
+temel_tarama_14,2,600,nan,0.5021770297343272,0.01,0.12148735706983856,+ ζ_DR ≥ 0.05
+temel_tarama_14,3,800,nan,0.5126196858261832,0.015,0.12732788627214384,+ ζ_DR ≥ 0.05
+temel_tarama_14,4,1000,nan,0.5126196858261832,0.04,0.21596289226255463,+ ζ_DR ≥ 0.05
+temel_tarama_14,5,1200,0.02715,0.5126196858261832,0.04,0.22930159617425674,+ ζ_DR ≥ 0.05
+temel_tarama_14,6,1400,nan,0.5381644498048199,0.08,0.2173038957165349,+ ζ_DR ≥ 0.05
+temel_tarama_14,7,1600,nan,0.5541840705931089,0.11,0.21928715463034817,+ ζ_DR ≥ 0.05
+temel_tarama_14,8,1800,nan,0.5541840705931089,0.215,0.22556942021842938,+ ζ_DR ≥ 0.05
+temel_tarama_14,9,2000,nan,0.5637609631284232,0.28,0.227561120675931,+ ζ_DR ≥ 0.05
+temel_tarama_14,10,2200,0.0378,0.5637609631284232,0.245,0.21712905069330118,+ ζ_DR ≥ 0.05
+temel_tarama_14,11,2400,nan,0.5637609631284232,0.23,0.21025607816513597,+ ζ_DR ≥ 0.05
+temel_tarama_14,12,2600,nan,0.6024301791118943,0.29,0.21069942625704693,+ ζ_DR ≥ 0.05
+temel_tarama_14,13,2800,nan,0.6024301791118943,0.275,0.21133949364320403,+ ζ_DR ≥ 0.05
+temel_tarama_14,14,3000,nan,0.6024301791118943,0.27,0.2021075060062121,+ ζ_DR ≥ 0.05
+temel_tarama_14,15,3200,0.05161,0.6024301791118943,0.295,0.20169386405698475,+ ζ_DR ≥ 0.05
+temel_tarama_14,16,3400,nan,0.6038569878273783,0.29,0.1971919148303687,+ ζ_DR ≥ 0.05
+temel_tarama_14,17,3600,nan,0.6038569878273783,0.27,0.1912704012994238,+ ζ_DR ≥ 0.05
+temel_tarama_14,18,3800,nan,0.6038569878273783,0.275,0.19828067115362907,+ ζ_DR ≥ 0.05
+temel_tarama_14,19,4000,nan,0.6189377947103519,0.31,0.20340548030620711,+ ζ_DR ≥ 0.05
+temel_tarama_14,20,4200,0.06235,0.6189377947103519,0.31,0.1908327379445379,+ ζ_DR ≥ 0.05
+temel_tarama_14,21,4400,nan,0.6189377947103519,0.325,0.18959791107738497,+ ζ_DR ≥ 0.05
+temel_tarama_14,22,4600,nan,0.635042929840196,0.36,0.19036611102019155,+ ζ_DR ≥ 0.05
+temel_tarama_14,23,4800,nan,0.635042929840196,0.23,0.18570203958455997,+ ζ_DR ≥ 0.05
+temel_tarama_14,24,5000,nan,0.635042929840196,0.315,0.19044226199839315,+ ζ_DR ≥ 0.05
+temel_tarama_14,25,5200,0.06891,0.635042929840196,0.32,0.18968442411337705,+ ζ_DR ≥ 0.05
+temel_tarama_14,26,5400,nan,0.635042929840196,0.365,0.18414413659717108,+ ζ_DR ≥ 0.05
+temel_tarama_14,27,5600,nan,0.635042929840196,0.28,0.19216962378578,+ ζ_DR ≥ 0.05
+temel_tarama_14,28,5800,nan,0.6423571451288561,0.31,0.18881826495178133,+ ζ_DR ≥ 0.05
+temel_tarama_14,29,6000,nan,0.6423571451288561,0.315,0.17927163832574647,+ ζ_DR ≥ 0.05
+temel_tarama_14,30,6200,0.07176,0.6423571451288561,0.31,0.1722065305073845,+ ζ_DR ≥ 0.05
+temel_tarama_14,31,6400,nan,0.6423571451288561,0.29,0.18279685531791526,+ ζ_DR ≥ 0.05
+temel_tarama_14,32,6600,nan,0.6423571451288561,0.275,0.1808793347619053,+ ζ_DR ≥ 0.05
+temel_tarama_14,33,6800,nan,0.6423571451288561,0.275,0.1815526793655767,+ ζ_DR ≥ 0.05
+temel_tarama_14,34,7000,nan,0.6423571451288561,0.28,0.17982078136080673,+ ζ_DR ≥ 0.05
+temel_tarama_14,35,7200,0.07537,0.6423571451288561,0.3,0.1846321314503395,+ ζ_DR ≥ 0.05
+temel_tarama_14,36,7400,nan,0.6423571451288561,0.295,0.17003982375472995,+ ζ_DR ≥ 0.05
+temel_tarama_14,37,7600,nan,0.6423571451288561,0.27,0.16713123580472095,+ ζ_DR ≥ 0.05
+temel_tarama_14,38,7800,nan,0.6423571451288561,0.2,0.17405580301959928,+ ζ_DR ≥ 0.05
+temel_tarama_14,39,8000,nan,0.6423571451288561,0.285,0.1874947501526771,+ ζ_DR ≥ 0.05
+temel_tarama_14,40,8200,0.08027,0.6423571451288561,0.26,0.17897643361399404,+ ζ_DR ≥ 0.05
+temel_tarama_14,41,8400,nan,0.6423571451288561,0.2,0.17717878281651492,+ ζ_DR ≥ 0.05
+temel_tarama_14,42,8600,nan,0.6423571451288561,0.21,0.17384935730805018,+ ζ_DR ≥ 0.05
+temel_tarama_14,43,8800,nan,0.6423571451288561,0.235,0.18155288677336867,+ ζ_DR ≥ 0.05
+temel_tarama_14,44,9000,nan,0.6423571451288561,0.205,0.18542538102731992,+ ζ_DR ≥ 0.05
+temel_tarama_14,45,9200,0.08097,0.6423571451288561,0.21,0.18814881347151644,+ ζ_DR ≥ 0.05
+temel_tarama_14,46,9400,nan,0.6423571451288561,0.255,0.1753379296566968,+ ζ_DR ≥ 0.05
+temel_tarama_14,47,9600,nan,0.6423571451288561,0.245,0.17504737040130383,+ ζ_DR ≥ 0.05
+temel_tarama_14,48,9800,nan,0.6423571451288561,0.22,0.16083490517856722,+ ζ_DR ≥ 0.05
+temel_tarama_14,49,10000,nan,0.6423571451288561,0.295,0.1722680028255898,+ ζ_DR ≥ 0.05
+temel_tarama_14,50,10200,0.08252,0.6423571451288561,0.225,0.17760999856446347,+ ζ_DR ≥ 0.05
+temel_tarama_14,51,10400,nan,0.6423571451288561,0.29,0.1653736443927516,+ ζ_DR ≥ 0.05
+temel_tarama_14,52,10600,nan,0.6441085359533297,0.24,0.16251564292615275,+ ζ_DR ≥ 0.05
+temel_tarama_14,53,10800,nan,0.6441085359533297,0.255,0.18184424922232764,+ ζ_DR ≥ 0.05
+temel_tarama_14,54,11000,nan,0.6441085359533297,0.205,0.1770978886678218,+ ζ_DR ≥ 0.05
+temel_tarama_14,55,11200,0.08633,0.6441085359533297,0.21,0.17818446694063847,+ ζ_DR ≥ 0.05
+temel_tarama_14,56,11400,nan,0.6441085359533297,0.2,0.17049048527139063,+ ζ_DR ≥ 0.05
+temel_tarama_14,57,11600,nan,0.6441085359533297,0.245,0.171889094427302,+ ζ_DR ≥ 0.05
+temel_tarama_14,58,11800,nan,0.6441085359533297,0.255,0.16761748517668454,+ ζ_DR ≥ 0.05
+temel_tarama_14,59,12000,nan,0.6441085359533297,0.225,0.17648852133811155,+ ζ_DR ≥ 0.05
+temel_tarama_14,60,12200,0.08771,0.6474137746402062,0.26,0.17403478933754774,+ ζ_DR ≥ 0.05
+temel_tarama_14,61,12400,nan,0.6474137746402062,0.275,0.17644414574683057,+ ζ_DR ≥ 0.05
+temel_tarama_14,62,12600,nan,0.6474137746402062,0.23,0.17772801435294963,+ ζ_DR ≥ 0.05
+temel_tarama_14,63,12800,nan,0.6474137746402062,0.29,0.17390877511555983,+ ζ_DR ≥ 0.05
+temel_tarama_14,64,13000,nan,0.6474137746402062,0.26,0.1727435815176527,+ ζ_DR ≥ 0.05
+temel_tarama_14,65,13200,0.09138,0.6659298692888622,0.235,0.17127102614958917,+ ζ_DR ≥ 0.05
+temel_tarama_14,66,13400,nan,0.6659298692888622,0.205,0.17036323814102275,+ ζ_DR ≥ 0.05
+temel_tarama_14,67,13600,nan,0.6659298692888622,0.19,0.1699781429986236,+ ζ_DR ≥ 0.05
+temel_tarama_14,68,13800,nan,0.6659298692888622,0.19,0.16428770344366825,+ ζ_DR ≥ 0.05
+temel_tarama_14,69,14000,nan,0.6659298692888622,0.245,0.18402606972846794,+ ζ_DR ≥ 0.05
+temel_tarama_14,70,14200,0.09231,0.6659298692888622,0.16,0.16578433566037917,+ ζ_DR ≥ 0.05
+temel_tarama_14,71,14400,nan,0.6659298692888622,0.23,0.17525915345700746,+ ζ_DR ≥ 0.05
+temel_tarama_14,72,14600,nan,0.6659298692888622,0.225,0.17303050829520208,+ ζ_DR ≥ 0.05
+temel_tarama_14,73,14800,nan,0.6659298692888622,0.21,0.1692397348484246,+ ζ_DR ≥ 0.05
+temel_tarama_14,74,15000,nan,0.6659298692888622,0.22,0.17181082891507288,+ ζ_DR ≥ 0.05
+temel_tarama_14,75,15200,0.09401,0.6659298692888622,0.3,0.16256582760472127,+ ζ_DR ≥ 0.05
+temel_tarama_14,76,15400,nan,0.6659298692888622,0.29,0.17129680766938277,+ ζ_DR ≥ 0.05
+temel_tarama_14,77,15600,nan,0.6659298692888622,0.23,0.1730940279417837,+ ζ_DR ≥ 0.05
+temel_tarama_14,78,15800,nan,0.6659298692888622,0.255,0.17082924379803285,+ ζ_DR ≥ 0.05
+temel_tarama_14,79,16000,nan,0.6664553535489551,0.21,0.16985251817239927,+ ζ_DR ≥ 0.05
+temel_tarama_14,80,16200,0.09631,0.6664553535489551,0.225,0.1637331808862094,+ ζ_DR ≥ 0.05
+temel_tarama_14,81,16400,nan,0.6664553535489551,0.305,0.18358626921683804,+ ζ_DR ≥ 0.05
+temel_tarama_14,82,16600,nan,0.6664553535489551,0.225,0.16222682302025762,+ ζ_DR ≥ 0.05
+temel_tarama_14,83,16800,nan,0.6664663904318489,0.2,0.16894898531284258,+ ζ_DR ≥ 0.05
+temel_tarama_14,84,17000,nan,0.6664663904318489,0.315,0.16050412152213825,+ ζ_DR ≥ 0.05
+temel_tarama_14,85,17200,0.09739,0.6664663904318489,0.155,0.16339023687976298,+ ζ_DR ≥ 0.05
+temel_tarama_14,86,17400,nan,0.6664663904318489,0.175,0.1749605380258461,+ ζ_DR ≥ 0.05
+temel_tarama_14,87,17600,nan,0.6664663904318489,0.285,0.16222130829542827,+ ζ_DR ≥ 0.05
+temel_tarama_14,88,17800,nan,0.6664663904318489,0.235,0.1623817827629296,+ ζ_DR ≥ 0.05
+temel_tarama_14,89,18000,nan,0.6681279938851071,0.27,0.15980745847614464,+ ζ_DR ≥ 0.05
+temel_tarama_14,90,18200,0.09808,0.6681279938851071,0.22,0.1543262549733426,+ ζ_DR ≥ 0.05
+temel_tarama_14,91,18400,nan,0.6681279938851071,0.185,0.14363766851069726,+ ζ_DR ≥ 0.05
+temel_tarama_14,92,18600,nan,0.6681279938851071,0.27,0.15797199586418173,+ ζ_DR ≥ 0.05
+temel_tarama_14,93,18800,nan,0.6681279938851071,0.225,0.16184851829860453,+ ζ_DR ≥ 0.05
+temel_tarama_14,94,19000,nan,0.6808612434666759,0.245,0.17286061097704986,+ ζ_DR ≥ 0.05
+temel_tarama_14,95,19200,0.09999,0.6808612434666759,0.185,0.17568014058426784,+ ζ_DR ≥ 0.05
+temel_tarama_14,96,19400,nan,0.6808612434666759,0.26,0.15982635794783678,+ ζ_DR ≥ 0.05
+temel_tarama_14,97,19600,nan,0.6808612434666759,0.235,0.17225956089707337,+ ζ_DR ≥ 0.05
+temel_tarama_14,98,19800,nan,0.6808612434666759,0.16,0.163722779698273,+ ζ_DR ≥ 0.05
+temel_tarama_14,99,20000,nan,0.6808612434666759,0.18,0.15899894647274943,+ ζ_DR ≥ 0.05
+temel_tarama_14,100,20200,0.10094,0.6808612434666759,0.13,0.1578910603615488,+ ζ_DR ≥ 0.05
+temel_tarama_15,0,200,0.02051,0.5265351291713848,0.01,0.12381459222855462,"+ HD FPV, +13 g"
+temel_tarama_15,1,400,nan,0.5265351291713848,0.0,nan,"+ HD FPV, +13 g"
+temel_tarama_15,2,600,nan,0.5265351291713848,0.01,0.09831395366118167,"+ HD FPV, +13 g"
+temel_tarama_15,3,800,nan,0.5265351291713848,0.015,0.15821622553690304,"+ HD FPV, +13 g"
+temel_tarama_15,4,1000,nan,0.5265351291713848,0.03,0.20999606274589824,"+ HD FPV, +13 g"
+temel_tarama_15,5,1200,0.02397,0.5265351291713848,0.1,0.20720264057747034,"+ HD FPV, +13 g"
+temel_tarama_15,6,1400,nan,0.5265351291713848,0.17,0.21116319205674924,"+ HD FPV, +13 g"
+temel_tarama_15,7,1600,nan,0.5265351291713848,0.19,0.19921867017128161,"+ HD FPV, +13 g"
+temel_tarama_15,8,1800,nan,0.5265351291713848,0.24,0.20142903419643393,"+ HD FPV, +13 g"
+temel_tarama_15,9,2000,nan,0.5265351291713848,0.305,0.1953316337299072,"+ HD FPV, +13 g"
+temel_tarama_15,10,2200,0.03236,0.5265351291713848,0.26,0.20627160833628677,"+ HD FPV, +13 g"
+temel_tarama_15,11,2400,nan,0.5265351291713848,0.295,0.2037060425001482,"+ HD FPV, +13 g"
+temel_tarama_15,12,2600,nan,0.530031271767877,0.305,0.20569004215864722,"+ HD FPV, +13 g"
+temel_tarama_15,13,2800,nan,0.530031271767877,0.25,0.20414269297658133,"+ HD FPV, +13 g"
+temel_tarama_15,14,3000,nan,0.530031271767877,0.295,0.2045127238580188,"+ HD FPV, +13 g"
+temel_tarama_15,15,3200,0.03734,0.530031271767877,0.275,0.20335605660390874,"+ HD FPV, +13 g"
+temel_tarama_15,16,3400,nan,0.5403680362405963,0.335,0.20042921222735993,"+ HD FPV, +13 g"
+temel_tarama_15,17,3600,nan,0.5442627724201399,0.325,0.19944949408073506,"+ HD FPV, +13 g"
+temel_tarama_15,18,3800,nan,0.5442627724201399,0.245,0.19907718916594103,"+ HD FPV, +13 g"
+temel_tarama_15,19,4000,nan,0.5442627724201399,0.36,0.20121694625676909,"+ HD FPV, +13 g"
+temel_tarama_15,20,4200,0.0431,0.5442627724201399,0.25,0.20079455457183368,"+ HD FPV, +13 g"
+temel_tarama_15,21,4400,nan,0.5513655768302482,0.295,0.19987396124991053,"+ HD FPV, +13 g"
+temel_tarama_15,22,4600,nan,0.5823266691727401,0.28,0.19606606459789958,"+ HD FPV, +13 g"
+temel_tarama_15,23,4800,nan,0.5823266691727401,0.185,0.1950219800319978,"+ HD FPV, +13 g"
+temel_tarama_15,24,5000,nan,0.5823266691727401,0.275,0.1985920639725263,"+ HD FPV, +13 g"
+temel_tarama_15,25,5200,0.04856,0.5823266691727401,0.315,0.19934307906566393,"+ HD FPV, +13 g"
+temel_tarama_15,26,5400,nan,0.5823266691727401,0.29,0.19529452700833114,"+ HD FPV, +13 g"
+temel_tarama_15,27,5600,nan,0.5823266691727401,0.33,0.19463228464378912,"+ HD FPV, +13 g"
+temel_tarama_15,28,5800,nan,0.5823266691727401,0.335,0.19557631154385913,"+ HD FPV, +13 g"
+temel_tarama_15,29,6000,nan,0.5823266691727401,0.28,0.19410746316328947,"+ HD FPV, +13 g"
+temel_tarama_15,30,6200,0.05243,0.5823266691727401,0.285,0.1986926648123953,"+ HD FPV, +13 g"
+temel_tarama_15,31,6400,nan,0.5823266691727401,0.32,0.19372451235108218,"+ HD FPV, +13 g"
+temel_tarama_15,32,6600,nan,0.5823266691727401,0.285,0.19298425438583372,"+ HD FPV, +13 g"
+temel_tarama_15,33,6800,nan,0.5823266691727401,0.29,0.19439647983067396,"+ HD FPV, +13 g"
+temel_tarama_15,34,7000,nan,0.5823266691727401,0.29,0.19522418288530008,"+ HD FPV, +13 g"
+temel_tarama_15,35,7200,0.05523,0.5823266691727401,0.305,0.19732697450206307,"+ HD FPV, +13 g"
+temel_tarama_15,36,7400,nan,0.5823266691727401,0.295,0.1962539888115565,"+ HD FPV, +13 g"
+temel_tarama_15,37,7600,nan,0.5823266691727401,0.265,0.19853294135376512,"+ HD FPV, +13 g"
+temel_tarama_15,38,7800,nan,0.5823266691727401,0.185,0.19013844828832235,"+ HD FPV, +13 g"
+temel_tarama_15,39,8000,nan,0.5836909495993596,0.285,0.1931117741385911,"+ HD FPV, +13 g"
+temel_tarama_15,40,8200,0.0576,0.5836909495993596,0.26,0.1951358796459431,"+ HD FPV, +13 g"
+temel_tarama_15,41,8400,nan,0.5863693814371993,0.27,0.20155304573723695,"+ HD FPV, +13 g"
+temel_tarama_15,42,8600,nan,0.5863693814371993,0.265,0.19512722508927313,"+ HD FPV, +13 g"
+temel_tarama_15,43,8800,nan,0.5863693814371993,0.335,0.19648534635543127,"+ HD FPV, +13 g"
+temel_tarama_15,44,9000,nan,0.5863693814371993,0.26,0.1907462574368736,"+ HD FPV, +13 g"
+temel_tarama_15,45,9200,0.06154,0.5863693814371993,0.24,0.19031596129996958,"+ HD FPV, +13 g"
+temel_tarama_15,46,9400,nan,0.5863693814371993,0.34,0.1839311202877695,"+ HD FPV, +13 g"
+temel_tarama_15,47,9600,nan,0.6196447047023077,0.33,0.18538307021018463,"+ HD FPV, +13 g"
+temel_tarama_15,48,9800,nan,0.6196447047023077,0.255,0.18985779296027652,"+ HD FPV, +13 g"
+temel_tarama_15,49,10000,nan,0.6196447047023077,0.23,0.189945612294926,"+ HD FPV, +13 g"
+temel_tarama_15,50,10200,0.06556,0.6250147693973627,0.265,0.1862321831073197,"+ HD FPV, +13 g"
+temel_tarama_15,51,10400,nan,0.6250147693973627,0.265,0.1852212322111746,"+ HD FPV, +13 g"
+temel_tarama_15,52,10600,nan,0.6250147693973627,0.275,0.18863468210584236,"+ HD FPV, +13 g"
+temel_tarama_15,53,10800,nan,0.6250147693973627,0.26,0.17736931931716154,"+ HD FPV, +13 g"
+temel_tarama_15,54,11000,nan,0.6250147693973627,0.35,0.18383127073043395,"+ HD FPV, +13 g"
+temel_tarama_15,55,11200,0.06861,0.6250147693973627,0.345,0.18352888002815024,"+ HD FPV, +13 g"
+temel_tarama_15,56,11400,nan,0.6250147693973627,0.335,0.18212458876327917,"+ HD FPV, +13 g"
+temel_tarama_15,57,11600,nan,0.6250147693973627,0.3,0.1881900241901913,"+ HD FPV, +13 g"
+temel_tarama_15,58,11800,nan,0.6250147693973627,0.285,0.181474142327311,"+ HD FPV, +13 g"
+temel_tarama_15,59,12000,nan,0.6250147693973627,0.225,0.18207508946694445,"+ HD FPV, +13 g"
+temel_tarama_15,60,12200,0.06994,0.6250147693973627,0.235,0.18671980819838235,"+ HD FPV, +13 g"
+temel_tarama_15,61,12400,nan,0.6250147693973627,0.235,0.18546915666877567,"+ HD FPV, +13 g"
+temel_tarama_15,62,12600,nan,0.6250147693973627,0.2,0.18368927819388983,"+ HD FPV, +13 g"
+temel_tarama_15,63,12800,nan,0.6250147693973627,0.21,0.17691967001281553,"+ HD FPV, +13 g"
+temel_tarama_15,64,13000,nan,0.6250147693973627,0.265,0.18291843496752588,"+ HD FPV, +13 g"
+temel_tarama_15,65,13200,0.0715,0.6250147693973627,0.215,0.18372492424299594,"+ HD FPV, +13 g"
+temel_tarama_15,66,13400,nan,0.6440417945732781,0.25,0.18271023911854578,"+ HD FPV, +13 g"
+temel_tarama_15,67,13600,nan,0.6440417945732781,0.27,0.18386653770945466,"+ HD FPV, +13 g"
+temel_tarama_15,68,13800,nan,0.6440417945732781,0.28,0.18355127368327623,"+ HD FPV, +13 g"
+temel_tarama_15,69,14000,nan,0.6440417945732781,0.18,0.1853339903191676,"+ HD FPV, +13 g"
+temel_tarama_15,70,14200,0.07382,0.6440417945732781,0.275,0.18248073938237527,"+ HD FPV, +13 g"
+temel_tarama_15,71,14400,nan,0.6440417945732781,0.295,0.18890902461498538,"+ HD FPV, +13 g"
+temel_tarama_15,72,14600,nan,0.6440417945732781,0.22,0.18885046554496882,"+ HD FPV, +13 g"
+temel_tarama_15,73,14800,nan,0.6440417945732781,0.29,0.17392410556187846,"+ HD FPV, +13 g"
+temel_tarama_15,74,15000,nan,0.6440417945732781,0.295,0.18357477444965728,"+ HD FPV, +13 g"
+temel_tarama_15,75,15200,0.0787,0.6440417945732781,0.27,0.18773991428079648,"+ HD FPV, +13 g"
+temel_tarama_15,76,15400,nan,0.6440417945732781,0.245,0.18155967700939094,"+ HD FPV, +13 g"
+temel_tarama_15,77,15600,nan,0.6440417945732781,0.215,0.19081515673661964,"+ HD FPV, +13 g"
+temel_tarama_15,78,15800,nan,0.6440417945732781,0.24,0.182411757527641,"+ HD FPV, +13 g"
+temel_tarama_15,79,16000,nan,0.6440417945732781,0.24,0.17967694263189782,"+ HD FPV, +13 g"
+temel_tarama_15,80,16200,0.08085,0.6440417945732781,0.205,0.1816636321165038,"+ HD FPV, +13 g"
+temel_tarama_15,81,16400,nan,0.6440417945732781,0.245,0.1903828106510232,"+ HD FPV, +13 g"
+temel_tarama_15,82,16600,nan,0.6440417945732781,0.25,0.18558227292148444,"+ HD FPV, +13 g"
+temel_tarama_15,83,16800,nan,0.6440417945732781,0.15,0.18074599249915932,"+ HD FPV, +13 g"
+temel_tarama_15,84,17000,nan,0.6440417945732781,0.295,0.1879433048499156,"+ HD FPV, +13 g"
+temel_tarama_15,85,17200,0.08184,0.6440417945732781,0.22,0.18352371534803705,"+ HD FPV, +13 g"
+temel_tarama_15,86,17400,nan,0.6440417945732781,0.15,0.17638405612424005,"+ HD FPV, +13 g"
+temel_tarama_15,87,17600,nan,0.6440417945732781,0.15,0.1906024252770623,"+ HD FPV, +13 g"
+temel_tarama_15,88,17800,nan,0.6440417945732781,0.245,0.18262521272889592,"+ HD FPV, +13 g"
+temel_tarama_15,89,18000,nan,0.6440417945732781,0.21,0.18856974644948354,"+ HD FPV, +13 g"
+temel_tarama_15,90,18200,0.08233,0.6440417945732781,0.205,0.18220696115281104,"+ HD FPV, +13 g"
+temel_tarama_15,91,18400,nan,0.6440417945732781,0.195,0.1780272000894169,"+ HD FPV, +13 g"
+temel_tarama_15,92,18600,nan,0.6440417945732781,0.255,0.18713500465138075,"+ HD FPV, +13 g"
+temel_tarama_15,93,18800,nan,0.6440417945732781,0.23,0.1895373998454463,"+ HD FPV, +13 g"
+temel_tarama_15,94,19000,nan,0.6440417945732781,0.19,0.18200377214682928,"+ HD FPV, +13 g"
+temel_tarama_15,95,19200,0.08414,0.6440417945732781,0.17,0.1882274833310203,"+ HD FPV, +13 g"
+temel_tarama_15,96,19400,nan,0.6440417945732781,0.175,0.18507556895247987,"+ HD FPV, +13 g"
+temel_tarama_15,97,19600,nan,0.6440417945732781,0.2,0.1857774022486627,"+ HD FPV, +13 g"
+temel_tarama_15,98,19800,nan,0.6440417945732781,0.24,0.18091919249938784,"+ HD FPV, +13 g"
+temel_tarama_15,99,20000,nan,0.6440417945732781,0.195,0.1748627077522191,"+ HD FPV, +13 g"
+temel_tarama_15,100,20200,0.087,0.6440417945732781,0.235,0.17839730065232381,"+ HD FPV, +13 g"
+temel_tarama_15,101,20400,nan,0.6440417945732781,0.16,0.16898801653797682,"+ HD FPV, +13 g"
+temel_tarama_15,102,20600,nan,0.646732201581541,0.205,0.17447308374485568,"+ HD FPV, +13 g"
+temel_tarama_15,103,20800,nan,0.646732201581541,0.195,0.17743114500241283,"+ HD FPV, +13 g"
+temel_tarama_15,104,21000,nan,0.646732201581541,0.205,0.1791972511880894,"+ HD FPV, +13 g"
+temel_tarama_15,105,21200,0.08744,0.646732201581541,0.225,0.17698257600894676,"+ HD FPV, +13 g"
+temel_tarama_15,106,21400,nan,0.6469554565699402,0.175,0.18510523662898656,"+ HD FPV, +13 g"
+temel_tarama_15,107,21600,nan,0.6469554565699402,0.18,0.17824794414060932,"+ HD FPV, +13 g"
+temel_tarama_15,108,21800,nan,0.6469554565699402,0.16,0.18651212992878938,"+ HD FPV, +13 g"
+temel_tarama_15,109,22000,nan,0.6469554565699402,0.215,0.17606150448212102,"+ HD FPV, +13 g"
+temel_tarama_15,110,22200,0.08835,0.6469554565699402,0.235,0.17534495112667406,"+ HD FPV, +13 g"
+temel_tarama_15,111,22400,nan,0.6469554565699402,0.165,0.18717421519362915,"+ HD FPV, +13 g"
+temel_tarama_15,112,22600,nan,0.6477004133657994,0.225,0.1663431917121332,"+ HD FPV, +13 g"
+temel_tarama_15,113,22800,nan,0.6477004133657994,0.18,0.1643570039638378,"+ HD FPV, +13 g"
+temel_tarama_15,114,23000,nan,0.6490000397978978,0.215,0.19479035655504526,"+ HD FPV, +13 g"
+temel_tarama_15,115,23200,0.09042,0.6490000397978978,0.175,0.17917730847051713,"+ HD FPV, +13 g"
+temel_tarama_15,116,23400,nan,0.6490000397978978,0.21,0.17696294146174602,"+ HD FPV, +13 g"
+temel_tarama_15,117,23600,nan,0.6490000397978978,0.18,0.17853136957243318,"+ HD FPV, +13 g"
+temel_tarama_15,118,23800,nan,0.6490000397978978,0.18,0.19530496747928092,"+ HD FPV, +13 g"
+temel_tarama_15,119,24000,nan,0.6490000397978978,0.185,0.17199705504315357,"+ HD FPV, +13 g"
+temel_tarama_15,120,24200,0.09152,0.6490000397978978,0.235,0.1795830834394016,"+ HD FPV, +13 g"
+temel_tarama_15,121,24400,nan,0.6490000397978978,0.165,0.1827734167172668,"+ HD FPV, +13 g"
+temel_tarama_15,122,24600,nan,0.6490000397978978,0.175,0.17922020524334373,"+ HD FPV, +13 g"
+temel_tarama_15,123,24800,nan,0.6490000397978978,0.2,0.18579782718264193,"+ HD FPV, +13 g"
+temel_tarama_15,124,25000,nan,0.6490000397978978,0.11,0.17153344008951965,"+ HD FPV, +13 g"
+temel_tarama_15,125,25200,0.09255,0.6490000397978978,0.195,0.181425750619933,"+ HD FPV, +13 g"
+temel_tarama_15,126,25400,nan,0.6490000397978978,0.15,0.17888408882864448,"+ HD FPV, +13 g"
+temel_tarama_15,127,25600,nan,0.6490000397978978,0.14,0.17264549258118425,"+ HD FPV, +13 g"
+temel_tarama_15,128,25800,nan,0.6490000397978978,0.175,0.18133023308489146,"+ HD FPV, +13 g"
+temel_tarama_15,129,26000,nan,0.6493795790838023,0.165,0.18564522036313155,"+ HD FPV, +13 g"
+temel_tarama_15,130,26200,0.09522,0.6571432065555203,0.21,0.1797657295405057,"+ HD FPV, +13 g"
+temel_tarama_15,131,26400,nan,0.6571432065555203,0.205,0.18424706619277223,"+ HD FPV, +13 g"
+temel_tarama_15,132,26600,nan,0.6571432065555203,0.21,0.18538737219262605,"+ HD FPV, +13 g"
+temel_tarama_15,133,26800,nan,0.6571432065555203,0.21,0.17126259327092316,"+ HD FPV, +13 g"
+temel_tarama_15,134,27000,nan,0.6571432065555203,0.185,0.17739544953094957,"+ HD FPV, +13 g"
+temel_tarama_15,135,27200,0.09691,0.6601910678782917,0.14,0.16975539529878958,"+ HD FPV, +13 g"
+temel_tarama_15,136,27400,nan,0.6601910678782917,0.19,0.16697206839665582,"+ HD FPV, +13 g"
+temel_tarama_15,137,27600,nan,0.6601910678782917,0.185,0.18130394895368118,"+ HD FPV, +13 g"
+temel_tarama_15,138,27800,nan,0.6601910678782917,0.185,0.18438169224433004,"+ HD FPV, +13 g"
+temel_tarama_15,139,28000,nan,0.6601910678782917,0.1,0.1800119222940236,"+ HD FPV, +13 g"
+temel_tarama_15,140,28200,0.09764,0.6601910678782917,0.135,0.19227931791267452,"+ HD FPV, +13 g"
+temel_tarama_15,141,28400,nan,0.6601910678782917,0.175,0.1876248500297577,"+ HD FPV, +13 g"
+temel_tarama_15,142,28600,nan,0.6647673670415415,0.14,0.17252396898769717,"+ HD FPV, +13 g"
+temel_tarama_15,143,28800,nan,0.6647673670415415,0.185,0.18558118553885658,"+ HD FPV, +13 g"
+temel_tarama_15,144,29000,nan,0.6647673670415415,0.225,0.19243730777398863,"+ HD FPV, +13 g"
+temel_tarama_15,145,29200,0.099,0.6647673670415415,0.245,0.18869656957145028,"+ HD FPV, +13 g"
+temel_tarama_15,146,29400,nan,0.6647673670415415,0.1,0.1744508749936445,"+ HD FPV, +13 g"
+temel_tarama_15,147,29600,nan,0.6647673670415415,0.17,0.18758032139008093,"+ HD FPV, +13 g"
+temel_tarama_15,148,29800,nan,0.6647673670415415,0.15,0.20009810124384472,"+ HD FPV, +13 g"
+temel_tarama_15,149,30000,nan,0.6647673670415415,0.155,0.18522153484666584,"+ HD FPV, +13 g"
+temel_tarama_15,150,30200,0.09916,0.6647673670415415,0.135,0.1829183993150593,"+ HD FPV, +13 g"
+temel_tarama_15,151,30400,nan,0.6647673670415415,0.16,0.17723926057754566,"+ HD FPV, +13 g"
+temel_tarama_15,152,30600,nan,0.6647673670415415,0.155,0.1806460855867607,"+ HD FPV, +13 g"
+temel_tarama_15,153,30800,nan,0.6647673670415415,0.095,0.18318050137764333,"+ HD FPV, +13 g"
+temel_tarama_15,154,31000,nan,0.6647673670415415,0.14,0.1831363190998183,"+ HD FPV, +13 g"
+temel_tarama_15,155,31200,0.10003,0.6647673670415415,0.13,0.18464348325944546,"+ HD FPV, +13 g"
+temel_tarama_15,156,31400,nan,0.6668549685238304,0.19,0.1726585806779793,"+ HD FPV, +13 g"
+temel_tarama_15,157,31600,nan,0.6668549685238304,0.125,0.17054288487399874,"+ HD FPV, +13 g"
+temel_tarama_15,158,31800,nan,0.6668549685238304,0.175,0.17665051605633494,"+ HD FPV, +13 g"
+temel_tarama_15,159,32000,nan,0.6668549685238304,0.17,0.16620121202631158,"+ HD FPV, +13 g"
+temel_tarama_15,160,32200,0.10083,0.6668549685238304,0.14,0.17549018961592872,"+ HD FPV, +13 g"
+temel_tarama_15,161,32400,nan,0.6668549685238304,0.145,0.18320650289566656,"+ HD FPV, +13 g"
+temel_tarama_15,162,32600,nan,0.6686613620178983,0.14,0.18723705435930577,"+ HD FPV, +13 g"
+temel_tarama_15,163,32800,nan,0.6686613620178983,0.175,0.17181254335394683,"+ HD FPV, +13 g"
+temel_tarama_15,164,33000,nan,0.6686613620178983,0.175,0.1898743740323026,"+ HD FPV, +13 g"
+temel_tarama_15,165,33200,0.1011,0.6686613620178983,0.18,0.18246969151050488,"+ HD FPV, +13 g"
+temel_tarama_15,166,33400,nan,0.6686613620178983,0.21,0.18486452813195692,"+ HD FPV, +13 g"
+temel_tarama_15,167,33600,nan,0.6686613620178983,0.16,0.18510292286204066,"+ HD FPV, +13 g"
+temel_tarama_15,168,33800,nan,0.6735585920040024,0.165,0.17908059876667107,"+ HD FPV, +13 g"
+temel_tarama_15,169,34000,nan,0.6735585920040024,0.185,0.18236698544566668,"+ HD FPV, +13 g"
+temel_tarama_15,170,34200,0.10231,0.6735585920040024,0.16,0.18574228363192358,"+ HD FPV, +13 g"
+temel_tarama_15,171,34400,nan,0.6735585920040024,0.09,0.18257985527265497,"+ HD FPV, +13 g"
+temel_tarama_15,172,34600,nan,0.6735585920040024,0.165,0.18121397253499966,"+ HD FPV, +13 g"
+temel_tarama_15,173,34800,nan,0.6735585920040024,0.15,0.17811664752599968,"+ HD FPV, +13 g"
+temel_tarama_15,174,35000,nan,0.6735585920040024,0.14,0.18930213523842138,"+ HD FPV, +13 g"
+temel_tarama_15,175,35200,0.10305,0.6735585920040024,0.14,0.1819611963049487,"+ HD FPV, +13 g"
+temel_tarama_15,176,35400,nan,0.6735585920040024,0.165,0.18837740154551333,"+ HD FPV, +13 g"
+temel_tarama_15,177,35600,nan,0.6735585920040024,0.13,0.18643432740897173,"+ HD FPV, +13 g"
+temel_tarama_15,178,35800,nan,0.6735585920040024,0.145,0.17773302949101868,"+ HD FPV, +13 g"
+temel_tarama_15,179,36000,nan,0.6735585920040024,0.095,0.17767676996855433,"+ HD FPV, +13 g"
+temel_tarama_15,180,36200,0.1034,0.6735585920040024,0.145,0.17330420291370568,"+ HD FPV, +13 g"
+temel_tarama_15,181,36400,nan,0.6735585920040024,0.145,0.19032768480166143,"+ HD FPV, +13 g"
+temel_tarama_15,182,36600,nan,0.6735585920040024,0.17,0.18567987341475317,"+ HD FPV, +13 g"
+temel_tarama_15,183,36800,nan,0.6735585920040024,0.215,0.17888879189474904,"+ HD FPV, +13 g"
+temel_tarama_15,184,37000,nan,0.6735585920040024,0.135,0.18695312232261552,"+ HD FPV, +13 g"
+temel_tarama_15,185,37200,0.104,0.6735585920040024,0.16,0.19266134012074518,"+ HD FPV, +13 g"
+temel_tarama_15,186,37400,nan,0.6735585920040024,0.155,0.17839211538191427,"+ HD FPV, +13 g"
+temel_tarama_15,187,37600,nan,0.6735585920040024,0.155,0.18718913408785434,"+ HD FPV, +13 g"
+temel_tarama_15,188,37800,nan,0.6739715334164229,0.17,0.17670987272213748,"+ HD FPV, +13 g"
+temel_tarama_15,189,38000,nan,0.6739715334164229,0.17,0.1820336335298526,"+ HD FPV, +13 g"
+temel_tarama_15,190,38200,0.10454,0.6739715334164229,0.14,0.17524624370464648,"+ HD FPV, +13 g"
+temel_tarama_15,191,38400,nan,0.6739715334164229,0.13,0.18739476461865995,"+ HD FPV, +13 g"
+temel_tarama_15,192,38600,nan,0.6739715334164229,0.125,0.17369823732413,"+ HD FPV, +13 g"
+temel_tarama_15,193,38800,nan,0.6739715334164229,0.12,0.1714123991024545,"+ HD FPV, +13 g"
+temel_tarama_15,194,39000,nan,0.6739715334164229,0.165,0.1735251218888088,"+ HD FPV, +13 g"
+temel_tarama_15,195,39200,0.10496,0.6739715334164229,0.185,0.18291894378095847,"+ HD FPV, +13 g"
+temel_tarama_15,196,39400,nan,0.6750664076589487,0.13,0.18049751703291614,"+ HD FPV, +13 g"
+temel_tarama_15,197,39600,nan,0.6750664076589487,0.105,0.18575881764510374,"+ HD FPV, +13 g"
+temel_tarama_15,198,39800,nan,0.6750664076589487,0.155,0.1719495343683531,"+ HD FPV, +13 g"
+temel_tarama_15,199,40200,nan,0.6750664076589487,0.175,0.18595715676801827,"+ HD FPV, +13 g"
+temel_tarama_15,200,40400,0.10558,0.6750664076589487,0.13,0.16195092590343044,"+ HD FPV, +13 g"

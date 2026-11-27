@@ -668,3 +668,25 @@ Mutlak değerler AVL'den sapar; yalnız varyantların birbirine göre farkı yor
 - Genel PI'da modül çaprazlama dışındaki bütün farklar ±%3.3 içinde (tohum std ~%2–4).
 - 15 karşılaştırma için çoklu sınama düzeltmesiyle yalnız çaprazlama operatörü kesin; diğerleri 5 tohumla
   ayırt edilemiyor. Sonuç: GA, çaprazlama dışındaki ayarlara karşı dayanıklı (robust); mevcut ayarlar makul.
+
+## Düzeltme: Chupito'nun kök profili NACA 23018 değil, simetrik NACA 0009 (27 Kasım)
+Kullanıcı düzeltmesi: Chupito'nun kanat kökü simetrik bir profil; NACA 23018 tanımı (3 Kasım, merkez_profil_tara:
+"gövde yüksekliğine en yakın kalınlık") yanlıştı. Chupito'nun iç hacmi kanatta değil ayrı gövdesinde.
+- `avl_ucan_kanat.KESIT_CHUPITO` kök → naca0009 (2 Kasım'daki ilk modeldeki simetrik merkez). `coord_seligFmt/naca0009.dat`
+  eklendi (UIUC tabanında yoktu; XFOIL'in kendi NACA 0009'u, polarlar da ondan). Model dosyası değiştiği için önbellek
+  imzası değişti: sonraki koşular yeni önbellekle başlar (tasarım değerleri değişmez, kütle ve boy sınırı köke bağlı değil).
+- Chupito referansı (GA çözünürlüğü): 137.1 dk / 126.7 km / V_s 11.91 / R_min 15.33 → 138.0 / 128.5 / 11.89 / 15.29
+  (L/D 12.6 → 12.8, C_lβ −0.019 → −0.017). Eski dosya `chupito_ref_kuyruklu_naca23018.json` olarak saklandı.
+- İnce kökle Chupito modelin hacim ölçütünün altında (%62) ve HD FPV burnuna sığmıyor; bu kısıtlar GA tasarımları
+  içindir, Chupito yalnız referans.
+- Bütün koşularda HV ~%4, en iyi genel PI ~0.007 düşüyor, sıralama aynı: tt10 0.118→0.114 / 0.701→0.694; tt11
+  0.119→0.115 / 0.700→0.692; tt12 0.132→0.127 / 0.719→0.711; tt13 0.136→0.131 / 0.721→0.713; tt14 0.105→0.101 /
+  0.688→0.681; tt15 0.110→0.106 / 0.682→0.675; tt16 0.099→0.095 / 0.666→0.659. Bu dosyadaki önceki HV/PI sayıları
+  eski referansla.
+- `pareto_chupito.py`: Chupito artık gen kodlaması (kök kütüphanesinde 0009 yok, naca23018'le kodlanıyordu) ve
+  önbellek üstünden değil, kendi köküyle değerlendiriliyor. HD FPV'li Chupito 131.5 → 132.7 dk, 125.2 → 126.9 km;
+  Chupito'ya baskın cephe tasarımı tt15 72 → 67/133, tt16 52 → 49/148; tt16 genel lider Chupito'ya göre süre +%21,
+  menzil +%13. Madde 4 tabloları, vekil karşılaştırması (HV 0.075/0.090/0.110 → 0.072/0.087/0.106) ve madde 2a
+  tabloları yeniden üretildi; madde 2b vekil koşuları eski referansla (varyant oranları değişmez).
+- `ga.chupito_genleri` (chupito=True tohum bireyi) en yakın kalın kökle (naca23018) kodlanmaya devam ediyor; Chupito'nun
+  tanımı değil, yalnız başlangıç nüfusu için bir tohum.

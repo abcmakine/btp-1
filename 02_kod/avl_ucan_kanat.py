@@ -34,7 +34,8 @@ ELEVON_PAY = 0.05                  # elevon, kırılmadan ve uç başından dı�
 SM_HEDEF = 0.08                    # statik marj (MAC oranı)
 HACIM_ORAN = 0.85                  # iç hacim kısıtı: merkez hacmi ve kök kalınlığı Chupito gövdesinin en az bu oranı
 UK_DIR = "uk"                      # karışık profil dosyaları (AVL klasörüne göre)
-KESIT_CHUPITO = {"profil": ["naca23018", "mh60", "mh60", "mh60"],  # kök: kalın merkez kesit (merkez_profil_tara)
+KESIT_CHUPITO = {"profil": ["naca0009", "mh60", "mh60", "mh60"],   # kök: simetrik NACA 0009 (Chupito'nun kanat kökü; gövde
+                 # ayrı: Chupito'nun iç hacmi kanatta değil gövdede, hacim kısıtı ona uygulanmaz). 27.11: naca23018 düzeltildi
                  "burulma": [0.0, 0.0, 0.0, 0.0], "dihedral": [0.0, 0.0, 3.0],
                  "winglet": {"h": 0.0, "egim": 0.0, "ok": 30.0, "lam": 0.6, "toe": 0.0, "k": 1.0},
                  "kuyruk": {"ust": {"h": 114.0, "c": 0.25, "lam": 0.6, "ok": 30.0},

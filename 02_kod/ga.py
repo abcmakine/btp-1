@@ -110,6 +110,8 @@ def chupito_genleri():
          **{f"u_{k}": a for k, a in zip(KUYRUK_ADLAR, (114, 0.25, 0.6, 30))},     # Chupito: üst ~114 mm,
          **{f"a_{k}": a for k, a in zip(KUYRUK_ADLAR, (47, 0.25, 0.6, 30))}}      # alt ~47 mm kuyruk
     x = np.array([v[k] for k, _ in SUREKLI], float)
+    # kök kütüphanesi %12+ profillerden oluşur; Chupito'nun simetrik NACA 0009 kökü orada yok: tohum bireyi en yakın
+    # kalın kök (naca23018) ile kodlanır. Bu, Chupito'nun tanımı değil (Chupito: avl_ucan_kanat.KESIT_CHUPITO).
     z = np.array([MERKEZ.index("naca23018"), KANAT.index("mh60"), KANAT.index("mh60"), KANAT.index("mh60")])
     return np.clip(x, LO, HI), z
 
