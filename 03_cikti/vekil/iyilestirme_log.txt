@@ -1,0 +1,31 @@
+60 tasarım AVL ile değerlendirildi, 257 s
+kayıt: C:\Users\celeb\Desktop\btp1\03_cikti\ga\deneyler\vekil_ga\vekil_tt15\vekil_tt15_avl_dogrulama.csv
+{'tur': 0, 'koşu': 'vekil_tt15', 'doğrulanan': 60, 'AVL hesaplanan': 12, 'AVL geçerli': 0, 't_dk ort. mutlak % hata': 2.62, 'menzil_km ort. mutlak % hata': 1.89, 'Vs ort. mutlak % hata': 1.92, 'Rmin ort. mutlak % hata': 4.05, "AVL'li geçerli vekil tasarımlarının HV'si": 0.0, 'tt15 100. nesil HV': 0.09043, 'birleşik HV': 0.09043, "en uzun süre (AVL'de geçerli)": nan, "en küçük V_s (AVL'de geçerli)": nan, 'başlıca eleme nedenleri': 'gövde h/w > 0.9 55; CG: CG çok geride (SM düşük) 48; iç hacim < %85 12; dutch roll ζ < 0.05 11', 'model': 'model_tt15.joblib', 'süre (s)': 364}
+tur 1: yeniden eğitim, 36359 satır (60 ek tasarım × 3)
+  ağ 1/3: regresyon 139 dönem, sınıflandırıcı 41 dönem, 370 s
+  ağ 2/3: regresyon 135 dönem, sınıflandırıcı 55 dönem, 778 s
+  ağ 3/3: regresyon 200 dönem, sınıflandırıcı 55 dönem, 890 s
+60 tasarım AVL ile değerlendirildi, 904 s
+kayıt: C:\Users\celeb\Desktop\btp1\03_cikti\ga\deneyler\vekil_ga\vekil_tt15_i1\vekil_tt15_i1_avl_dogrulama.csv
+{'tur': 1, 'koşu': 'vekil_tt15_i1', 'doğrulanan': 60, 'AVL hesaplanan': 47, 'AVL geçerli': 28, 't_dk ort. mutlak % hata': 2.09, 'menzil_km ort. mutlak % hata': 1.44, 'Vs ort. mutlak % hata': 7.05, 'Rmin ort. mutlak % hata': 14.07, "AVL'li geçerli vekil tasarımlarının HV'si": 0.05211, 'tt15 100. nesil HV': 0.09043, 'birleşik HV': 0.09043, "en uzun süre (AVL'de geçerli)": 156.9, "en küçük V_s (AVL'de geçerli)": 10.45, 'başlıca eleme nedenleri': 'C_lβ ≥ 0 10; iç hacim < %85 9; CG: CG çok geride (SM düşük) 5; AVL tarama 5', 'model': 'model_tt15_i1.joblib', 'süre (s)': 1397}
+tur 2: yeniden eğitim, 36541 satır (120 ek tasarım × 3)
+  ağ 1/3: regresyon 170 dönem, sınıflandırıcı 64 dönem, 776 s
+  ağ 2/3: regresyon 126 dönem, sınıflandırıcı 36 dönem, 359 s
+  ağ 3/3: regresyon 136 dönem, sınıflandırıcı 46 dönem, 559 s
+60 tasarım AVL ile değerlendirildi, 155 s
+kayıt: C:\Users\celeb\Desktop\btp1\03_cikti\ga\deneyler\vekil_ga\vekil_tt15_i2\vekil_tt15_i2_avl_dogrulama.csv
+{'tur': 2, 'koşu': 'vekil_tt15_i2', 'doğrulanan': 60, 'AVL hesaplanan': 0, 'AVL geçerli': 0, 't_dk ort. mutlak % hata': '', 'menzil_km ort. mutlak % hata': '', 'Vs ort. mutlak % hata': '', 'Rmin ort. mutlak % hata': '', "AVL'li geçerli vekil tasarımlarının HV'si": 0.0, 'tt15 100. nesil HV': 0.09043, 'birleşik HV': 0.09043, "en uzun süre (AVL'de geçerli)": nan, "en küçük V_s (AVL'de geçerli)": nan, 'başlıca eleme nedenleri': 'CG: CG çok geride (SM düşük) 60; gövde h/w > 0.9 33', 'model': 'model_tt15_i2.joblib', 'süre (s)': 547}
+tur 3: yeniden eğitim, 36717 satır (180 ek tasarım × 3)
+  ağ 1/3: regresyon 142 dönem, sınıflandırıcı 72 dönem, 658 s
+  ağ 2/3: regresyon 101 dönem, sınıflandırıcı 68 dönem, 346 s
+  ağ 3/3: regresyon 137 dönem, sınıflandırıcı 64 dönem, 726 s
+60 tasarım AVL ile değerlendirildi, 600 s
+kayıt: C:\Users\celeb\Desktop\btp1\03_cikti\ga\deneyler\vekil_ga\vekil_tt15_i3\vekil_tt15_i3_avl_dogrulama.csv
+{'tur': 3, 'koşu': 'vekil_tt15_i3', 'doğrulanan': 60, 'AVL hesaplanan': 56, 'AVL geçerli': 17, 't_dk ort. mutlak % hata': 1.92, 'menzil_km ort. mutlak % hata': 1.14, 'Vs ort. mutlak % hata': 2.43, 'Rmin ort. mutlak % hata': 5.47, "AVL'li geçerli vekil tasarımlarının HV'si": 0.07504, 'tt15 100. nesil HV': 0.09043, 'birleşik HV': 0.09046, "en uzun süre (AVL'de geçerli)": 161.1, "en küçük V_s (AVL'de geçerli)": 9.49, 'başlıca eleme nedenleri': 'iç hacim < %85 24; C_lβ ≥ 0 18; gövde h/w > 0.9 7; dutch roll ζ < 0.05 3', 'model': 'model_tt15_i3.joblib', 'süre (s)': 1064}
+tur 4: yeniden eğitim, 36901 satır (240 ek tasarım × 3)
+  ağ 1/3: regresyon 113 dönem, sınıflandırıcı 82 dönem, 584 s
+  ağ 2/3: regresyon 143 dönem, sınıflandırıcı 40 dönem, 934 s
+  ağ 3/3: regresyon 182 dönem, sınıflandırıcı 57 dönem, 983 s
+60 tasarım AVL ile değerlendirildi, 226 s
+kayıt: C:\Users\celeb\Desktop\btp1\03_cikti\ga\deneyler\vekil_ga\vekil_tt15_i4\vekil_tt15_i4_avl_dogrulama.csv
+{'tur': 4, 'koşu': 'vekil_tt15_i4', 'doğrulanan': 60, 'AVL hesaplanan': 6, 'AVL geçerli': 3, 't_dk ort. mutlak % hata': 2.13, 'menzil_km ort. mutlak % hata': 0.48, 'Vs ort. mutlak % hata': 1.78, 'Rmin ort. mutlak % hata': 3.15, "AVL'li geçerli vekil tasarımlarının HV'si": 0.04742, 'tt15 100. nesil HV': 0.09043, 'birleşik HV': 0.09043, "en uzun süre (AVL'de geçerli)": 141.7, "en küçük V_s (AVL'de geçerli)": 10.34, 'başlıca eleme nedenleri': 'CG: CG çok geride (SM düşük) 54; gövde h/w > 0.9 5; dutch roll ζ < 0.05 2; C_nβ < 0.03 1', 'model': 'model_tt15_i4.joblib', 'süre (s)': 559}

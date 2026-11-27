@@ -1,0 +1,14 @@
+koşu,değişen ayar,nüfus,HV @1000,HV @2000,HV @5000,HV @10000,HV @20000,geçerli çocuk % (ilk 20 nesil),geçerli çocuk % (son 20 nesil),geçerli yayılım (5–15. nesil),son nesil,son HV,son genel PI
+temel_tarama_2,ε ≤ 0.1 (tt1: sınırsız ε),100,,,,,,7.7,7.7,0.025,5,0.007,0.415
+temel_tarama_3,+ çeşitlilik rezervi %30,100,0.0082,,,,,12.3,12.3,0.027,10,0.0135,0.45
+temel_tarama_4,"+ temizleme (nişte ≤ 15, σ 0.6)",100,0.0058,,,,,4.9,4.9,0.05,10,0.0224,0.524
+temel_tarama_6,"+ modül çaprazlama, SBX/mut. η 15/20 → 10, blok mut. %10, nişte ≤ 10",100,0.0177,0.0439,,,,19.6,29.6,0.193,24,0.0689,0.622
+temel_tarama_7,"nişte ≤ 5, σ 0.8, blok mut. %20 (tt6 g24'ten)",100,,,,,,nan,37.8,,41,0.095,0.66
+temel_tarama_8,"tt7 ayarları, 0'dan, tohum 37",100,0.0292,,,,,16.0,16.0,0.202,14,0.0413,0.569
+temel_tarama_9,"gevşetilmiş yerleşim (SM 0.04, enine batarya), tohum 53",100,0.0118,0.0518,,,,22.1,22.1,0.215,18,0.0518,0.621
+temel_tarama_10,"nüfus 100 → 200, tohum 61",200,,0.0196,0.0581,0.0937,0.1171,19.7,22.6,0.228,100,0.1182,0.701
+temel_tarama_11,"+ genişletilmiş kutu, kNN ön eleme, ε nabzı 0.046",200,0.0249,0.0388,0.0718,0.1085,0.1187,25.2,34.0,0.226,100,0.1191,0.7
+temel_tarama_12,+ CST v1 profilleri (algoritma aynı),200,0.0294,0.0356,0.0776,0.1075,0.1309,24.0,28.7,0.239,100,0.1317,0.719
+temel_tarama_13,"CST v2, h/w ≤ 0.9, alt kuyruksuz (kısıt kümesi değişti)",200,,0.0315,0.074,0.1138,0.1348,21.9,31.3,0.241,100,0.1356,0.721
+temel_tarama_14,+ ζ_DR ≥ 0.05,200,,0.0286,0.0655,0.0847,0.1041,18.4,22.3,0.216,100,0.1051,0.688
+temel_tarama_15,"+ HD FPV, +13 g",200,0.0218,0.0254,0.0452,0.0644,0.0876,20.3,15.2,0.204,200,0.1101,0.682

@@ -1,0 +1,46 @@
+ölçüt,değer
+vekil cephesinden doğrulanan tasarım,60
+AVL'de performansı hesaplanan,56
+AVL'de geçerli (tt15 kısıtları),17
+uçuş süresi (dk): ortalama hata (vekil − AVL),0.5406
+uçuş süresi (dk): ortalama mutlak hata,2.6251
+uçuş süresi (dk): ortalama mutlak % hata,1.92
+menzil (km): ortalama hata (vekil − AVL),0.6385
+menzil (km): ortalama mutlak hata,1.4377
+menzil (km): ortalama mutlak % hata,1.14
+V_s (m/s): ortalama hata (vekil − AVL),-0.2832
+V_s (m/s): ortalama mutlak hata,0.2893
+V_s (m/s): ortalama mutlak % hata,2.43
+R_min (m): ortalama hata (vekil − AVL),-0.8012
+R_min (m): ortalama mutlak hata,0.8282
+R_min (m): ortalama mutlak % hata,5.47
+SM: ortalama hata (vekil − AVL),0.0
+SM: ortalama mutlak hata,0.0029
+C_nβ: ortalama hata (vekil − AVL),-0.0052
+C_nβ: ortalama mutlak hata,0.0061
+C_lβ: ortalama hata (vekil − AVL),-0.0215
+C_lβ: ortalama mutlak hata,0.0236
+ζ_DR: ortalama hata (vekil − AVL),-0.0125
+ζ_DR: ortalama mutlak hata,0.014
+kütle: ortalama hata (vekil − AVL),-2.0076
+kütle: ortalama mutlak hata,6.6105
+L/D seyir: ortalama hata (vekil − AVL),0.0607
+L/D seyir: ortalama mutlak hata,0.1102
+AVL eleme nedeni: iç hacim < %85,24
+AVL eleme nedeni: C_lβ ≥ 0,18
+AVL eleme nedeni: gövde h/w > 0.9,7
+AVL eleme nedeni: dutch roll ζ < 0.05,3
+AVL eleme nedeni: geometri,3
+AVL eleme nedeni: C_lβ < -0.15 (aşırı yatış kararlılığı),2
+"tt15, 100. nesil (eşit bütçe): cephe HV",0.09043
+"tt15, 100. nesil (eşit bütçe): AVL'li vekil tasarımlarının HV'si",0.07504
+"tt15, 100. nesil (eşit bütçe): birleşik HV (tt15 + vekil)",0.09046
+"tt15, 100. nesil (eşit bütçe): vekil tasarımlarından tt15 cephesince baskılanan",14/17
+"tt15, 100. nesil (eşit bütçe): tt15 cephesinden vekil tasarımlarınca baskılanan",3/86
+"tt15, 100. nesil (eşit bütçe): vekil tasarımının tt15 cephesine uzaklığı, medyan (normalize)",0.0484
+"tt15, 200. nesil: cephe HV",0.11007
+"tt15, 200. nesil: AVL'li vekil tasarımlarının HV'si",0.07504
+"tt15, 200. nesil: birleşik HV (tt15 + vekil)",0.11007
+"tt15, 200. nesil: vekil tasarımlarından tt15 cephesince baskılanan",17/17
+"tt15, 200. nesil: tt15 cephesinden vekil tasarımlarınca baskılanan",0/142
+"tt15, 200. nesil: vekil tasarımının tt15 cephesine uzaklığı, medyan (normalize)",0.0916

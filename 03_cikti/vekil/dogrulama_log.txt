@@ -1,0 +1,2 @@
+60 tasarım AVL ile değerlendirildi, 316 s
+kayıt: C:\Users\celeb\Desktop\btp1\03_cikti\ga\deneyler\vekil_ga\vekil_tt15\vekil_tt15_avl_dogrulama.csv

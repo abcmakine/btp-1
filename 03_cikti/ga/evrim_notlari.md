@@ -510,3 +510,107 @@ Eklenen kısıtlar (ga.py, önbelleğe dokunmadan değerlendirme sonrası; varsa
 tt15 200. nesil nüfusu SM ≥ 0.05 + C_lβ ≤ −0.015 + firar oku ≤ 45° ile yeniden değerlendirildi: **0/200 geçerli**
 (SM düşük 135, firar oku 130, C_lβ payı 13). 30°/45°/60° ve −0.01/−0.015/−0.02 eşiklerinin hiçbirinde süre lideri ailesinden
 geçen yok. Nüfus iki kısıtta da yanlış ailede yoğunlaştığı için tt15'ten dal yerine sıfırdan koşu (tt16) daha temiz.
+
+## Danışman geri bildirimi (sunum 14.11.2026) — dört madde (26–27 Kasım)
+
+Hocanın maddeleri: (1) dosya/figür/tablo düzeni, (2) etkili algoritma parametrelerinin etkisi, (3) ANN/DNN gibi başka
+bir yöntemle tutarlı sonuç alınabilir mi, (4) Pareto eğrilerinin önerdiği geometriler ile Chupito arasındaki fark,
+özellikle fiziksel çıktılar bağlamında.
+
+### Madde 1 — klasör düzeni
+- `03_cikti/ga/kosular/<koşu>/` (csv, durum, log, son nüfus, sıra, `yedek/`, `izleme/`, `dinamik.txt`),
+  `deneyler/deney1/<dal>/`, `deneyler/govde_bicimi/<dal>/`, `deneyler/vekil_ga/`, `deneyler/vekil_parametre/`,
+  `iptal/` (tt5, tt10_hatali_66, tt15_dal); `03_cikti/figurler/` (ga, geometri, rapor, pareto_<koşu>, vekil,
+  parametre_etkisi), `03_cikti/tablolar/` (bütün sonuç tabloları), `03_cikti/vekil/` (ANN modelleri ve günlükler).
+- Taşıma `02_kod/klasor_duzenle.py` ile (izlenen dosyalar `git mv`); eşleme `03_cikti/tablolar/tasima_esleme.csv`.
+  Bu dosyadaki eski bölümlerde geçen `izleme_<koşu>/…` yolları artık `kosular/<koşu>/izleme/…`.
+- Okuyan betikler (`ga_izle`, `nesil_raporu`, `uygun_bolge`, `ga_dogrula`, `kuyruksuz_test`) `02_kod/yollar.py` ile
+  hem yeni hem eski düz düzeni bulur. tt16 (çalışan koşu) ve `onbellek/` taşınmadı.
+- AÇIK İŞ (tt16 bitince): `ga.py` hâlâ düz yola yazıyor ve ön eleme kaynaklarını (`ON_KAYNAK`: tt10, tt11, deney1)
+  düz yoldan okuyor. tt16 `--devam` ile yeniden başlarsa bu kaynaklar kaybolmasın diye eski yerlerde sabit bağlar
+  (hardlink, .gitignore'da) duruyor. tt16 bitince: `ga.py` yolları `yollar.py`'ye geçirilecek, tt16 taşınacak,
+  sabit bağlar silinecek, `evaluation_log_viewer.py` `yollar.kosular()` ile bütün koşuları listeleyecek.
+
+### Madde 4 — Pareto cephesi, önerilen geometriler ve Chupito (tt15, 200 nesil)
+Betik `02_kod/pareto_chupito.py`; figürler `03_cikti/figurler/pareto_temel_tarama_15/` (izdusumler, planformlar,
+cephe_fiziksel), tablolar `03_cikti/tablolar/pareto_temel_tarama_15_{secilen,cephe}.csv`. Chupito aynı modelle ve aynı
+ekipmanla (HD FPV, +13 g) değerlendirildi. 8124 geçerli tasarımın 4B cephesi 133 tasarım; bunların 72'si Chupito'ya
+dört amaçta birden baskın.
+
+| | Chupito | süre lideri | irtifa lideri | genel lider = diz | dönüş lideri |
+|---|---|---|---|---|---|
+| S (m²) / AR | 0.152 / 4.1 | 0.109 / 5.7 | 0.145 / 4.3 | 0.135 / 4.6 | 0.200 / 3.1 |
+| kütle (g) / W/S (g/dm²) | 1181 / 78 | 1032 / 95 | 1161 / 80 | 1131 / 84 | 1361 / 68 |
+| Λo | −8.7° | 15° | 35° | 35° | 28° |
+| C_L seyir / V seyir / P seyir | 0.385 / 18.0 / 47 W | 0.468 / 18.0 / 38 W | 0.455 / 16.8 / 42 W | 0.471 / 16.9 / 41 W | 0.383 / 16.9 / 55 W |
+| L/D seyir | 12.6 | 14.5 | 13.2 | 13.5 | 11.4 |
+| SM / C_nβ / C_lβ / ζ_DR | 0.071 / 0.035 / −0.020 / 0.068 | 0.043 / 0.061 / −0.124 / 0.061 | 0.041 / 0.062 / −0.009 / 0.058 | 0.045 / 0.073 / −0.007 / 0.077 | 0.056 / 0.043 / −0.010 / 0.051 |
+| süre / menzil / V_s / R_min | 132 dk / 125 km / 12.0 / 15.6 | 168 / 159 / 12.3 / 16.4 | 149 / 132 / 10.2 / 11.3 | 154 / 137 / 10.6 / 12.2 | 114 / 101 / 9.0 / 8.7 |
+
+Fiziksel yorum:
+- Açıklık bütün tasarımlarda sabit (b = 0.79 m, Chupito'dan). Bu yüzden AR ile S birbirine bağlı: "yüksek AR",
+  aynı açıklıkta daha dar veter (küçük alan) demek. Cephe tek parametreli bir aileye benziyor: süre arttıkça S küçülüyor,
+  AR, W/S ve L/D büyüyor, kütle azalıyor (yapı kütlesi alanla orantılı), seyir gücü 55 → 37 W iniyor; bedeli V_s
+  (9 → 14 m/s, √(W/S / C_L,max)).
+- Seyirde Chupito C_L 0.385 ile (L/D)max'ın altında uçuyor; cephe tasarımları aynı hızda (~18 m/s) C_L 0.45–0.48 ile
+  (L/D)max noktasına yakın. Süre kazancının büyük kısmı daha az alan + daha düşük profil sürüklemesi (CST v2) + seyir
+  noktası uyumu.
+- V_s ile R_min cephede tek bir eğri üzerinde (izdüşümde V_s–R_min doğrusu): ikisini de belirleyen W/S ve C_L,max.
+  Pratikte 4 amaç 3 bağımsız amaca iniyor. Öneri: R_min yerine bağımsız bir manevra ölçütü (ör. yatış hızı pb/2V) ya da
+  3 amaç.
+- Ok ikiye ayrılıyor: seyir ailesi ~15°, düşük hız ailesi üst sınırda 35°. Chupito'nun öne oku (−8.7°) cephede yok:
+  öne ok nötr noktayı öne çekiyor, batarya burna sığmıyor (tt8'den beri gözlem).
+- Cephe statik marjın alt sınırında (0.04–0.045; Chupito 0.071): trim sürüklemesi azalıyor, yunuslama kararlılığı ve CG
+  toleransı daralıyor → tt16'da SM ≥ 0.05. Düşük hız ailesinde C_lβ ≈ −0.007 (yatışta nötre yakın) → tt16'da C_lβ ≤ −0.015.
+- Planformlarda gövde firarı kırılma firarının ~255 mm gerisine uzanıyor (firar oku ~79°, Chupito 37°): hacim ve nötr
+  nokta için kullanılan, içine yerleşim yapılamayan uzantı → tt16'da firar oku ≤ 45°. tt16 bitince aynı betikle
+  (`--ad temel_tarama_16 --sm_alt 0.05`) karşılaştırma yenilenecek.
+
+### Madde 2a — mevcut koşulardan parametre etkisi
+Betik `02_kod/parametre_etkisi.py`; `03_cikti/figurler/parametre_etkisi/{kosular,deney1}.png`,
+`03_cikti/tablolar/parametre_etkisi_{kosular,butce,deney1}.csv`. Eşit değerlendirme bütçesinde karşılaştırma; her
+çiftte birden çok ayar birlikte değiştiği için etkiler yön gösterir, kesin değildir.
+- Çeşitlilik mekanizmaları (tt2 → tt7, aynı tohum): geçerli çocukların gen yayılımı yalnız ε ile 0.025, rezervle
+  0.027, temizlemeyle 0.05 (hepsi tek aileye çökme); modül çaprazlama + η 10 + blok mutasyonuyla 0.19–0.21. 1000
+  değerlendirmede HV tt3 0.008, tt4 0.006, tt6 0.018. En etkili değişiklik çaprazlama operatörü (blok aktarımı).
+- Nüfus 100 → 200 (tt9–tt10): 2000 değerlendirmede HV 0.052 (N 100) vs 0.020 (N 200). Küçük nüfus erken dönemde daha
+  hızlı ilerliyor; 200'ün gerekçesi uzun dönemde çeşitlilik/niş kapasitesi (tt9 18 nesilde kesildi, uzun dönem
+  karşılaştırması yok; tohumlar farklı).
+- Ön eleme + ε nabzı + geniş kutu (tt10 → tt11): HV 5000'de 0.058 → 0.072, 10 000'de 0.094 → 0.109, 20 000'de eşit
+  (0.117–0.119). Geçerli çocuk oranı ilk 20 nesilde %20 → %25, son 20 nesilde %23 → %34 (ön eleme etkisi). Yakınsamayı
+  hızlandırıyor, tavanı değiştirmiyor.
+- Kısıt kuralı (deney1, 2 tohum, 15 nesil): HV nabız 0.1220/0.1219, Deb 0.1204/0.1219, IDEA 0.1206/0.1197; farklar
+  tohumlar arası oynamayla aynı büyüklükte.
+- tt12–tt15: HV farkları algoritmadan değil kısıt kümesinden (CST profilleri, h/w, ζ_DR, FPV) geliyor.
+
+### Madde 3 — ANN (MLP) vekil ile tutarlılık
+Betikler `02_kod/vekil.py` (eğitim, sınama), `vekil_ga.py` (vekil üstünde aynı GA), `vekil_iyilestir.py` (uyarlamalı
+örnekleme), `vekil_karsilastir.py`; tablolar `03_cikti/tablolar/vekil_{dogruluk,ogrenme_egrisi,iyilestirme,tutarlilik,cephe_geometri}.csv`,
+figürler `03_cikti/figurler/vekil/`. Modeller `03_cikti/vekil/*.joblib` (git dışında).
+- Vekil: 28 sürekli gen (0–1) + 4 profilin one-hot kodu → 23 büyüklük (amaçlar, kısıt büyüklükleri, geometri);
+  scikit-learn MLP (256-256-128), 5 ağlık topluluk; ayrıca "performans hesaplanabilir" ve "tt15 kısıtlarıyla geçerli"
+  sınıflandırıcıları. Veri: tt15 + tt16 önbelleği, 44 477 tekil tasarım (22 943'ünde performans var).
+- Doğruluk (tt15'in %10'u, aynı koşu): R² süre 0.92, menzil 0.993, V_s 0.957, R_min 0.955; SM 0.92, C_lβ 0.98, ζ 0.92.
+  Başka koşuya (tt16, kutu aynı, bölge farklı) genelleme düşüyor: süre 0.81, V_s 0.88, SM 0.36. Geçerlilik
+  sınıflandırıcısı tt15'te AUC 0.91 (duyarlılık 0.59), tt16'da AUC 0.87 (duyarlılık 0.18). Öğrenme eğrisi: süre R²
+  1000 örnekte 0.11, 18 679'da 0.73 (tt16 sınaması) — vekil için on binlerce AVL örneği gerekiyor, yani vekil AVL
+  GA'sının yerini değil, onun verisini kullanan hızlı bir ikinci araç olabilir. Tahmin ~0.13 ms/tasarım
+  (AVL + XFOIL birkaç saniye).
+- İlk vekil üstünde GA (tt15 ayarları, 200 × 100): vekil cephesinden 60 tasarımın AVL'de 0'ı geçerli. GA vekilin
+  hatalı olduğu kenar bölgeyi sömürdü (gövde h/w > 0.9: 55, yerleşim/SM: 48). Amaçların kendisi doğru tahmin edilmiş
+  (hesaplananlarda menzil %1.9, V_s %1.9, R_min %4 hata); hata kısıt sınırlarında. Bilinen vekil sömürüsü.
+- Uyarlamalı örnekleme (4 tur; her tur vekil GA → cepheden 60 AVL → bu tasarımlar ×3 ağırlıkla eğitime): AVL'de
+  geçerli 0 → 28 → 0 → 17 → 3 / 60. Turlar arasında salınım: bir tur kısıt sınırını öğrenince GA bir sonraki hatalı
+  sınıra (yerleşimde CG çok geride: performans hiç hesaplanamıyor) kayıyor. 60 örnek/tur bu sınırları kapatmaya yetmiyor.
+- En iyi tur (i3) ile tt15 karşılaştırması: 17 geçerli vekil tasarımının HV'si 0.075; tt15 eşit bütçede (100 nesil)
+  0.090, 200 nesilde 0.110. Eşit bütçede 17 vekil tasarımının 14'ü tt15 cephesince baskılanıyor, tt15 cephesinin 3/86
+  tasarımını vekil tasarımları baskılıyor; birleşik HV 0.09046 (+%0.03). Amaç hataları süre %1.9, menzil %1.1, V_s %2.4,
+  R_min %5.5. En uzun süre 161 dk, en küçük V_s 9.5 m/s (tt15 cephesinin uç değerlerine yakın).
+- Geometri: vekil cephesi tt15'ten FARKLI bir aileye gidiyor. c0 452 mm (tt15 553), yk 60 mm (49), AR 5.1 (4.4),
+  SM 0.08 (0.044, vekil SM'yi kısıt sınırından uzak tutuyor), profiller kök ck05 / kırılma oa213 (tt15 ck01 / cu09).
+  L/D seyir benzer (13.0 / 13.3). Yani AVL tabanlı GA'nın bulduğu ailenin tek optimum olmadığı, benzer amaç
+  değerlerine başka bir geometriyle de ulaşılabildiği görülüyor; ama vekilin ailesi AVL'de daha zayıf.
+- Sonuç: ANN, AVL verisi üstünde amaçları %2–5 hatayla tutarlı tahmin ediyor ve cephenin aynı bölgesine (amaç uzayında
+  medyan uzaklık 0.048) ulaşıyor; ancak kısıt sınırlarındaki hatası yüzünden vekil tek başına güvenilir optimum
+  vermiyor, AVL doğrulaması şart. Vekili GA'da ön eleme (kNN yerine) ya da başlangıç nüfusu olarak kullanmak daha
+  gerçekçi. DNN derinliğini artırmak tek başına çözüm değil (sorun veri yoğunluğu ve kısıt sınırı).

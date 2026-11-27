@@ -1,0 +1,6 @@
+tur,koşu,doğrulanan,AVL hesaplanan,AVL geçerli,t_dk ort. mutlak % hata,menzil_km ort. mutlak % hata,Vs ort. mutlak % hata,Rmin ort. mutlak % hata,AVL'li geçerli vekil tasarımlarının HV'si,tt15 100. nesil HV,birleşik HV,en uzun süre (AVL'de geçerli),en küçük V_s (AVL'de geçerli),başlıca eleme nedenleri,model,süre (s)
+0,vekil_tt15,60,12,0,2.62,1.89,1.92,4.05,0.0,0.09043,0.09043,nan,nan,gövde h/w > 0.9 55; CG: CG çok geride (SM düşük) 48; iç hacim < %85 12; dutch roll ζ < 0.05 11,model_tt15.joblib,364
+1,vekil_tt15_i1,60,47,28,2.09,1.44,7.05,14.07,0.05211,0.09043,0.09043,156.9,10.45,C_lβ ≥ 0 10; iç hacim < %85 9; CG: CG çok geride (SM düşük) 5; AVL tarama 5,model_tt15_i1.joblib,1397
+2,vekil_tt15_i2,60,0,0,,,,,0.0,0.09043,0.09043,nan,nan,CG: CG çok geride (SM düşük) 60; gövde h/w > 0.9 33,model_tt15_i2.joblib,547
+3,vekil_tt15_i3,60,56,17,1.92,1.14,2.43,5.47,0.07504,0.09043,0.09046,161.1,9.49,iç hacim < %85 24; C_lβ ≥ 0 18; gövde h/w > 0.9 7; dutch roll ζ < 0.05 3,model_tt15_i3.joblib,1064
+4,vekil_tt15_i4,60,6,3,2.13,0.48,1.78,3.15,0.04742,0.09043,0.09043,141.7,10.34,CG: CG çok geride (SM düşük) 54; gövde h/w > 0.9 5; dutch roll ζ < 0.05 2; C_nβ < 0.03 1,model_tt15_i4.joblib,559

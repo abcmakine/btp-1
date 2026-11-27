@@ -1,0 +1,58 @@
+veri: 46077 tekil tasarım (24018 hesaplanan); eğitim 36174, test tt15 4106, test tt16 5797
+etiket (tt15 eşikleri) ile tt15'in kendi geçerliliği uyumu: %100.00; tt16 tasarımlarının tt15 eşikleriyle geçerli oranı %23.6
+  ağ 1/5: regresyon 133 dönem, sınıflandırıcı 43 dönem, 266 s
+  ağ 2/5: regresyon 135 dönem, sınıflandırıcı 53 dönem, 299 s
+  ağ 3/5: regresyon 94 dönem, sınıflandırıcı 34 dönem, 211 s
+  ağ 4/5: regresyon 167 dönem, sınıflandırıcı 73 dönem, 353 s
+  ağ 5/5: regresyon 88 dönem, sınıflandırıcı 50 dönem, 191 s
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'performans hesaplanabilir (sınıflandırma)', 'n': 4106, 'R2 / AUC': 0.9631, 'doğruluk / MAPE %': np.float64(89.72), 'MAE': '', 'tahmin süresi (ms/tasarım)': np.float64(0.119)}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 't_dk', 'n': 2142, 'R2 / AUC': 0.9216, 'doğruluk / MAPE %': np.float64(2.73), 'MAE': 3.34712, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'menzil_km', 'n': 2142, 'R2 / AUC': 0.9934, 'doğruluk / MAPE %': np.float64(0.75), 'MAE': 0.94293, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'Vs', 'n': 2142, 'R2 / AUC': 0.9566, 'doğruluk / MAPE %': np.float64(1.6), 'MAE': 0.1892, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'Rmin', 'n': 2142, 'R2 / AUC': 0.9551, 'doğruluk / MAPE %': np.float64(3.23), 'MAE': 0.49468, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'SM', 'n': 2142, 'R2 / AUC': 0.9186, 'doğruluk / MAPE %': '', 'MAE': 0.00252, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'Cnb', 'n': 2142, 'R2 / AUC': 0.9833, 'doğruluk / MAPE %': '', 'MAE': 0.00183, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'Clb', 'n': 2142, 'R2 / AUC': 0.9814, 'doğruluk / MAPE %': '', 'MAE': 0.00579, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'zeta_dr', 'n': 2142, 'R2 / AUC': 0.9239, 'doğruluk / MAPE %': '', 'MAE': 0.00473, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'hacim_oran', 'n': 2142, 'R2 / AUC': 0.9941, 'doğruluk / MAPE %': '', 'MAE': 0.01459, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'kalinlik_oran', 'n': 2142, 'R2 / AUC': 0.9973, 'doğruluk / MAPE %': '', 'MAE': 0.00504, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'elevon_seyir', 'n': 2142, 'R2 / AUC': 0.9383, 'doğruluk / MAPE %': '', 'MAE': 0.38055, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'ek_ihlal', 'n': 2142, 'R2 / AUC': 0.9659, 'doğruluk / MAPE %': '', 'MAE': 0.0713, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'fpv_acik', 'n': 2142, 'R2 / AUC': 0.9728, 'doğruluk / MAPE %': '', 'MAE': 0.00404, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'boy_mm', 'n': 2142, 'R2 / AUC': 0.9772, 'doğruluk / MAPE %': '', 'MAE': 4.8875, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'kutle_g', 'n': 2142, 'R2 / AUC': 0.9977, 'doğruluk / MAPE %': np.float64(0.3), 'MAE': 3.53404, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'S_m2', 'n': 2142, 'R2 / AUC': 0.998, 'doğruluk / MAPE %': np.float64(0.6), 'MAE': 0.00089, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'AR', 'n': 2142, 'R2 / AUC': 0.997, 'doğruluk / MAPE %': np.float64(0.67), 'MAE': 0.02919, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'LD_seyir', 'n': 2142, 'R2 / AUC': 0.9624, 'doğruluk / MAPE %': np.float64(0.86), 'MAE': 0.10732, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'CL_seyir', 'n': 2142, 'R2 / AUC': 0.8192, 'doğruluk / MAPE %': '', 'MAE': 0.00878, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'V_seyir', 'n': 2142, 'R2 / AUC': 0.8082, 'doğruluk / MAPE %': np.float64(1.09), 'MAE': 0.20016, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'P_seyir_W', 'n': 2142, 'R2 / AUC': 0.947, 'doğruluk / MAPE %': np.float64(1.58), 'MAE': 0.76015, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'LDmax', 'n': 2142, 'R2 / AUC': 0.9616, 'doğruluk / MAPE %': np.float64(0.88), 'MAE': 0.10955, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'CLmax', 'n': 2142, 'R2 / AUC': 0.9136, 'doğruluk / MAPE %': '', 'MAE': 0.03136, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt15 %10 (aynı koşu)', 'büyüklük': 'geçerli, tt15 eşikleri (sınıflandırıcı)', 'n': 4106, 'R2 / AUC': 'AUC 0.910, kesinlik 0.734, duyarlılık 0.590', 'doğruluk / MAPE %': np.float64(86.46), 'MAE': '', 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'performans hesaplanabilir (sınıflandırma)', 'n': 5797, 'R2 / AUC': 0.9474, 'doğruluk / MAPE %': np.float64(86.27), 'MAE': '', 'tahmin süresi (ms/tasarım)': np.float64(0.133)}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 't_dk', 'n': 3197, 'R2 / AUC': 0.8088, 'doğruluk / MAPE %': np.float64(3.94), 'MAE': 4.56653, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'menzil_km', 'n': 3197, 'R2 / AUC': 0.9822, 'doğruluk / MAPE %': np.float64(1.29), 'MAE': 1.54144, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'Vs', 'n': 3197, 'R2 / AUC': 0.8831, 'doğruluk / MAPE %': np.float64(2.52), 'MAE': 0.32348, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'Rmin', 'n': 3197, 'R2 / AUC': 0.8674, 'doğruluk / MAPE %': np.float64(5.04), 'MAE': 0.91336, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'SM', 'n': 3197, 'R2 / AUC': 0.3606, 'doğruluk / MAPE %': '', 'MAE': 0.00296, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'Cnb', 'n': 3197, 'R2 / AUC': 0.9266, 'doğruluk / MAPE %': '', 'MAE': 0.003, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'Clb', 'n': 3197, 'R2 / AUC': 0.8961, 'doğruluk / MAPE %': '', 'MAE': 0.01297, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'zeta_dr', 'n': 3197, 'R2 / AUC': 0.8061, 'doğruluk / MAPE %': '', 'MAE': 0.01037, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'hacim_oran', 'n': 3197, 'R2 / AUC': 0.9884, 'doğruluk / MAPE %': '', 'MAE': 0.04431, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'kalinlik_oran', 'n': 3197, 'R2 / AUC': 0.9937, 'doğruluk / MAPE %': '', 'MAE': 0.00901, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'elevon_seyir', 'n': 3197, 'R2 / AUC': 0.8484, 'doğruluk / MAPE %': '', 'MAE': 0.54724, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'ek_ihlal', 'n': 3197, 'R2 / AUC': 0.7892, 'doğruluk / MAPE %': '', 'MAE': 0.12435, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'fpv_acik', 'n': 3197, 'R2 / AUC': 0.4834, 'doğruluk / MAPE %': '', 'MAE': 0.00661, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'boy_mm', 'n': 3197, 'R2 / AUC': 0.9194, 'doğruluk / MAPE %': '', 'MAE': 11.96428, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'kutle_g', 'n': 3197, 'R2 / AUC': 0.9927, 'doğruluk / MAPE %': np.float64(0.6), 'MAE': 7.34751, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'S_m2', 'n': 3197, 'R2 / AUC': 0.9938, 'doğruluk / MAPE %': np.float64(1.17), 'MAE': 0.00188, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'AR', 'n': 3197, 'R2 / AUC': 0.9949, 'doğruluk / MAPE %': np.float64(1.2), 'MAE': 0.04877, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'LD_seyir', 'n': 3197, 'R2 / AUC': 0.8815, 'doğruluk / MAPE %': np.float64(1.43), 'MAE': 0.17333, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'CL_seyir', 'n': 3197, 'R2 / AUC': 0.6733, 'doğruluk / MAPE %': '', 'MAE': 0.01273, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'V_seyir', 'n': 3197, 'R2 / AUC': 0.6969, 'doğruluk / MAPE %': np.float64(1.65), 'MAE': 0.3067, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'P_seyir_W', 'n': 3197, 'R2 / AUC': 0.9003, 'doğruluk / MAPE %': np.float64(2.59), 'MAE': 1.29412, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'LDmax', 'n': 3197, 'R2 / AUC': 0.8777, 'doğruluk / MAPE %': np.float64(1.47), 'MAE': 0.17795, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'CLmax', 'n': 3197, 'R2 / AUC': 0.802, 'doğruluk / MAPE %': '', 'MAE': 0.03761, 'tahmin süresi (ms/tasarım)': ''}
+{'küme': 'tt16 (başka koşu)', 'büyüklük': 'geçerli, tt15 eşikleri (sınıflandırıcı)', 'n': 5797, 'R2 / AUC': 'AUC 0.872, kesinlik 0.696, duyarlılık 0.178', 'doğruluk / MAPE %': np.float64(78.76), 'MAE': '', 'tahmin süresi (ms/tasarım)': ''}
+eğitim süresi 1322 s
