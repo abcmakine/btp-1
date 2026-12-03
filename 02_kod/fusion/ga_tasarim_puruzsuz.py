@@ -125,6 +125,17 @@ except RuntimeError as e:
     print("uç kapağı olmadı", ANAHTAR, str(e)[:60])
 '''
 
+KUYRUK_BIRLESTIR = '''
+k = ortak["ga_kok"]
+b = k.bRepBodies.itemByName(AD)
+oc = adsk.core.ObjectCollection.create(); oc.add(b)
+try:
+    k.features.combineFeatures.add(k.features.combineFeatures.createInput(k.bRepBodies.itemByName("kanat"), oc))
+    print(AD, "kanada birleşti")
+except RuntimeError as e:
+    print(AD, "birleşmedi, ayrı katı", str(e)[:60])
+'''
+
 ADLANDIR = '''
 k = ortak["ga_kok"]
 for b in k.bRepBodies:                       # bu kurulumun gövdeleri (öneksiz olanlar) önek alır
@@ -242,6 +253,8 @@ if __name__ == "__main__":
             ak = kesitler(f"kuyruk{i + 1}", s)
             if gonder(f"RAYLAR = None\nANAHTARLAR, AD, KATI = {ak!r}, 'kuyruk{i + 1}', True\n" + LOFT) is None:
                 gonder(f"RAYLAR = None\nANAHTARLAR, AD, KATI = {ak!r}, 'kuyruk{i + 1}', False\n" + LOFT)
+            elif a.birlestir:
+                gonder(f"AD = 'kuyruk{i + 1}'\n" + KUYRUK_BIRLESTIR)
         if a.on:
             gonder(f"ON = {a.on!r}\n" + ADLANDIR)
         gonder(f"YOL = {a.goruntu!r}\n" + GORUNTU)

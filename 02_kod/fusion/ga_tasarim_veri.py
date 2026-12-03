@@ -39,6 +39,22 @@ def _aralikli(satirlar, min_mm=8.0):
     return [satirlar[i] for i in tut]
 
 
+def kuyruk_duz(kesitler, firar_oran=0.6):
+    """Dikey kuyruk kesitlerini Fusion için düzleştirir: her kesit tek bir z'de (kök, gövde konturunu izleyen eğri
+    kesit yerine konturun en alçak noktasında, yani gövdenin içine gömülü), NACA 00xx biçimi aynı; firar açık
+    (sıfır kalınlıklı firar ve eğri kök kesiti katı loft'u bozuyor, kuyruk yüzey kalıyordu). Firar yarı kalınlığı
+    firara komşu noktanınkinin firar_oran katı: daha kalın açılırsa kesit firarda içe kıvrılıyor ve loft kurulmuyor."""
+    z0, z1 = min(p[2] for p in kesitler[0]), float(np.mean([p[2] for p in kesitler[-1]]))
+    out = []
+    for i, s in enumerate(kesitler):
+        z = z0 + (z1 - z0) * i / (len(kesitler) - 1)
+        s = [[x, y, z] for x, y, _ in s]
+        t = firar_oran * min(abs(s[1][1]), abs(s[-2][1]))
+        s[0][1], s[-1][1] = t, -t                             # ilk nokta +y yüzünde, son nokta -y yüzünde
+        out.append(s)
+    return out
+
+
 def dogrulama_satirlari(yol):
     """ANN vekil GA'sının AVL doğrulama kaydı (<koşu>_avl_dogrulama.csv) -> AVL'de geçerli tasarımlar, değerleri AVL'ninki."""
     import csv
@@ -84,7 +100,7 @@ def veri(ad, sira=1, senaryo="genel", n_y=16, n_nokta=31, dogrulama=None, nesil=
     _, yk, yt, _ = au.kontrol_y(P)
     y_gec = yk + min(P["d"], 0.9 * yk, 0.9 * (yt - yk))
     parca = int(np.argmin(np.abs(np.array(yc) - y_gec)))
-    kuyruk = [_seyrelt(*s, n_nokta) for s in t3.kuyruk_yuzeyleri(P, K, n=6)]
+    kuyruk = [kuyruk_duz(_seyrelt(*s, n_nokta)) for s in t3.kuyruk_yuzeyleri(P, K, n=6)]
     ozet = {k: r[k] for k in ("nesil", "PI", "t_dk", "menzil_km", "Vs", "Rmin", "kutle_g", "S_m2", "AR", "Lo")}
     return {"ad": ad, "sira": sira, "senaryo": senaryo, "ozet": ozet, "profiller": K["profil"],
             "kanat": kanat, "kuyruk": kuyruk, "parca": parca, "kesit_y": yc}

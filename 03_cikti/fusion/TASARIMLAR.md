@@ -1,7 +1,8 @@
 # Fusion tasarım dosyaları
 
 Her tasarım için `.f3d` (Fusion arşivi), `.step` (genel CAD), `.png` (görsel) ve `.json` (kesit verisi) var.
-Ölçüler mm; x burundan geriye, y açıklık (sağ +), z yukarı. Kanat katı gövde; dikey kuyruk yüzey gövde.
+Ölçüler mm; x burundan geriye, y açıklık (sağ +), z yukarı. Her tasarım tek katı gövde: dikey kuyruk simetrik NACA 00xx
+düz kesitlerden (kökü gövdeye gömülü, firar ~0.1–0.2 mm açık) katı olarak kurulup kanada birleştirildi.
 Uçtaki en ince birkaç kesit Fusion'da loft'u bozduğu için dış kanadın ucu son sağlam kesitin ölçeklenmiş kopyasıyla kapatıldı.
 
 | Dosya | Tasarım | Genel PI | Süre | Menzil | V_s | Not |
