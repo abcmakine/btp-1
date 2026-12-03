@@ -61,12 +61,13 @@ def dogrulama_satirlari(yol):
     return out
 
 
-def veri(ad, sira=1, senaryo="genel", n_y=16, n_nokta=31, dogrulama=None):
+def veri(ad, sira=1, senaryo="genel", n_y=16, n_nokta=31, dogrulama=None, nesil=None):
     R = gi.oku(ad)
     ref, w = gi.ref_degerler(R), gi.senaryolar()[senaryo]
     if dogrulama:
         R = dogrulama_satirlari(dogrulama)
-    V = [nr._ek(r) for r in R if r["gecerli"] and isinstance(r.get("t_dk"), float)]
+    V = [nr._ek(r) for r in R if r["gecerli"] and isinstance(r.get("t_dk"), float)
+         and (nesil is None or int(r["nesil"]) == nesil)]
     for r in V:
         r["PI"] = gi.pi_hesap(r, ref, w)
     V.sort(key=lambda r: -r["PI"])
@@ -97,8 +98,9 @@ if __name__ == "__main__":
     ap.add_argument("--dogrulama", help="ANN vekil koşusunun _avl_dogrulama.csv'si: tasarım AVL'de geçerli olanlardan seçilir "
                                         "(--ad yalnız Chupito referansı için)")
     ap.add_argument("--cikti", default="ga_tasarim.json", help="03_cikti/fusion/ altındaki dosya adı")
+    ap.add_argument("--nesil", type=int, help="yalnız bu nesilde bulunan tasarımlar arasından seç")
     a = ap.parse_args()
-    d = veri(a.ad, a.sira, a.senaryo, dogrulama=a.dogrulama)
+    d = veri(a.ad, a.sira, a.senaryo, dogrulama=a.dogrulama, nesil=a.nesil)
     if a.dogrulama:
         d["kaynak"] = a.dogrulama
     os.makedirs(CIKTI, exist_ok=True)

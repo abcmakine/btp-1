@@ -60,10 +60,11 @@ if __name__ == "__main__":
     ap.add_argument("--dosya", required=True)
     ap.add_argument("--renk", default="42,120,214")
     ap.add_argument("--aciklama", default="")
+    ap.add_argument("--son", default="18", help="dış kanadın son kesiti (sonrası uç kapağı)")
     a = ap.parse_args()
     gonder("app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)\nprint(app.activeDocument.name)")
     r = subprocess.run([sys.executable, os.path.join(BURA, "ga_tasarim_puruzsuz.py"), "--veri", a.veri, "--parcali", "oto",
-                        "--birlestir", "--son", "18", "--goruntu", os.path.join(K, a.dosya + "_kurulum.png")])
+                        "--birlestir", "--son", a.son, "--goruntu", os.path.join(K, a.dosya + "_kurulum.png")])
     if r.returncode:
         sys.exit(r.returncode)
     os.remove(os.path.join(K, a.dosya + "_kurulum.png"))
