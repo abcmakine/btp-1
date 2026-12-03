@@ -14,12 +14,14 @@ TABLOLAR = os.path.join(KOK, "03_cikti", "tablolar")
 
 
 def kosu_klasoru(ad):
-    """Koşunun yeni düzendeki klasörü; yoksa None."""
-    for k in [os.path.join(GA, "kosular", ad), os.path.join(GA, "iptal", ad)] + \
-            sorted(glob.glob(os.path.join(GA, "deneyler", "*", ad))):
-        if os.path.isdir(k):
+    """Koşunun yeni düzendeki klasörü; yoksa None. Aynı ad birden çok deneyde varsa (ör. yarım kalmış eski deney
+    klasörü) kaydı (<ad>.csv) olan klasör seçilir."""
+    aday = [k for k in [os.path.join(GA, "kosular", ad), os.path.join(GA, "iptal", ad)] +
+            sorted(glob.glob(os.path.join(GA, "deneyler", "*", ad))) if os.path.isdir(k)]
+    for k in aday:
+        if os.path.exists(os.path.join(k, ad + ".csv")):
             return k
-    return None
+    return aday[0] if aday else None
 
 
 def dosya(ad, ek):
