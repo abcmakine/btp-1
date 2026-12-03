@@ -40,7 +40,7 @@ k = ortak["ga_kok"]
 sk = k.sketches.add(k.xYConstructionPlane)
 sk.name = ANAHTAR
 sk.isComputeDeferred = True
-P = [adsk.core.Point3D.create(x / 10, y / 10, z / 10) for x, y, z in NOKTALAR]      # mm -> cm
+P = [adsk.core.Point3D.create(x / 10, (y + DY) / 10, z / 10) for x, y, z in NOKTALAR]      # mm -> cm; DY: y kayması
 i_le = min(range(len(P)), key=lambda i: NOKTALAR[i][0])
 ust, alt = adsk.core.ObjectCollection.create(), adsk.core.ObjectCollection.create()
 for p in P[:i_le + 1]:
@@ -69,7 +69,7 @@ if RAYLAR:                                   # hücum ve firar kılavuzları: lo
     for R in RAYLAR:
         oc = adsk.core.ObjectCollection.create()
         for x, y, z in R:
-            oc.add(adsk.core.Point3D.create(x / 10, y / 10, z / 10))
+            oc.add(adsk.core.Point3D.create(x / 10, (y + DY) / 10, z / 10))
         g.centerLineOrRails.addRail(k.features.createPath(sk.sketchCurves.sketchFittedSplines.add(oc), False))
     sk.isVisible = False
 g.isSolid = KATI
@@ -98,7 +98,7 @@ else:
     govde = k.bRepBodies.itemByName(GOVDE)
     duz = [govde.faces.item(i) for i in range(govde.faces.count)
            if govde.faces.item(i).geometry.surfaceType == adsk.core.SurfaceTypes.PlaneSurfaceType]
-    yuz = min(duz, key=lambda f: abs(f.centroid.y * 10 - YUZ_Y))      # merkez gövdenin kırılmadaki uç yüzü
+    yuz = min(duz, key=lambda f: abs(f.centroid.y * 10 - YUZ_Y - DY))      # merkez gövdenin kırılmadaki uç yüzü
     g = k.features.loftFeatures.createInput(adsk.fusion.FeatureOperations.JoinFeatureOperation)
     kenar = adsk.core.ObjectCollection.create()
     for e in yuz.loops.item(0).edges:
@@ -116,13 +116,21 @@ else:
 UC_KAPAK = '''
 k = ortak["ga_kok"]; b = k.bRepBodies.itemByName("kanat")
 duz = [f for f in b.faces if f.geometry.surfaceType == adsk.core.SurfaceTypes.PlaneSurfaceType]
-yuz = min(duz, key=lambda f: abs(f.centroid.y * 10 - YUZ_Y))
+yuz = min(duz, key=lambda f: abs(f.centroid.y * 10 - YUZ_Y - DY))
 g = k.features.loftFeatures.createInput(adsk.fusion.FeatureOperations.JoinFeatureOperation)
 g.loftSections.add(yuz); g.loftSections.add(ortak["ga_yol"][ANAHTAR]); g.isSolid = True
 try:
     k.features.loftFeatures.add(g); print("uç kapağı", ANAHTAR)
 except RuntimeError as e:
     print("uç kapağı olmadı", ANAHTAR, str(e)[:60])
+'''
+
+ADLANDIR = '''
+k = ortak["ga_kok"]
+for b in k.bRepBodies:                       # bu kurulumun gövdeleri (öneksiz olanlar) önek alır
+    if b.name in ("kanat", "dis_sag", "dis_sol") or b.name.startswith("kuyruk"):
+        b.name = ON + " " + b.name
+print([b.name for b in k.bRepBodies])
 '''
 
 GORUNTU = '''
@@ -132,9 +140,12 @@ print("görüntü")
 '''
 
 
+DY = 0.0          # --konum: bütün noktaların y kayması (mm); parça belgesi tek bileşen aldığından tasarımlar kökte yan yana
+
+
 def gonder(kod, zaman=600):
     t = time.time()
-    s = calistir(kod, zaman)
+    s = calistir(f"DY = {DY}\n" + kod, zaman)
     if not s["ok"]:
         print(s["hata"].strip().splitlines()[-1][:300], file=sys.stderr)
         return None
@@ -179,10 +190,14 @@ if __name__ == "__main__":
     ap.add_argument("--birlestir", action="store_true", help="--parcali: dış kanatları merkez gövdeye birleştir")
     ap.add_argument("--son", type=int, help="--parcali: dış kanadın son kesiti (varsayılan en son)")
     ap.add_argument("--goruntu", default=os.path.join(os.path.dirname(J), "ga_tasarim_puruzsuz.png"))
+    ap.add_argument("--veri", default=J, help="kesit verisi (ga_tasarim_veri.py --cikti)")
+    ap.add_argument("--on", help="kurulan gövdelerin ad öneki (aynı belgede birden çok tasarım)")
+    ap.add_argument("--konum", type=float, default=0.0, help="tasarımın y kayması (mm)")
     a = ap.parse_args()
-    d = json.load(open(J, encoding="utf-8"))
+    d = json.load(open(a.veri, encoding="utf-8"))
     if a.temizle:
         gonder(TEMIZLE)
+    DY = a.konum
     gonder(BASLA)
     # kesitler y = sabit düzlemine yassılanır: dihedral yüzünden 5–7 mm eğik kesitler, kökte 10–15 mm aralıkla
     # birbirini kesiyor ve tek loft kurulamıyordu (tek parçalı loft'ta). Biçim farkı < 0.5 mm (dikey kesim).
@@ -227,6 +242,8 @@ if __name__ == "__main__":
             ak = kesitler(f"kuyruk{i + 1}", s)
             if gonder(f"RAYLAR = None\nANAHTARLAR, AD, KATI = {ak!r}, 'kuyruk{i + 1}', True\n" + LOFT) is None:
                 gonder(f"RAYLAR = None\nANAHTARLAR, AD, KATI = {ak!r}, 'kuyruk{i + 1}', False\n" + LOFT)
+        if a.on:
+            gonder(f"ON = {a.on!r}\n" + ADLANDIR)
         gonder(f"YOL = {a.goruntu!r}\n" + GORUNTU)
         print("tamam:", d["ozet"])
         sys.exit(0)

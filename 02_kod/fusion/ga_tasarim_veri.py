@@ -39,9 +39,33 @@ def _aralikli(satirlar, min_mm=8.0):
     return [satirlar[i] for i in tut]
 
 
-def veri(ad, sira=1, senaryo="genel", n_y=16, n_nokta=31):
+def dogrulama_satirlari(yol):
+    """ANN vekil GA'sının AVL doğrulama kaydı (<koşu>_avl_dogrulama.csv) -> AVL'de geçerli tasarımlar, değerleri AVL'ninki."""
+    import csv
+    out = []
+    for d in csv.DictReader(open(yol, encoding="utf-8")):
+        if d["avl_gecerli"] != "True":
+            continue
+        r = {}
+        for k, v in d.items():
+            if k.startswith(("vekil_", "avl_")):
+                continue
+            try:
+                r[k] = float(v)
+            except ValueError:
+                r[k] = v
+        r.update({k[4:]: float(v) for k, v in d.items() if k.startswith("avl_") and k not in ("avl_gecerli", "avl_neden")
+                  and v not in ("", None) and k != "avl_ihlal"})
+        r["gecerli"] = True
+        out.append(r)
+    return out
+
+
+def veri(ad, sira=1, senaryo="genel", n_y=16, n_nokta=31, dogrulama=None):
     R = gi.oku(ad)
     ref, w = gi.ref_degerler(R), gi.senaryolar()[senaryo]
+    if dogrulama:
+        R = dogrulama_satirlari(dogrulama)
     V = [nr._ek(r) for r in R if r["gecerli"] and isinstance(r.get("t_dk"), float)]
     for r in V:
         r["PI"] = gi.pi_hesap(r, ref, w)
@@ -70,8 +94,13 @@ if __name__ == "__main__":
     ap.add_argument("--ad", required=True)
     ap.add_argument("--sira", type=int, default=1)
     ap.add_argument("--senaryo", default="genel")
+    ap.add_argument("--dogrulama", help="ANN vekil koşusunun _avl_dogrulama.csv'si: tasarım AVL'de geçerli olanlardan seçilir "
+                                        "(--ad yalnız Chupito referansı için)")
+    ap.add_argument("--cikti", default="ga_tasarim.json", help="03_cikti/fusion/ altındaki dosya adı")
     a = ap.parse_args()
-    d = veri(a.ad, a.sira, a.senaryo)
+    d = veri(a.ad, a.sira, a.senaryo, dogrulama=a.dogrulama)
+    if a.dogrulama:
+        d["kaynak"] = a.dogrulama
     os.makedirs(CIKTI, exist_ok=True)
-    json.dump(d, open(os.path.join(CIKTI, "ga_tasarim.json"), "w", encoding="utf-8"))
+    json.dump(d, open(os.path.join(CIKTI, a.cikti), "w", encoding="utf-8"))
     print(d["ozet"], d["profiller"], len(d["kanat"]), "kanat kesiti,", len(d["kuyruk"]), "kuyruk")
