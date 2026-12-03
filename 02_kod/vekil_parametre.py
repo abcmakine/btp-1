@@ -7,7 +7,7 @@ en iyi genel PI (100. nesil = 20k değerlendirme; ara: 5k, 10k).
 Vekilin mutlak değerleri gerçek modelden sapabilir; burada yalnız varyantların BİRBİRİNE göre farkı yorumlanır.
 
 Kullanım: py -3.12 vekil_parametre.py [--tohum 5] [--nesil 100] [--varyant baz sbx5 ...]
-Çıktı: 03_cikti/ga/deneyler/vekil_parametre/<varyant>_t<tohum>/, 03_cikti/tablolar/vekil_parametre.csv,
+Çıktı: 03_cikti/ga/deneyler/vekil_parametre_i3/<varyant>_t<tohum>/, 03_cikti/tablolar/vekil_parametre.csv,
        03_cikti/figurler/parametre_etkisi/vekil_parametre.png
 """
 import argparse
